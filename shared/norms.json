@@ -1,0 +1,802 @@
+{
+ "updated": "2026-12-01",
+ "foods": [
+  {
+   "id": "almo-nature-dlya-sobak-krupnyh-porod-s-yagnenkom",
+   "brand": "Almo Nature",
+   "name": "для собак крупных пород с ягненком",
+   "species": "dog",
+   "source": "wb",
+   "sourceNote": "описание товара на Wildberries",
+   "variants": [
+    {
+     "label": "",
+     "points": [[30,290],[40,380],[50,450]]
+    }
+   ]
+  },
+  {
+   "id": "almo-nature-life-maintenance-s-govyadinoy",
+   "brand": "Almo Nature",
+   "name": "Life Maintenance с говядиной",
+   "species": "dog",
+   "source": "photo",
+   "sourceNote": "фото упаковки, 01.12.2026",
+   "variants": [
+    {
+     "label": "",
+     "points": [[1,30],[2,45],[3,45],[4,65],[5,65],[6,85],[7,85],[8,105],[9,105],[10,120]]
+    }
+   ]
+  },
+  {
+   "id": "award-dlya-koshek-krupnyh-porod-iz-govyadiny",
+   "brand": "Award",
+   "name": "для кошек крупных пород из говядины",
+   "species": "cat",
+   "source": "photo",
+   "sourceNote": "таблица линейки по фото упаковки, 01.12.2026",
+   "variants": [
+    {
+     "label": "",
+     "points": [[2,36,43],[3,55,65],[4,72,83],[5,80,90],[6,92,100],[7,102,115]]
+    }
+   ]
+  },
+  {
+   "id": "award-dlya-koshek-hairball-indoor-iz-utki",
+   "brand": "Award",
+   "name": "для кошек Hairball & Indoor из утки",
+   "species": "cat",
+   "source": "photo",
+   "sourceNote": "таблица линейки по фото упаковки, 01.12.2026",
+   "variants": [
+    {
+     "label": "",
+     "points": [[2,36,43],[3,55,65],[4,72,83],[5,80,90],[6,92,100],[7,102,115]]
+    }
+   ]
+  },
+  {
+   "id": "award-dlya-koshek-sterilized-s-beloy-ryboy",
+   "brand": "Award",
+   "name": "для кошек Sterilized с белой рыбой",
+   "species": "cat",
+   "source": "photo",
+   "sourceNote": "таблица линейки по фото упаковки, 01.12.2026",
+   "variants": [
+    {
+     "label": "",
+     "points": [[2,36,43],[3,55,65],[4,72,83],[5,80,90],[6,92,100],[7,102,115]]
+    }
+   ]
+  },
+  {
+   "id": "award-dlya-koshek-urinary-iz-kuritsy",
+   "brand": "Award",
+   "name": "для кошек Urinary из курицы",
+   "species": "cat",
+   "source": "photo",
+   "sourceNote": "таблица линейки по фото упаковки, 01.12.2026",
+   "variants": [
+    {
+     "label": "",
+     "points": [[2,36,43],[3,55,65],[4,72,83],[5,80,90],[6,92,100],[7,102,115]]
+    }
+   ]
+  },
+  {
+   "id": "award-adult-dlya-sobak-s-yagnenkom",
+   "brand": "Award",
+   "name": "Adult для собак с Ягнёнком",
+   "species": "dog",
+   "source": "wb",
+   "sourceNote": "описание товара на Wildberries",
+   "variants": [
+    {
+     "label": "",
+     "points": [[5,90],[10,180],[15,245],[20,290],[25,350],[30,420],[35,450],[40,510],[45,550],[50,610],[55,655],[60,710]]
+    }
+   ]
+  },
+  {
+   "id": "bon-appetit-gourmand-cat-s-lososem-kuritsey-i-risom",
+   "brand": "Bon Appetit",
+   "name": "Gourmand Cat с лососем, курицей и рисом",
+   "species": "cat",
+   "source": "wb",
+   "sourceNote": "описание товара на Wildberries",
+   "variants": [
+    {
+     "label": "",
+     "points": [[2,30,40],[3,40,55],[4,55,65],[5,65,75]]
+    }
+   ]
+  },
+  {
+   "id": "bon-appetit-sterilized-cat-s-lososem-kuritsey-i-risom",
+   "brand": "Bon Appetit",
+   "name": "Sterilized Cat с лососем, курицей и рисом",
+   "species": "cat",
+   "source": "wb",
+   "sourceNote": "описание товара на Wildberries",
+   "variants": [
+    {
+     "label": "",
+     "points": [[2,30,40],[3,40,55],[4,55,65],[5,65,75]]
+    }
+   ]
+  },
+  {
+   "id": "bon-appetit-urinary-cat-s-lososem-kuritsey-i-risom",
+   "brand": "Bon Appetit",
+   "name": "Urinary Cat с лососем, курицей и рисом",
+   "species": "cat",
+   "source": "wb",
+   "sourceNote": "описание товара на Wildberries",
+   "variants": [
+    {
+     "label": "",
+     "points": [[2,30,40],[3,40,55],[4,55,65],[5,65,75]]
+    }
+   ]
+  },
+  {
+   "id": "brit-care-cat-sterilised-s-morskoy-ryboy-i-indeykoy",
+   "brand": "Brit Care",
+   "name": "Cat Sterilised с морской рыбой и индейкой",
+   "species": "cat",
+   "source": "photo",
+   "sourceNote": "фото упаковки, 01.12.2026",
+   "variantLabel": "Телосложение",
+   "variants": [
+    {
+     "label": "нормальный вес",
+     "points": [[3,56],[5,79],[7,98],[9,117],[11,133]]
+    },
+    {
+     "label": "склонность к полноте",
+     "points": [[3,42],[5,59],[7,74],[9,87],[11,100]]
+    }
+   ]
+  },
+  {
+   "id": "brit-care-cat-sterilised-metabolic-s-indeykoy",
+   "brand": "Brit Care",
+   "name": "Cat Sterilised Metabolic с индейкой",
+   "species": "cat",
+   "source": "photo",
+   "sourceNote": "фото упаковки, 01.12.2026",
+   "variantLabel": "Телосложение",
+   "variants": [
+    {
+     "label": "нормальный вес",
+     "points": [[3,44],[5,62],[7,77],[9,91],[11,104]]
+    },
+    {
+     "label": "склонность к полноте",
+     "points": [[3,30],[5,43],[7,53],[9,63],[11,72]]
+    }
+   ]
+  },
+  {
+   "id": "brit-premium-dlya-koshek-adult-chicken-s-kuritsey",
+   "brand": "Brit Premium",
+   "name": "для кошек Adult Chicken с курицей",
+   "species": "cat",
+   "source": "photo",
+   "sourceNote": "таблица линейки по фото упаковки, 01.12.2026",
+   "variants": [
+    {
+     "label": "",
+     "points": [[1,15],[3,46],[5,67],[7,80],[8,92],[10,115]]
+    }
+   ]
+  },
+  {
+   "id": "brit-premium-dlya-koshek-adult-salmon-s-lososem",
+   "brand": "Brit Premium",
+   "name": "для кошек Adult Salmon с лососем",
+   "species": "cat",
+   "source": "photo",
+   "sourceNote": "таблица линейки по фото упаковки, 01.12.2026",
+   "variants": [
+    {
+     "label": "",
+     "points": [[1,15],[3,46],[5,67],[7,80],[8,92],[10,115]]
+    }
+   ]
+  },
+  {
+   "id": "brit-premium-dlya-koshek-sensitive-s-yagnenkom-i-indeykoy",
+   "brand": "Brit Premium",
+   "name": "для кошек Sensitive с ягненком и индейкой",
+   "species": "cat",
+   "source": "photo",
+   "sourceNote": "таблица линейки по фото упаковки, 01.12.2026",
+   "variants": [
+    {
+     "label": "",
+     "points": [[1,15],[3,46],[5,67],[7,80],[8,92],[10,115]]
+    }
+   ]
+  },
+  {
+   "id": "brit-premium-dlya-sterilizovannyh-koshek-s-kuritsey",
+   "brand": "Brit Premium",
+   "name": "для стерилизованных кошек с курицей",
+   "species": "cat",
+   "source": "photo",
+   "sourceNote": "таблица линейки по фото упаковки, 01.12.2026",
+   "variants": [
+    {
+     "label": "",
+     "points": [[2,32],[3,47],[5,69],[7,83],[8,95],[10,118]]
+    }
+   ]
+  },
+  {
+   "id": "brit-premium-cat-sterilised-duck-chicken-s-utkoy",
+   "brand": "Brit Premium",
+   "name": "Cat Sterilised Duck&Chicken с уткой",
+   "species": "cat",
+   "source": "photo",
+   "sourceNote": "таблица линейки по фото упаковки, 01.12.2026",
+   "variants": [
+    {
+     "label": "",
+     "points": [[2,32],[3,47],[5,69],[7,83],[8,95],[10,118]]
+    }
+   ]
+  },
+  {
+   "id": "brit-premium-cat-sterilized-s-lososem-i-kuritsey",
+   "brand": "Brit Premium",
+   "name": "Cat Sterilized с лососем и курицей",
+   "species": "cat",
+   "source": "photo",
+   "sourceNote": "таблица линейки по фото упаковки, 01.12.2026",
+   "variants": [
+    {
+     "label": "",
+     "points": [[2,32],[3,47],[5,69],[7,83],[8,95],[10,118]]
+    }
+   ]
+  },
+  {
+   "id": "gemon-dlya-sterilizovannyh-koshek-s-govyadinoy",
+   "brand": "Gemon",
+   "name": "для стерилизованных кошек с говядиной",
+   "species": "cat",
+   "source": "wb",
+   "sourceNote": "описание товара на Wildberries",
+   "variants": [
+    {
+     "label": "",
+     "points": [[3,38],[4,46],[5,53],[6,60],[8,72]]
+    }
+   ]
+  },
+  {
+   "id": "gosbi-exclusive-dlya-koshek-s-kuritsey-i-lososya",
+   "brand": "Gosbi Exclusive",
+   "name": "для кошек с курицей и лосося",
+   "species": "cat",
+   "source": "wb",
+   "sourceNote": "описание товара на Wildberries",
+   "variants": [
+    {
+     "label": "",
+     "points": [[3,45],[4,60],[5,70],[6,80],[7,90],[8,100],[9,110],[10,120]]
+    }
+   ]
+  },
+  {
+   "id": "gosbi-exclusive-dlya-sobak-melkih-porod-s-yagnenkom",
+   "brand": "Gosbi Exclusive",
+   "name": "для собак мелких пород с ягнёнком",
+   "species": "dog",
+   "source": "wb",
+   "sourceNote": "описание товара на Wildberries",
+   "variants": [
+    {
+     "label": "",
+     "points": [[2,50],[3,65],[4,80],[5,95],[6,110],[7,125],[8,140],[9,155],[10,170]]
+    }
+   ]
+  },
+  {
+   "id": "gosbi-exclusive-dlya-sobak-srednih-porod-s-yagnenkom",
+   "brand": "Gosbi Exclusive",
+   "name": "для собак средних пород с ягнёнком",
+   "species": "dog",
+   "source": "wb",
+   "sourceNote": "описание товара на Wildberries",
+   "variants": [
+    {
+     "label": "",
+     "points": [[10,160],[15,220],[20,270],[25,320],[30,370],[35,420],[40,470]]
+    }
+   ]
+  },
+  {
+   "id": "monge-cat-pfb-daily-line-sensitive-s-kuritsey",
+   "brand": "Monge",
+   "name": "Cat PFB Daily Line Sensitive с курицей",
+   "species": "cat",
+   "source": "wb",
+   "sourceNote": "описание товара на Wildberries",
+   "variants": [
+    {
+     "label": "",
+     "points": [[2,30,45],[3,45,60],[4,55,75],[5,65,85],[6,75,100]]
+    }
+   ]
+  },
+  {
+   "id": "monge-natural-superpremium-all-breeds-adult-monoprotein-s-yagnenkom-risom-i-kartofelem",
+   "brand": "Monge",
+   "name": "Natural Superpremium All Breeds Adult Monoprotein с ягнёнком, рисом и картофелем",
+   "species": "dog",
+   "source": "photo",
+   "sourceNote": "фото упаковки, 01.12.2026",
+   "variantLabel": "Образ жизни",
+   "variants": [
+    {
+     "label": "живёт в доме",
+     "points": [[12,186],[14,211],[16,231],[18,250],[20,271],[25,320],[30,367],[40,456],[50,532],[60,610],[70,685],[80,757]]
+    },
+    {
+     "label": "много времени на улице",
+     "points": [[12,205],[14,230],[16,256],[18,276],[20,301],[25,353],[30,405],[40,501],[50,591],[60,678],[70,761],[80,841]]
+    },
+    {
+     "label": "очень активная",
+     "points": [[12,231],[14,256],[16,281],[18,306],[20,331],[25,392],[30,449],[40,551],[50,649],[60,745],[70,836],[80,924]]
+    }
+   ]
+  },
+  {
+   "id": "monge-natural-superpremium-sterilised-monoprotein-s-govyadinoy",
+   "brand": "Monge",
+   "name": "Natural Superpremium Sterilised Monoprotein с говядиной",
+   "species": "cat",
+   "source": "photo",
+   "sourceNote": "фото упаковки, 01.12.2026",
+   "variantLabel": "Телосложение",
+   "variants": [
+    {
+     "label": "нормальный вес",
+     "points": [[3,38],[4,46],[5,53],[6,60],[8,73]]
+    },
+    {
+     "label": "склонность к полноте",
+     "points": [[3,30],[4,37],[5,43],[6,48],[8,58]]
+    },
+    {
+     "label": "недостаточный вес",
+     "points": [[3,46],[4,55],[5,64],[6,72],[8,88]]
+    }
+   ]
+  },
+  {
+   "id": "nature-s-protection-sterilised-cat-s-ptitsey",
+   "brand": "Nature's Protection",
+   "name": "Sterilised Cat с птицей",
+   "species": "cat",
+   "source": "photo",
+   "sourceNote": "фото упаковки, 01.12.2026",
+   "variants": [
+    {
+     "label": "",
+     "points": [[1,22],[2,46],[3,61],[4,74],[5,86],[6,97],[7,107],[8,118]]
+    }
+   ]
+  },
+  {
+   "id": "nature-s-protection-urinary-formula-s",
+   "brand": "Nature's Protection",
+   "name": "Urinary Formula-S",
+   "species": "cat",
+   "source": "photo",
+   "sourceNote": "фото упаковки, 01.12.2026",
+   "variants": [
+    {
+     "label": "",
+     "points": [[1,21],[2,44],[3,57],[4,69],[5,81],[6,91],[7,101],[8,111]]
+    }
+   ]
+  },
+  {
+   "id": "oaks-farm-dlya-vzroslyh-koshek-s-beloy-ryboy",
+   "brand": "OAKs FARM",
+   "name": "для взрослых кошек с белой рыбой",
+   "species": "cat",
+   "source": "wb",
+   "sourceNote": "описание товара на Wildberries",
+   "variants": [
+    {
+     "label": "",
+     "points": [[1,22],[2,48],[
+       2.1,
+       49
+      ],[3,63],[
+       3.1,
+       64
+      ],[4,76],[
+       4.1,
+       77
+      ],[5,88],[
+       5.1,
+       89
+      ],[6,100],[
+       6.1,
+       101
+      ],[7,110],[
+       7.1,
+       111
+      ],[8,121]]
+    }
+   ]
+  },
+  {
+   "id": "oaks-farm-dlya-vzroslyh-koshek-s-lososem",
+   "brand": "OAKs FARM",
+   "name": "для взрослых кошек с лососем",
+   "species": "cat",
+   "source": "wb",
+   "sourceNote": "описание товара на Wildberries",
+   "variants": [
+    {
+     "label": "",
+     "points": [[1,22],[2,46],[3,61],[4,73],[5,85],[6,96],[7,107],[8,117]]
+    }
+   ]
+  },
+  {
+   "id": "oaks-farm-dlya-vzroslyh-koshek-s-seldyu",
+   "brand": "OAKs FARM",
+   "name": "для взрослых кошек с сельдью",
+   "species": "cat",
+   "source": "wb",
+   "sourceNote": "описание товара на Wildberries",
+   "variants": [
+    {
+     "label": "",
+     "points": [[1,21],[2,44],[
+       2.1,
+       45
+      ],[3,57],[
+       3.1,
+       58
+      ],[4,69],[
+       4.1,
+       70
+      ],[5,81],[
+       5.1,
+       82
+      ],[6,91],[
+       6.1,
+       92
+      ],[7,101],[
+       7.1,
+       102
+      ],[8,110]]
+    }
+   ]
+  },
+  {
+   "id": "oaks-farm-dlya-vzroslyh-sobak-melkih-porod-s-yagnenkom",
+   "brand": "OAKs FARM",
+   "name": "для взрослых собак мелких пород с ягненком",
+   "species": "dog",
+   "source": "wb",
+   "sourceNote": "описание товара на Wildberries",
+   "variants": [
+    {
+     "label": "",
+     "points": [[1,32],[2,54],[
+       2.1,
+       55
+      ],[3,73],[
+       3.1,
+       74
+      ],[4,90],[
+       4.1,
+       91
+      ],[5,107],[
+       5.1,
+       108
+      ],[6,123],[
+       6.1,
+       124
+      ],[7,138],[
+       7.1,
+       139
+      ],[8,152],[
+       8.1,
+       153
+      ],[9,166],[
+       9.1,
+       167
+      ],[10,180]]
+    }
+   ]
+  },
+  {
+   "id": "oaks-farm-dlya-koshek-s-lososem-i-krilem",
+   "brand": "OAKs FARM",
+   "name": "для кошек с лососем и крилем",
+   "species": "cat",
+   "source": "wb",
+   "sourceNote": "описание товара на Wildberries",
+   "variants": [
+    {
+     "label": "",
+     "points": [[1,22],[2,48],[
+       2.1,
+       49
+      ],[3,63],[
+       3.1,
+       64
+      ],[4,76],[
+       4.1,
+       77
+      ],[5,88],[
+       5.1,
+       89
+      ],[6,99],[
+       6.1,
+       100
+      ],[7,110],[
+       7.1,
+       111
+      ],[8,121]]
+    }
+   ]
+  },
+  {
+   "id": "oaks-farm-dlya-sobak-melkih-porod-s-beloy-ryboy",
+   "brand": "OAKs FARM",
+   "name": "для собак мелких пород с белой рыбой",
+   "species": "dog",
+   "source": "wb",
+   "sourceNote": "описание товара на Wildberries",
+   "variants": [
+    {
+     "label": "",
+     "points": [[1,31],[2,52],[
+       2.1,
+       53
+      ],[3,71],[
+       3.1,
+       72
+      ],[4,88],[
+       4.1,
+       89
+      ],[5,104],[
+       5.1,
+       105
+      ],[6,120],[
+       6.1,
+       121
+      ],[7,134],[
+       7.1,
+       135
+      ],[8,148],[
+       8.1,
+       149
+      ],[9,162],[
+       9.1,
+       163
+      ],[10,176]]
+    }
+   ]
+  },
+  {
+   "id": "oaks-farm-s-yagnenkom-dlya-sterilizovannyh-koshek",
+   "brand": "OAKs FARM",
+   "name": "с ягненком для стерилизованных кошек",
+   "species": "cat",
+   "source": "wb",
+   "sourceNote": "описание товара на Wildberries",
+   "variants": [
+    {
+     "label": "",
+     "points": [[1,21],[2,45],[
+       2.1,
+       46
+      ],[3,59],[
+       3.1,
+       60
+      ],[4,72],[
+       4.1,
+       73
+      ],[5,84],[
+       5.1,
+       85
+      ],[6,95],[
+       6.1,
+       96
+      ],[7,105],[
+       7.1,
+       106
+      ],[8,115]]
+    }
+   ]
+  },
+  {
+   "id": "primordial-dlya-vzroslyh-sobak-s-sardinami-i-gusem",
+   "brand": "Primordial",
+   "name": "для взрослых собак с сардинами и гусем",
+   "species": "dog",
+   "source": "wb",
+   "sourceNote": "описание товара на Wildberries",
+   "variants": [
+    {
+     "label": "",
+     "points": [[2,45],[4,70],[5,85],[6,95],[7,110],[8,120],[9,130],[10,145],[12,165]]
+    }
+   ]
+  },
+  {
+   "id": "primordial-dlya-sobak-dog-adult-s-utkoy-i-forelyu",
+   "brand": "Primordial",
+   "name": "для собак Dog Adult с уткой и форелью",
+   "species": "dog",
+   "source": "wb",
+   "sourceNote": "описание товара на Wildberries",
+   "variants": [
+    {
+     "label": "",
+     "points": [[4,70],[8,120],[12,160],[16,200],[20,235],[25,280],[30,320],[35,360],[40,400]]
+    }
+   ]
+  },
+  {
+   "id": "primordial-dlya-sobak-dog-adult-mini-s-sardinami-i-gusem",
+   "brand": "Primordial",
+   "name": "для собак Dog Adult Mini с сардинами и гусём",
+   "species": "dog",
+   "source": "wb",
+   "sourceNote": "описание товара на Wildberries",
+   "variants": [
+    {
+     "label": "",
+     "points": [[2,45],[4,70],[5,85],[6,95],[7,110],[8,120],[9,130],[10,145],[12,165]]
+    }
+   ]
+  },
+  {
+   "id": "primordial-dlya-sobak-dog-adult-mini-kaban-i-yagnenok",
+   "brand": "Primordial",
+   "name": "для собак Dog Adult Mini, кабан и ягнёнок",
+   "species": "dog",
+   "source": "wb",
+   "sourceNote": "описание товара на Wildberries",
+   "variants": [
+    {
+     "label": "",
+     "points": [[2,45],[4,70],[5,85],[6,95],[7,110],[8,120],[9,130],[10,145],[12,165]]
+    }
+   ]
+  },
+  {
+   "id": "primordial-dlya-sobak-dog-mini-adult-perepelka-i-utka",
+   "brand": "Primordial",
+   "name": "для собак Dog Mini Adult, перепёлка и утка",
+   "species": "dog",
+   "source": "wb",
+   "sourceNote": "описание товара на Wildberries",
+   "variants": [
+    {
+     "label": "",
+     "points": [[2,40],[4,70],[5,85],[6,95],[7,105],[8,120],[9,130],[10,140],[12,160]]
+    }
+   ]
+  },
+  {
+   "id": "primordial-dog-adult-s-kabanom-i-yagnenkom",
+   "brand": "Primordial",
+   "name": "Dog Adult с кабаном и ягнёнком",
+   "species": "dog",
+   "source": "wb",
+   "sourceNote": "описание товара на Wildberries",
+   "variants": [
+    {
+     "label": "",
+     "points": [[4,70],[8,120],[12,160],[16,205],[20,240],[25,285],[30,325],[35,365],[40,405]]
+    }
+   ]
+  },
+  {
+   "id": "probalance-cat-light-s-indeykoy",
+   "brand": "ProBalance",
+   "name": "Cat Light с индейкой",
+   "species": "cat",
+   "source": "wb",
+   "sourceNote": "описание товара на Wildberries",
+   "variants": [
+    {
+     "label": "",
+     "points": [[2,35,40],[3,45,50],[4,55,60],[5,65,70],[6,75,80]]
+    }
+   ]
+  },
+  {
+   "id": "royal-canin-dlya-koshek-ageing-12",
+   "brand": "Royal Canin",
+   "name": "для кошек Ageing 12+",
+   "species": "cat",
+   "source": "wb",
+   "sourceNote": "описание товара на Wildberries",
+   "variants": [
+    {
+     "label": "",
+     "points": [[2,29],[3,39],[4,48],[5,57]]
+    }
+   ]
+  },
+  {
+   "id": "royal-canin-dlya-koshek-sensible",
+   "brand": "Royal Canin",
+   "name": "для кошек Sensible",
+   "species": "cat",
+   "source": "photo",
+   "sourceNote": "фото упаковки, 01.12.2026",
+   "variantLabel": "Телосложение",
+   "variants": [
+    {
+     "label": "нормальный вес",
+     "points": [[3,39],[4,48],[5,57],[6,64]]
+    },
+    {
+     "label": "склонность к полноте",
+     "points": [[3,31],[4,39],[5,45],[6,51]]
+    }
+   ]
+  },
+  {
+   "id": "royal-canin-hair-skin-care",
+   "brand": "Royal Canin",
+   "name": "Hair & Skin Care",
+   "species": "cat",
+   "source": "photo",
+   "sourceNote": "фото упаковки, 01.12.2026",
+   "variantLabel": "Телосложение",
+   "variants": [
+    {
+     "label": "нормальный вес",
+     "points": [[3,41],[4,50],[5,59],[6,67]]
+    },
+    {
+     "label": "склонность к полноте",
+     "points": [[3,33],[4,40],[5,47],[6,54]]
+    }
+   ]
+  },
+  {
+   "id": "royal-canin-mini-adult-dlya-melkih-porod",
+   "brand": "Royal Canin",
+   "name": "Mini Adult для мелких пород",
+   "species": "dog",
+   "source": "photo",
+   "sourceNote": "фото упаковки, 01.12.2026",
+   "variantLabel": "Активность",
+   "variants": [
+    {
+     "label": "нормальная",
+     "points": [[2,47],[3,63],[4,79],[5,93],[6,106],[7,120],[8,132],[9,144],[10,156]]
+    },
+    {
+     "label": "низкая",
+     "points": [[2,40],[3,55],[4,68],[5,80],[6,92],[7,103],[8,114],[9,125],[10,135]]
+    },
+    {
+     "label": "высокая",
+     "points": [[2,53],[3,72],[4,89],[5,106],[6,121],[7,136],[8,150],[9,164],[10,178]]
+    }
+   ]
+  }
+ ]
+}
