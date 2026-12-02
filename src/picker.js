@@ -12,6 +12,8 @@ const pickerCalc = typeof module !== 'undefined' && typeof require !== 'undefine
   : { normFor, formatResult };
 
 const CLASS_LABEL = { premium: 'Премиум', superpremium: 'Суперпремиум', holistic: 'Холистик' };
+// Сколько кормов показывать. В карточке #1 было 3, по решению владельца — 5.
+const MAX_ITEMS = 5;
 const CLASS_ORDER = ['premium', 'superpremium', 'holistic'];
 // Соседний класс, если своего меньше двух: к холистику и премиуму — суперпремиум,
 // к суперпремиуму — сначала холистик, потом премиум.
@@ -24,6 +26,13 @@ function dogSize(kg) {
   if (kg < 10) return 'mini';
   if (kg < 25) return 'medium';
   return 'large';
+}
+
+// Число из строки (FNV-1a): одинаковая строка — одинаковое число, в браузере и в Node.
+function hash(s) {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
 }
 
 const asList = (v) => (Array.isArray(v) ? v : v == null ? [] : [v]);
@@ -112,32 +121,42 @@ function pick(answers, data) {
     }
   }
 
-  // 3. Отсортировать
+  // 3. Отсортировать. При равенстве — порядок, перемешанный по ответам анкеты, а не по алфавиту каталога:
+  // у разных питомцев разные корма, у одного и того же — всегда одна и та же подборка.
   const prefers = active.filter((r) => r.prefer);
-  const scored = pool.map((x, i) => {
+  const seed = JSON.stringify([a.species, a.age, a.weight, a.sterilised, a.features, a.allergies, a.level]);
+  const scored = pool.map((x) => {
     let score = prefers.filter((r) => Object.entries(r.prefer).some(([field, values]) => overlaps(x.food[field], values))).length;
     if (a.age === 'senior' && asList(x.food.age).includes('senior')) score++;
     const norm = normOf(normsById.get(x.food.id), a);
-    return { ...x, i, score, norm };
+    return { ...x, score, norm, brand: normsById.get(x.food.id).brand, tie: hash(seed + x.food.id) };
   });
   scored.sort((p, q) => (p.nearest - q.nearest) || (q.score - p.score) || (!!q.norm.text - !!p.norm.text)
-    || ((q.norm.sourceKind === 'photo') - (p.norm.sourceKind === 'photo')) || (p.i - q.i));
+    || ((q.norm.sourceKind === 'photo') - (p.norm.sourceKind === 'photo')) || (p.tie - q.tie));
 
-  // 4. Первые три: не больше одного из линейки; «покажите разные» — не больше одного на класс
-  const items = [], lines = new Set(), classes = new Set();
-  for (const x of scored) {
-    if (items.length === 3) break;
-    if (lines.has(x.food.line)) continue;
-    if (a.level === 'any' && x.food.class && classes.has(x.food.class)) continue;
-    lines.add(x.food.line);
-    if (x.food.class) classes.add(x.food.class);
+  // 4. Первые MAX_ITEMS: не больше одного из линейки; «покажите разные» — не больше одного на класс.
+  // Сначала разные марки; вторая линейка той же марки — только если других марок не хватило.
+  const chosen = [], lines = new Set(), classes = new Set(), brands = new Set();
+  for (const sameBrand of [false, true])
+    for (const x of scored) {
+      if (chosen.length === MAX_ITEMS) break;
+      if (chosen.includes(x) || lines.has(x.food.line)) continue;
+      if (!sameBrand && brands.has(x.brand)) continue;
+      if (a.level === 'any' && x.food.class && classes.has(x.food.class)) continue;
+      lines.add(x.food.line);
+      brands.add(x.brand);
+      if (x.food.class) classes.add(x.food.class);
+      chosen.push(x);
+    }
+  chosen.sort((p, q) => scored.indexOf(p) - scored.indexOf(q));
+  const items = chosen.map((x) => {
     const nf = normsById.get(x.food.id);
-    items.push({
+    return {
       id: x.food.id, brand: nf.brand, name: nf.name,
       class: x.food.class, classLabel: CLASS_LABEL[x.food.class] || null,
       nearest: x.nearest, reasons: reasonsFor(x.food, a, allergens), norm: x.norm,
-    });
-  }
+    };
+  });
 
   // «Чем отличаются» — только если в подборке разные классы и у владельца есть текст для пары
   const shown = CLASS_ORDER.filter((c) => items.some((it) => it.class === c));
