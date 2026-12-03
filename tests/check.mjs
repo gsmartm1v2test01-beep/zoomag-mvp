@@ -1,0 +1,73 @@
+// Проверка MVP на Node без зависимостей: node tests/check.mjs
+// Проверяет только итог: «ответы анкеты → подборка» через src/picker.js и совпадение shared/ с лендингом.
+import { readFileSync, existsSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { FILES, defaultLanding } from '../tools/sync-from-landing.mjs';
+import { render, builtNow } from '../tools/build.mjs';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const require = createRequire(import.meta.url);
+const readJson = (p) => JSON.parse(readFileSync(join(root, p), 'utf8'));
+const lf = (s) => s.replace(/\r\n/g, '\n');
+
+let failed = 0, passed = 0;
+function check(name, fn) {
+  try { fn(); passed++; console.log(`ok ${name}`); }
+  catch (e) { failed++; console.log(`FAIL ${name}: ${e.message}`); }
+}
+const assert = (c, m) => { if (!c) throw new Error(m); };
+
+// --- 1. Аллергены: ни один корм с аллергеном где угодно в составе и ни один с неразобранным составом ---
+check('аллергены: в подборке аллергика нет корма с аллергеном и с неразобранным составом', () => {
+  const { pick } = require('../src/picker.js');
+  const data = { norms: readJson('shared/norms.json'), catalog: readJson('data/catalog.json'), rules: readJson('data/rules.json') };
+  const byId = new Map(data.catalog.foods.map((f) => [f.id, f]));
+  const ALLERGIES = ['chicken', 'beef', 'grains', 'fish'];
+  const weights = { cat: [2.5, 4, 6.5], dog: [4, 15, 32] };
+  let runs = 0, shown = 0;
+  for (const species of ['cat', 'dog'])
+    for (const age of ['adult', 'senior'])
+      for (const level of ['premium', 'superpremium', 'holistic', 'any'])
+        for (const weight of weights[species])
+          for (const sterilised of species === 'cat' ? [true, false] : [null])
+            for (const allergies of [...ALLERGIES.map((a) => [a]), ['unknown'], ALLERGIES])
+              for (const extra of [[], ['sensitive', 'weight', 'hair']]) {
+                const answers = { species, age, weight, sterilised, features: ['allergy', ...extra], allergies, level };
+                const res = pick(answers, data);
+                runs++;
+                assert(res.kind === 'pick', `ожидалась подборка: ${JSON.stringify(answers)}`);
+                for (const item of res.items) {
+                  shown++;
+                  const f = byId.get(item.id);
+                  const where = `${item.id} для ${JSON.stringify(answers)}`;
+                  assert(f, `нет в каталоге: ${where}`);
+                  assert(f.compositionParsed, `состав не разобран: ${where}`);
+                  for (const a of allergies) if (a !== 'unknown') assert(!f.allergens[a], `аллерген ${a}: ${where}`);
+                }
+              }
+  assert(shown > 0, `проверка пустая: за ${runs} анкет не показано ни одного корма`);
+  console.log(`   анкет ${runs}, показано кормов ${shown}`);
+});
+
+// --- 2. Страница собрана из текущих данных и скриптов ---
+check('index.html собран из текущих исходников', () => {
+  assert(builtNow() === render(), 'index.html устарел: node tools/build.mjs');
+});
+
+// --- 3. Нормы и калькулятор: копии в shared/ совпадают с лендингом ---
+const landing = process.env.ZOOMAG_LANDING ? resolve(process.env.ZOOMAG_LANDING) : defaultLanding;
+if (!existsSync(join(landing, 'data/norms.json'))) {
+  console.log(`ПРОПУЩЕНО shared совпадает с лендингом: папки ${landing} нет рядом`);
+} else {
+  check('shared совпадает с лендингом', () => {
+    for (const [name, read] of Object.entries(FILES)) {
+      const mine = lf(readFileSync(join(root, 'shared', name), 'utf8'));
+      assert(mine === read(landing), `shared/${name} отличается от лендинга: node tools/sync-from-landing.mjs`);
+    }
+  });
+}
+
+console.log(`${passed} passed, ${failed} failed`);
+process.exit(failed ? 1 : 0);

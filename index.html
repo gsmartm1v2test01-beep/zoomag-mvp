@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Подобрать корм для кошки или собаки — ZooMag</title>
+<meta name="description" content="Ответьте на несколько вопросов о питомце — покажем 2–3 сухих корма и сколько давать в день.">
+<style>
+/* THEME:START */
+/* Копия из zoomag-landing/index.html. Руками не править: node tools/sync-from-landing.mjs */
+:root {
+  /* светлая палитра */
+  --l-bg: #fbf6e9;
+  --l-surface: #ffffff;
+  --l-text: #1f3a2b;
+  --l-muted: #5d6f63;
+  --l-accent: #2f5d3f;
+  --l-accent-contrast: #ffffff;
+  --l-on-accent-muted: #e3ece6;
+  --l-shadow: 0 2px 12px rgba(31, 58, 43, 0.10);
+  /* тёмная палитра */
+  --d-bg: #141c17;
+  --d-surface: #1f2a23;
+  --d-text: #e8efe9;
+  --d-muted: #a9b8ad;
+  --d-accent: #86c99f;
+  --d-accent-contrast: #10231a;
+  --d-on-accent-muted: #1f3a2b;
+  --d-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+  /* общие */
+  --viber: #7360F2;
+  --on-viber: #ffffff;
+  --radius: 16px;
+  /* рисунок лотка (одинаков в обеих темах) */
+  --tray: #4fa3c7;
+  --tray-rim: #3b88ab;
+  --sand: #c9a463;
+  /* рисунок миски с влажным кормом (одинаков в обеих темах) */
+  --bowl: #d65f5f;
+  --bowl-rim: #b84a4a;
+  --meat: #9a5b3c;
+  --carrot: #f29b38;
+  --pea: #6dbb4f;
+  /* текущая тема: по умолчанию светлая */
+  --bg: var(--l-bg);
+  --surface: var(--l-surface);
+  --text: var(--l-text);
+  --muted: var(--l-muted);
+  --accent: var(--l-accent);
+  --accent-contrast: var(--l-accent-contrast);
+  --on-accent-muted: var(--l-on-accent-muted);
+  --shadow: var(--l-shadow);
+  --theme-icon: "🌙";
+  color-scheme: light;
+}
+/* Тема без скриптов: по умолчанию как в системе, кнопка переключает на противоположную */
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(#theme-toggle:checked)) {
+    --bg: var(--d-bg);
+    --surface: var(--d-surface);
+    --text: var(--d-text);
+    --muted: var(--d-muted);
+    --accent: var(--d-accent);
+    --accent-contrast: var(--d-accent-contrast);
+    --on-accent-muted: var(--d-on-accent-muted);
+    --shadow: var(--d-shadow);
+    --theme-icon: "☀️";
+    color-scheme: dark;
+  }
+}
+@media not all and (prefers-color-scheme: dark) {
+  :root:has(#theme-toggle:checked) {
+    --bg: var(--d-bg);
+    --surface: var(--d-surface);
+    --text: var(--d-text);
+    --muted: var(--d-muted);
+    --accent: var(--d-accent);
+    --accent-contrast: var(--d-accent-contrast);
+    --on-accent-muted: var(--d-on-accent-muted);
+    --shadow: var(--d-shadow);
+    --theme-icon: "☀️";
+    color-scheme: dark;
+  }
+}
+/* Тёмная система + нажатая кнопка: работают светлые значения из :root */
+.theme-toggle {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+.theme-btn {
+  position: absolute;
+  top: 12px; right: 12px;
+  display: flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  font-size: 1.375rem;
+  line-height: 1;
+}
+.theme-btn::before { content: var(--theme-icon); }
+.theme-toggle:focus-visible + .theme-btn { outline: 3px solid var(--text); outline-offset: 2px; }
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+/* THEME:END */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+h1, h2, h3, p { margin: 0 0 0.75em; overflow-wrap: anywhere; }
+h1 { font-size: 1.75rem; line-height: 1.2; }
+h2 { font-size: 1.5rem; line-height: 1.25; }
+h3 { font-size: 1.125rem; line-height: 1.3; }
+h2:focus { outline: none; }
+a { color: var(--accent); }
+.container { max-width: 720px; margin: 0 auto; padding: 64px 16px 40px; }
+.lead { color: var(--muted); }
+.muted, .source, .meta { color: var(--muted); font-size: 0.9375rem; }
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  margin: 16px 0;
+  overflow-wrap: anywhere;
+}
+.actions { display: flex; flex-direction: column; gap: 12px; margin: 16px 0 12px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; max-width: 100%; padding: 12px 24px;
+  border: 0; border-radius: var(--radius);
+  font: inherit; font-size: 1.1875rem; font-weight: 700;
+  text-align: center; text-decoration: none; cursor: pointer;
+}
+.btn-tg, .btn-next { background: var(--accent); color: var(--accent-contrast); }
+.btn-viber { background: var(--viber); color: var(--on-viber); }
+.btn-back { background: transparent; color: var(--text); border: 2px solid var(--muted); }
+.btn:focus-visible, .link-btn:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+.link-btn {
+  min-height: 48px; padding: 8px 0; background: none; border: 0;
+  color: var(--accent); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer;
+}
+#progress { color: var(--muted); font-weight: 700; margin: 0 0 8px; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+legend { padding: 0; margin-bottom: 12px; }
+legend h2 { margin: 0; }
+.options { display: grid; gap: 10px; }
+.opt {
+  display: flex; align-items: center; gap: 12px;
+  min-height: 56px; padding: 10px 16px;
+  background: var(--surface); box-shadow: var(--shadow);
+  border: 2px solid transparent; border-radius: var(--radius);
+  cursor: pointer;
+}
+.opt input { width: 22px; height: 22px; margin: 0; flex: none; accent-color: var(--accent); }
+.opt:has(input:checked) { border-color: var(--accent); }
+.opt:has(input:focus-visible) { outline: 3px solid var(--text); outline-offset: 2px; }
+.opt small { display: block; color: var(--muted); font-size: 0.875rem; }
+.opt-stop { border-style: dashed; border-color: var(--muted); }
+.field input {
+  display: block; width: 100%; max-width: 240px; min-height: 48px; margin-top: 4px; padding: 8px 12px;
+  background: var(--bg); color: var(--text); border: 2px solid var(--muted); border-radius: 12px;
+  font: inherit; font-size: 1.25rem;
+}
+.field input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.error { color: var(--bowl-rim); font-weight: 700; min-height: 1.5em; margin: 8px 0 0; }
+.nav { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.nav .btn { flex: 1 1 140px; }
+.summary p { margin-bottom: 4px; }
+.picks { list-style: none; padding: 0; margin: 0; counter-reset: pick; }
+.pick { counter-increment: pick; }
+.pick h3::before { content: counter(pick) ". "; color: var(--accent); }
+.tag { display: inline-block; margin-left: 8px; padding: 0 8px; border-radius: 8px; background: var(--bg); color: var(--text); font-size: 0.8125rem; }
+.reasons { margin: 0 0 8px; padding-left: 0; list-style: none; }
+.reasons li::before { content: "✓ "; color: var(--accent); font-weight: 700; }
+.norm { font-size: 1.25rem; font-weight: 700; color: var(--accent); margin: 8px 0 4px; }
+.note, .explain { background: var(--surface); border-left: 4px solid var(--accent); padding: 12px 16px; border-radius: 8px; }
+.hint { font-weight: 700; color: var(--accent); }
+.msg-label { display: block; font-size: 0.9375rem; color: var(--muted); }
+textarea {
+  display: block; width: 100%; margin: 4px 0 12px; padding: 10px 12px;
+  background: var(--surface); color: var(--text); border: 2px solid var(--muted); border-radius: 12px;
+  font: inherit; font-size: 0.9375rem; resize: vertical;
+}
+[hidden] { display: none !important; }
+@media (min-width: 720px) {
+  h1 { font-size: 2.25rem; }
+  .actions { flex-direction: row; }
+}
+</style>
+</head>
+<body>
+<input type="checkbox" id="theme-toggle" class="theme-toggle">
+<label for="theme-toggle" class="theme-btn"><span class="visually-hidden">Сменить тему: светлая или тёмная</span></label>
+<main class="container">
+  <p class="muted">ZooMag · подбор корма</p>
+  <h1>Подберём сухой корм для кошки или собаки</h1>
+
+  <div id="nojs">
+    <p>Напишите нам в Telegram или Viber: расспросим про питомца и подберём 2–3 варианта.</p>
+    <div class="actions">
+      <a class="btn btn-tg" href="https://t.me/zoomag_by" target="_blank" rel="noopener">Написать в Telegram</a>
+      <a class="btn btn-viber" href="viber://chat?number=%2B375298559903">Написать в Viber</a>
+    </div>
+  </div>
+
+  <div id="app" hidden>
+    <p class="lead">Ответьте на несколько вопросов о питомце — покажем 2–3 корма и сколько давать в день.</p>
+    <p id="progress" aria-live="off"></p>
+    <form id="quiz" novalidate>
+      <fieldset data-step="species">
+        <legend><h2 tabindex="-1">Кто у вас?</h2></legend>
+        <div class="options">
+          <label class="opt"><input type="radio" name="species" value="cat"> Кошка</label>
+          <label class="opt"><input type="radio" name="species" value="dog"> Собака</label>
+        </div>
+        <p class="error" aria-live="polite"></p>
+      </fieldset>
+
+      <fieldset data-step="age" hidden>
+        <legend><h2 tabindex="-1">Сколько лет питомцу?</h2></legend>
+        <div class="options">
+          <label class="opt"><input type="radio" name="age" value="young"> До 1 года</label>
+          <label class="opt"><input type="radio" name="age" value="adult"> 1–7 лет</label>
+          <label class="opt"><input type="radio" name="age" value="senior"> Старше 7 лет</label>
+        </div>
+        <p class="error" aria-live="polite"></p>
+      </fieldset>
+
+      <fieldset data-step="weight" hidden>
+        <legend><h2 tabindex="-1">Сколько весит питомец?</h2></legend>
+        <label class="field">Вес, кг
+          <input id="weight" name="weight" type="text" inputmode="decimal" autocomplete="off" placeholder="например, 4,5">
+        </label>
+        <p class="error" aria-live="polite"></p>
+      </fieldset>
+
+      <fieldset data-step="sterilised" hidden>
+        <legend><h2 tabindex="-1">Кошка стерилизована?</h2></legend>
+        <div class="options">
+          <label class="opt"><input type="radio" name="sterilised" value="yes"> Да</label>
+          <label class="opt"><input type="radio" name="sterilised" value="no"> Нет</label>
+        </div>
+        <p class="error" aria-live="polite"></p>
+      </fieldset>
+
+      <fieldset data-step="features" hidden>
+        <legend><h2 tabindex="-1">Есть особенности?</h2></legend>
+        <p class="muted">Можно отметить несколько.</p>
+        <div class="options">
+          <label class="opt"><input type="checkbox" name="features" value="allergy"> Аллергия или зуд</label>
+          <label class="opt"><input type="checkbox" name="features" value="sensitive"><span>Чувствительное пищеварение<small>без симптомов, просто деликатный желудок</small></span></label>
+          <label class="opt"><input type="checkbox" name="features" value="weight"> Склонность к полноте</label>
+          <label class="opt"><input type="checkbox" name="features" value="hair"> Шерсть, колтуны</label>
+          <label class="opt opt-stop"><input type="checkbox" name="features" value="symptoms"><span>Сейчас есть симптомы<small>рвота, понос, кровь, отказ от еды, резкое похудение, проблемы с туалетом</small></span></label>
+          <label class="opt"><input type="checkbox" name="features" value="none"> Нет</label>
+        </div>
+        <p class="error" aria-live="polite"></p>
+      </fieldset>
+
+      <fieldset data-step="allergies" hidden>
+        <legend><h2 tabindex="-1">На что аллергия?</h2></legend>
+        <p class="muted">Можно отметить несколько.</p>
+        <div class="options">
+          <label class="opt"><input type="checkbox" name="allergies" value="chicken"> Курица</label>
+          <label class="opt"><input type="checkbox" name="allergies" value="beef"> Говядина</label>
+          <label class="opt"><input type="checkbox" name="allergies" value="grains"> Злаки</label>
+          <label class="opt"><input type="checkbox" name="allergies" value="fish"> Рыба</label>
+          <label class="opt"><input type="checkbox" name="allergies" value="unknown"> Не знаем</label>
+        </div>
+        <p class="error" aria-live="polite"></p>
+      </fieldset>
+
+      <fieldset data-step="level" hidden>
+        <legend><h2 tabindex="-1">Какой уровень корма?</h2></legend>
+        <div class="options">
+          <label class="opt"><input type="radio" name="level" value="premium"> Премиум</label>
+          <label class="opt"><input type="radio" name="level" value="superpremium"> Суперпремиум</label>
+          <label class="opt"><input type="radio" name="level" value="holistic"> Холистик</label>
+          <label class="opt"><input type="radio" name="level" value="any"> Не знаю, покажите разные</label>
+        </div>
+        <p class="error" aria-live="polite"></p>
+      </fieldset>
+
+      <div class="nav">
+        <button type="button" id="back" class="btn btn-back">Назад</button>
+        <button type="submit" class="btn btn-next">Дальше</button>
+      </div>
+    </form>
+    <section id="result" hidden></section>
+    <p id="live" class="visually-hidden" aria-live="polite"></p>
+  </div>
+</main>
+<!-- NORMS:START -->
+<script type="application/json" id="norms-data">{"updated":"2026-12-01","foods":[{"id":"almo-nature-dlya-sobak-krupnyh-porod-s-yagnenkom","brand":"Almo Nature","name":"для собак крупных пород с ягненком","species":"dog","source":"wb","sourceNote":"описание товара на Wildberries","variants":[{"label":"","points":[[30,290],[40,380],[50,450]]}]},{"id":"almo-nature-life-maintenance-s-govyadinoy","brand":"Almo Nature","name":"Life Maintenance с говядиной","species":"dog","source":"photo","sourceNote":"фото упаковки, 01.12.2026","variants":[{"label":"","points":[[1,30],[2,45],[3,45],[4,65],[5,65],[6,85],[7,85],[8,105],[9,105],[10,120]]}]},{"id":"almo-nature-life-maintenance-s-yagnenkom","brand":"Almo Nature","name":"Life Maintenance с ягнёнком","species":"dog","source":"photo","sourceNote":"фото упаковки, 03.12.2026","variants":[{"label":"","points":[[1,30],[2,45],[3,45],[4,65],[5,65],[6,85],[7,85],[8,105],[9,105],[10,120]]}]},{"id":"award-dlya-koshek-krupnyh-porod-iz-govyadiny","brand":"Award","name":"для кошек крупных пород из говядины","species":"cat","source":"photo","sourceNote":"таблица линейки по фото упаковки, 01.12.2026","variants":[{"label":"","points":[[2,36,43],[3,55,65],[4,72,83],[5,80,90],[6,92,100],[7,102,115]]}]},{"id":"award-dlya-koshek-hairball-indoor-iz-utki","brand":"Award","name":"для кошек Hairball & Indoor из утки","species":"cat","source":"photo","sourceNote":"таблица линейки по фото упаковки, 01.12.2026","variants":[{"label":"","points":[[2,36,43],[3,55,65],[4,72,83],[5,80,90],[6,92,100],[7,102,115]]}]},{"id":"award-dlya-koshek-sterilized-s-beloy-ryboy","brand":"Award","name":"для кошек Sterilized с белой рыбой","species":"cat","source":"photo","sourceNote":"таблица линейки по фото упаковки, 01.12.2026","variants":[{"label":"","points":[[2,36,43],[3,55,65],[4,72,83],[5,80,90],[6,92,100],[7,102,115]]}]},{"id":"award-dlya-koshek-urinary-iz-kuritsy","brand":"Award","name":"для кошек Urinary из курицы","species":"cat","source":"photo","sourceNote":"таблица линейки по фото упаковки, 01.12.2026","variants":[{"label":"","points":[[2,36,43],[3,55,65],[4,72,83],[5,80,90],[6,92,100],[7,102,115]]}]},{"id":"award-adult-dlya-sobak-s-yagnenkom","brand":"Award","name":"Adult для собак с Ягнёнком","species":"dog","source":"wb","sourceNote":"описание товара на Wildberries","variants":[{"label":"","points":[[5,90],[10,180],[15,245],[20,290],[25,350],[30,420],[35,450],[40,510],[45,550],[50,610],[55,655],[60,710]]}]},{"id":"bon-appetit-gourmand-cat-s-lososem-kuritsey-i-risom","brand":"Bon Appetit","name":"Gourmand Cat с лососем, курицей и рисом","species":"cat","source":"wb","sourceNote":"описание товара на Wildberries","variants":[{"label":"","points":[[2,30,40],[3,40,55],[4,55,65],[5,65,75]]}]},{"id":"bon-appetit-sterilized-cat-s-lososem-kuritsey-i-risom","brand":"Bon Appetit","name":"Sterilized Cat с лососем, курицей и рисом","species":"cat","source":"wb","sourceNote":"описание товара на Wildberries","variants":[{"label":"","points":[[2,30,40],[3,40,55],[4,55,65],[5,65,75]]}]},{"id":"bon-appetit-urinary-cat-s-lososem-kuritsey-i-risom","brand":"Bon Appetit","name":"Urinary Cat с лососем, курицей и рисом","species":"cat","source":"wb","sourceNote":"описание товара на Wildberries","variants":[{"label":"","points":[[2,30,40],[3,40,55],[4,55,65],[5,65,75]]}]},{"id":"brit-care-cat-anti-hairbal-s-beloy-ryboy","brand":"Brit Care","name":"Cat Anti-Hairbal с белой рыбой","species":"cat","source":"photo","sourceNote":"фото упаковки, 01.12.2026","variantLabel":"Телосложение","variants":[{"label":"нормальный вес","points":[[3,56],[5,79],[7,98],[9,117],[11,133]]},{"label":"склонность к полноте","points":[[3,42],[5,59],[7,74],[9,87],[11,100]]}]},{"id":"brit-care-cat-delicitus-s-indeykoy-i-utkoy","brand":"Brit Care","name":"Cat Delicitus с индейкой и уткой","species":"cat","source":"photo","sourceNote":"фото упаковки, 01.12.2026","variantLabel":"Телосложение","variants":[{"label":"нормальный вес","points":[[3,56],[5,79],[7,100],[9,118],[11,135]]},{"label":"склонность к полноте","points":[[3,42],[5,60],[7,75],[9,88],[11,101]]}]},{"id":"brit-care-cat-indoor-stool-s-indeykoy-i-lososem","brand":"Brit Care","name":"Cat Indoor stool с индейкой и лососем","species":"cat","source":"photo","sourceNote":"фото упаковки, 01.12.2026","variantLabel":"Телосложение","variants":[{"label":"нормальный вес","points":[[3,58],[5,81],[7,102],[9,121],[11,138]]},{"label":"склонность к полноте","points":[[3,43],[5,61],[7,77],[9,91],[11,104]]}]},{"id":"brit-care-cat-sensitive-s-indeykoy-i-yagnenkom","brand":"Brit Care","name":"Cat Sensitive с индейкой и ягнёнком","species":"cat","source":"photo","sourceNote":"фото упаковки, 01.12.2026","variantLabel":"Телосложение","variants":[{"label":"нормальный вес","points":[[3,55],[5,78],[7,97],[9,115],[11,132]]},{"label":"склонность к полноте","points":[[3,41],[5,58],[7,73],[9,86],[11,99]]}]},{"id":"brit-care-cat-sterilised-s-morskoy-ryboy-i-indeykoy","brand":"Brit Care","name":"Cat Sterilised с морской рыбой и индейкой","species":"cat","source":"photo","sourceNote":"фото упаковки, 01.12.2026","variantLabel":"Телосложение","variants":[{"label":"нормальный вес","points":[[3,44],[5,62],[7,78],[9,92],[11,105]]},{"label":"склонность к полноте","points":[[3,31],[5,43],[7,54],[9,64],[11,73]]}]},{"id":"brit-care-cat-sterilised-metabolic-s-indeykoy","brand":"Brit Care","name":"Cat Sterilised Metabolic с индейкой","species":"cat","source":"photo","sourceNote":"фото упаковки, 01.12.2026","variantLabel":"Телосложение","variants":[{"label":"нормальный вес","points":[[3,44],[5,62],[7,77],[9,91],[11,104]]},{"label":"склонность к полноте","points":[[3,30],[5,43],[7,53],[9,63],[11,72]]}]},{"id":"brit-care-cat-sterilised-urinary-s-indeykoy-i-utkoy","brand":"Brit Care","name":"Cat Sterilised Urinary с индейкой и уткой","species":"cat","source":"photo","sourceNote":"фото упаковки, 01.12.2026","variantLabel":"Телосложение","variants":[{"label":"нормальный вес","points":[[3,43],[5,61],[7,76],[9,90],[11,103]]},{"label":"склонность к полноте","points":[[3,30],[5,42],[7,53],[9,63],[11,72]]}]},{"id":"brit-premium-dlya-koshek-adult-chicken-s-kuritsey","brand":"Brit Premium","name":"для кошек Adult Chicken с курицей","species":"cat","source":"photo","sourceNote":"фото упаковки, 01.12.2026","variants":[{"label":"","points":[[1,15],[3,46],[5,67],[7,80],[8,92],[10,115]]}]},{"id":"brit-premium-dlya-koshek-adult-salmon-s-lososem","brand":"Brit Premium","name":"для кошек Adult Salmon с лососем","species":"cat","source":"photo","sourceNote":"фото упаковки, 01.12.2026","variants":[{"label":"","points":[[2,31],[3,46],[5,67],[7,80],[8,92],[10,115]]}]},{"id":"brit-premium-dlya-koshek-sensitive-s-yagnenkom-i-indeykoy","brand":"Brit Premium","name":"для кошек Sensitive с ягненком и индейкой","species":"cat","source":"photo","sourceNote":"фото упаковки, 01.12.2026","variants":[{"label":"","points":[[2,30],[3,45],[5,66],[7,79],[8,90],[10,113]]}]},{"id":"brit-premium-dlya-sterilizovannyh-koshek-s-kuritsey","brand":"Brit Premium","name":"для стерилизованных кошек с курицей","species":"cat","source":"photo","sourceNote":"фото упаковки, 01.12.2026","variants":[{"label":"","points":[[2,32],[3,47],[5,69],[7,83],[8,95],[10,118]]}]},{"id":"brit-premium-s-indeykoy-yagnenkom-dlya-sobak-melkih-porod","brand":"Brit Premium","name":"с индейкой, ягнёнком для собак мелких пород","species":"dog","source":"photo","sourceNote":"фото упаковки, 01.12.2026","variants":[{"label":"","points":[[1,26],[2,43],[3,58],[4,71],[5,84],[6,96],[7,107],[8,119],[9,129],[10,140]]}]},{"id":"brit-premium-cat-sterilised-duck-chicken-s-utkoy","brand":"Brit Premium","name":"Cat Sterilised Duck&Chicken с уткой","species":"cat","source":"photo","sourceNote":"таблица линейки по фото упаковки, 01.12.2026","variants":[{"label":"","points":[[2,32],[3,48],[5,70],[7,84],[8,96],[10,120]]}]},{"id":"brit-premium-cat-sterilized-s-lososem-i-kuritsey","brand":"Brit Premium","name":"Cat Sterilized с лососем и курицей","species":"cat","source":"photo","sourceNote":"таблица линейки по фото упаковки, 01.12.2026","variants":[{"label":"","points":[[2,32],[3,48],[5,70],[7,84],[8,96],[10,120]]}]},{"id":"gemon-dlya-sterilizovannyh-koshek-s-govyadinoy","brand":"Gemon","name":"для стерилизованных кошек с говядиной","species":"cat","source":"wb","sourceNote":"описание товара на Wildberries","variants":[{"label":"","points":[[3,38],[4,46],[5,53],[6,60],[8,72]]}]},{"id":"gosbi-exclusive-dlya-koshek-s-kuritsey-i-lososya","brand":"Gosbi Exclusive","name":"для кошек с курицей и лосося","species":"cat","source":"wb","sourceNote":"описание товара на Wildberries","variants":[{"label":"","points":[[3,45],[4,60],[5,70],[6,80],[7,90],[8,100],[9,110],[10,120]]}]},{"id":"gosbi-exclusive-dlya-sobak-melkih-porod-s-yagnenkom","brand":"Gosbi Exclusive","name":"для собак мелких пород с ягнёнком","species":"dog","source":"wb","sourceNote":"описание товара на Wildberries","variants":[{"label":"","points":[[2,50],[3,65],[4,80],[5,95],[6,110],[7,125],[8,140],[9,155],[10,170]]}]},{"id":"gosbi-exclusive-dlya-sobak-srednih-porod-s-yagnenkom","brand":"Gosbi Exclusive","name":"для собак средних пород с ягнёнком","species":"dog","source":"wb","sourceNote":"описание товара на Wildberries","variants":[{"label":"","points":[[10,160],[15,220],[20,270],[25,320],[30,370],[35,420],[40,470]]}]},{"id":"monge-bwild-grain-free-sterilised-cat-s-tuntsom","brand":"Monge","name":"BWILD Grain Free Sterilised Cat с тунцом","species":"cat","source":"photo","sourceNote":"фото упаковки, 01.12.2026","variantLabel":"Телосложение","variants":[{"label":"нормальный вес","points":[[3,38],[4,46],[5,54],[6,61],[8,74]]},{"label":"склонность к полноте","points":[[3,31],[4,37],[5,43],[6,49],[8,59]]},{"label":"недостаточный вес","points":[[3,46],[4,56],[5,65],[6,73],[8,89]]}]},{"id":"monge-cat-bwild-grain-free-s-lososem","brand":"Monge","name":"Cat Bwild Grain Free с лососем","species":"cat","source":"photo","sourceNote":"фото упаковки, 01.12.2026","variantLabel":"Телосложение","variants":[{"label":"нормальный вес","points":[[3,37],[4,44],[5,52],[6,58],[8,71]]},{"label":"склонность к полноте","points":[[3,29],[4,36],[5,41],[6,47],[8,56]]},{"label":"недостаточный вес","points":[[3,44],[4,53],[5,62],[6,70],[8,85]]}]},{"id":"monge-cat-bwild-low-grain-s-zaytsem","brand":"Monge","name":"Cat BWild LOW GRAIN с зайцем","species":"cat","source":"photo","sourceNote":"фото упаковки, 01.12.2026","variantLabel":"Телосложение","variants":[{"label":"нормальный вес","points":[[3,35],[4,45],[5,50],[6,55],[8,70]]},{"label":"склонность к полноте","points":[[3,30],[4,35],[5,40],[6,45],[8,55]]},{"label":"недостаточный вес","points":[[3,45],[4,50],[5,60],[6,70],[8,80]]}]},{"id":"monge-cat-pfb-daily-line-sensitive-s-kuritsey","brand":"Monge","name":"Cat PFB Daily Line Sensitive с курицей","species":"cat","source":"wb","sourceNote":"описание товара на Wildberries","variants":[{"label":"","points":[[2,30,45],[3,45,60],[4,55,75],[5,65,85],[6,75,100]]}]},{"id":"monge-dog-monoprotein-mini-s-lososem","brand":"Monge","name":"Dog Monoprotein Mini с лососем","species":"dog","source":"photo","sourceNote":"фото упаковки, 01.12.2026","variantLabel":"Образ жизни","variants":[{"label":"живёт в доме","points":[[2,45],[3,61],[5,90],[8,128],[10,151],[12,173]]},{"label":"много времени на улице","points":[[2,55],[3,75],[5,110],[8,156],[10,185],[12,212]]},{"label":"очень активная","points":[[2,67],[3,91],[5,133],[8,189],[10,224],[12,257]]}]},{"id":"monge-natural-superpremium-adult-light-s-indeykoy","brand":"Monge","name":"Natural Superpremium Adult Light с индейкой","species":"cat","source":"photo","sourceNote":"фото упаковки, 03.12.2026","variantLabel":"Телосложение","variants":[{"label":"нормальный вес","points":[[3,42],[4,50],[5,60],[6,67],[8,82]]},{"label":"склонность к полноте","points":[[3,34],[4,40],[5,48],[6,54],[8,65]]},{"label":"недостаточный вес","points":[[3,50],[4,62],[5,72],[6,80],[8,98]]}]},{"id":"monge-natural-superpremium-adult-monoprotein-s-krolikom","brand":"Monge","name":"Natural Superpremium Adult Monoprotein с кроликом","species":"cat","source":"photo","sourceNote":"фото упаковки, 03.12.2026","variantLabel":"Телосложение","variants":[{"label":"нормальный вес","points":[[3,37],[4,45],[5,52],[6,59],[8,71]]},{"label":"склонность к полноте","points":[[3,30],[4,36],[5,42],[6,47],[8,57]]},{"label":"недостаточный вес","points":[[3,44],[4,54],[5,62],[6,71],[8,86]]}]},{"id":"monge-natural-superpremium-adult-monoprotein-s-lososem","brand":"Monge","name":"Natural Superpremium Adult Monoprotein с лососем","species":"cat","source":"photo","sourceNote":"фото упаковки, 03.12.2026","variantLabel":"Телосложение","variants":[{"label":"нормальный вес","points":[[3,41],[4,49],[5,57],[6,65],[8,78]]},{"label":"склонность к полноте","points":[[3,33],[4,40],[5,46],[6,52],[8,63]]},{"label":"недостаточный вес","points":[[3,49],[4,59],[5,69],[6,78],[8,94]]}]},{"id":"monge-natural-superpremium-all-breeds-adult-monoprotein-s-yagnenkom-risom-i-kartofelem","brand":"Monge","name":"Natural Superpremium All Breeds Adult Monoprotein с ягнёнком, рисом и картофелем","species":"dog","source":"photo","sourceNote":"фото упаковки, 01.12.2026","variantLabel":"Образ жизни","variants":[{"label":"живёт в доме","points":[[12,186],[14,211],[16,231],[18,250],[20,271],[25,320],[30,367],[40,456],[50,532],[60,610],[70,685],[80,757]]},{"label":"много времени на улице","points":[[12,205],[14,230],[16,256],[18,276],[20,301],[25,353],[30,405],[40,501],[50,591],[60,678],[70,761],[80,841]]},{"label":"очень активная","points":[[12,231],[14,256],[16,281],[18,306],[20,331],[25,392],[30,449],[40,551],[50,649],[60,745],[70,836],[80,924]]}]},{"id":"monge-natural-superpremium-hairball-s-kuritsey","brand":"Monge","name":"Natural Superpremium Hairball с курицей","species":"cat","source":"photo","sourceNote":"фото упаковки, 03.12.2026","variantLabel":"Телосложение","variants":[{"label":"нормальный вес","points":[[3,36],[4,43],[5,50],[6,57],[8,69]]},{"label":"склонность к полноте","points":[[3,28],[4,35],[5,40],[6,45],[8,55]]},{"label":"недостаточный вес","points":[[3,43],[4,52],[5,60],[6,68],[8,82]]}]},{"id":"monge-natural-superpremium-sterilised-s-kuritsey","brand":"Monge","name":"Natural Superpremium Sterilised с курицей","species":"cat","source":"photo","sourceNote":"фото упаковки, 03.12.2026","variantLabel":"Телосложение","variants":[{"label":"нормальный вес","points":[[3,41],[4,49],[5,57],[6,65],[8,78]]},{"label":"склонность к полноте","points":[[3,33],[4,39],[5,46],[6,52],[8,63]]},{"label":"недостаточный вес","points":[[3,49],[4,59],[5,69],[6,78],[8,94]]}]},{"id":"monge-natural-superpremium-sterilised-monoprotein-s-govyadinoy","brand":"Monge","name":"Natural Superpremium Sterilised Monoprotein с говядиной","species":"cat","source":"photo","sourceNote":"фото упаковки, 01.12.2026","variantLabel":"Телосложение","variants":[{"label":"нормальный вес","points":[[3,38],[4,46],[5,53],[6,60],[8,73]]},{"label":"склонность к полноте","points":[[3,30],[4,37],[5,43],[6,48],[8,58]]},{"label":"недостаточный вес","points":[[3,46],[4,55],[5,64],[6,72],[8,88]]}]},{"id":"monge-natural-superpremium-sterilised-monoprotein-s-utkoy","brand":"Monge","name":"Natural Superpremium Sterilised Monoprotein с уткой","species":"cat","source":"photo","sourceNote":"фото упаковки, 03.12.2026","variantLabel":"Телосложение","variants":[{"label":"нормальный вес","points":[[3,39],[4,47],[5,55],[6,62],[8,75]]},{"label":"склонность к полноте","points":[[3,31],[4,38],[5,44],[6,49],[8,60]]},{"label":"недостаточный вес","points":[[3,47],[4,56],[5,65],[6,74],[8,90]]}]},{"id":"monge-natural-superpremium-urinary-s-kuritsey","brand":"Monge","name":"Natural Superpremium Urinary с курицей","species":"cat","source":"photo","sourceNote":"фото упаковки, 03.12.2026","variantLabel":"Телосложение","variants":[{"label":"нормальный вес","points":[[3,35],[4,42],[5,49],[6,55],[8,67]]},{"label":"склонность к полноте","points":[[3,28],[4,34],[5,39],[6,44],[8,54]]},{"label":"недостаточный вес","points":[[3,42],[4,51],[5,59],[6,66],[8,80]]}]},{"id":"nature-s-protection-sterilised-cat-s-ptitsey","brand":"Nature's Protection","name":"Sterilised Cat с птицей","species":"cat","source":"photo","sourceNote":"фото упаковки, 01.12.2026","variants":[{"label":"","points":[[1,22],[2,46],[3,61],[4,74],[5,86],[6,97],[7,107],[8,118]]}]},{"id":"nature-s-protection-urinary-formula-s","brand":"Nature's Protection","name":"Urinary Formula-S","species":"cat","source":"photo","sourceNote":"фото упаковки, 01.12.2026","variants":[{"label":"","points":[[1,21],[2,44],[3,57],[4,69],[5,81],[6,91],[7,101],[8,111]]}]},{"id":"oaks-farm-dlya-vzroslyh-koshek-s-beloy-ryboy","brand":"OAKs FARM","name":"для взрослых кошек с белой рыбой","species":"cat","source":"wb","sourceNote":"описание товара на Wildberries","variants":[{"label":"","points":[[1,22],[2,48],[2.1,49],[3,63],[3.1,64],[4,76],[4.1,77],[5,88],[5.1,89],[6,100],[6.1,101],[7,110],[7.1,111],[8,121]]}]},{"id":"oaks-farm-dlya-vzroslyh-koshek-s-lososem","brand":"OAKs FARM","name":"для взрослых кошек с лососем","species":"cat","source":"wb","sourceNote":"описание товара на Wildberries","variants":[{"label":"","points":[[1,22],[2,46],[3,61],[4,73],[5,85],[6,96],[7,107],[8,117]]}]},{"id":"oaks-farm-dlya-vzroslyh-koshek-s-seldyu","brand":"OAKs FARM","name":"для взрослых кошек с сельдью","species":"cat","source":"wb","sourceNote":"описание товара на Wildberries","variants":[{"label":"","points":[[1,21],[2,44],[2.1,45],[3,57],[3.1,58],[4,69],[4.1,70],[5,81],[5.1,82],[6,91],[6.1,92],[7,101],[7.1,102],[8,110]]}]},{"id":"oaks-farm-dlya-vzroslyh-sobak-melkih-porod-s-yagnenkom","brand":"OAKs FARM","name":"для взрослых собак мелких пород с ягненком","species":"dog","source":"wb","sourceNote":"описание товара на Wildberries","variants":[{"label":"","points":[[1,32],[2,54],[2.1,55],[3,73],[3.1,74],[4,90],[4.1,91],[5,107],[5.1,108],[6,123],[6.1,124],[7,138],[7.1,139],[8,152],[8.1,153],[9,166],[9.1,167],[10,180]]}]},{"id":"oaks-farm-dlya-koshek-s-lososem-i-krilem","brand":"OAKs FARM","name":"для кошек с лососем и крилем","species":"cat","source":"wb","sourceNote":"описание товара на Wildberries","variants":[{"label":"","points":[[1,22],[2,48],[2.1,49],[3,63],[3.1,64],[4,76],[4.1,77],[5,88],[5.1,89],[6,99],[6.1,100],[7,110],[7.1,111],[8,121]]}]},{"id":"oaks-farm-dlya-sobak-melkih-porod-s-beloy-ryboy","brand":"OAKs FARM","name":"для собак мелких пород с белой рыбой","species":"dog","source":"wb","sourceNote":"описание товара на Wildberries","variants":[{"label":"","points":[[1,31],[2,52],[2.1,53],[3,71],[3.1,72],[4,88],[4.1,89],[5,104],[5.1,105],[6,120],[6.1,121],[7,134],[7.1,135],[8,148],[8.1,149],[9,162],[9.1,163],[10,176]]}]},{"id":"oaks-farm-s-yagnenkom-dlya-sterilizovannyh-koshek","brand":"OAKs FARM","name":"с ягненком для стерилизованных кошек","species":"cat","source":"wb","sourceNote":"описание товара на Wildberries","variants":[{"label":"","points":[[1,21],[2,45],[2.1,46],[3,59],[3.1,60],[4,72],[4.1,73],[5,84],[5.1,85],[6,95],[6.1,96],[7,105],[7.1,106],[8,115]]}]},{"id":"primordial-dlya-vzroslyh-sobak-s-sardinami-i-gusem","brand":"Primordial","name":"для взрослых собак с сардинами и гусем","species":"dog","source":"wb","sourceNote":"описание товара на Wildberries","variants":[{"label":"","points":[[2,45],[4,70],[5,85],[6,95],[7,110],[8,120],[9,130],[10,145],[12,165]]}]},{"id":"primordial-dlya-sobak-dog-adult-s-utkoy-i-forelyu","brand":"Primordial","name":"для собак Dog Adult с уткой и форелью","species":"dog","source":"wb","sourceNote":"описание товара на Wildberries","variants":[{"label":"","points":[[4,70],[8,120],[12,160],[16,200],[20,235],[25,280],[30,320],[35,360],[40,400]]}]},{"id":"primordial-dlya-sobak-dog-adult-mini-s-sardinami-i-gusem","brand":"Primordial","name":"для собак Dog Adult Mini с сардинами и гусём","species":"dog","source":"wb","sourceNote":"описание товара на Wildberries","variants":[{"label":"","points":[[2,45],[4,70],[5,85],[6,95],[7,110],[8,120],[9,130],[10,145],[12,165]]}]},{"id":"primordial-dlya-sobak-dog-adult-mini-kaban-i-yagnenok","brand":"Primordial","name":"для собак Dog Adult Mini, кабан и ягнёнок","species":"dog","source":"wb","sourceNote":"описание товара на Wildberries","variants":[{"label":"","points":[[2,45],[4,70],[5,85],[6,95],[7,110],[8,120],[9,130],[10,145],[12,165]]}]},{"id":"primordial-dlya-sobak-dog-mini-adult-perepelka-i-utka","brand":"Primordial","name":"для собак Dog Mini Adult, перепёлка и утка","species":"dog","source":"wb","sourceNote":"описание товара на Wildberries","variants":[{"label":"","points":[[2,40],[4,70],[5,85],[6,95],[7,105],[8,120],[9,130],[10,140],[12,160]]}]},{"id":"primordial-dog-adult-s-kabanom-i-yagnenkom","brand":"Primordial","name":"Dog Adult с кабаном и ягнёнком","species":"dog","source":"wb","sourceNote":"описание товара на Wildberries","variants":[{"label":"","points":[[4,70],[8,120],[12,160],[16,205],[20,240],[25,285],[30,325],[35,365],[40,405]]}]},{"id":"probalance-cat-light-s-indeykoy","brand":"ProBalance","name":"Cat Light с индейкой","species":"cat","source":"wb","sourceNote":"описание товара на Wildberries","variants":[{"label":"","points":[[2,35,40],[3,45,50],[4,55,60],[5,65,70],[6,75,80]]}]},{"id":"royal-canin-dlya-koshek-ageing-12","brand":"Royal Canin","name":"для кошек Ageing 12+","species":"cat","source":"wb","sourceNote":"описание товара на Wildberries","variants":[{"label":"","points":[[2,29],[3,39],[4,48],[5,57]]}]},{"id":"royal-canin-dlya-koshek-sensible","brand":"Royal Canin","name":"для кошек Sensible","species":"cat","source":"photo","sourceNote":"фото упаковки, 01.12.2026","variantLabel":"Телосложение","variants":[{"label":"нормальный вес","points":[[3,39],[4,48],[5,57],[6,64]]},{"label":"склонность к полноте","points":[[3,31],[4,39],[5,45],[6,51]]}]},{"id":"royal-canin-hair-skin-care","brand":"Royal Canin","name":"Hair & Skin Care","species":"cat","source":"photo","sourceNote":"фото упаковки, 01.12.2026","variantLabel":"Телосложение","variants":[{"label":"нормальный вес","points":[[3,41],[4,50],[5,59],[6,67]]},{"label":"склонность к полноте","points":[[3,33],[4,40],[5,47],[6,54]]}]},{"id":"royal-canin-mini-adult-dlya-melkih-porod","brand":"Royal Canin","name":"Mini Adult для мелких пород","species":"dog","source":"photo","sourceNote":"фото упаковки, 01.12.2026","variantLabel":"Активность","variants":[{"label":"нормальная","points":[[2,47],[3,63],[4,79],[5,93],[6,106],[7,120],[8,132],[9,144],[10,156]]},{"label":"низкая","points":[[2,40],[3,55],[4,68],[5,80],[6,92],[7,103],[8,114],[9,125],[10,135]]},{"label":"высокая","points":[[2,53],[3,72],[4,89],[5,106],[6,121],[7,136],[8,150],[9,164],[10,178]]}]}]}</script>
+<!-- NORMS:END -->
+<!-- CATALOG:START -->
+<script type="application/json" id="catalog-data">{"updated":"2026-12-03","foods":[{"id":"almo-nature-dlya-sobak-krupnyh-porod-s-yagnenkom","line":"almo-nature-dog-dlya-sobak-krupnyh-porod","type":"dry","class":"holistic","age":["adult"],"purpose":[],"protein":["lamb"],"allergens":{"chicken":false,"beef":false,"fish":false,"grains":false},"compositionParsed":false,"grainFree":false,"size":"large","tags":[],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","size":"название","allergens":"не разобран","class":"таблица владельца: В названии и описании нет указания","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"almo-nature-life-maintenance-s-govyadinoy","line":"almo-nature-dog-life-maintenance","type":"dry","class":"holistic","age":["adult"],"purpose":[],"protein":["beef"],"allergens":{"chicken":false,"beef":true,"fish":false,"grains":false},"compositionParsed":false,"grainFree":false,"size":null,"tags":[],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","size":"название","allergens":"не разобран","class":"таблица владельца: со слов владельца","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"almo-nature-life-maintenance-s-yagnenkom","line":"almo-nature-dog-life-maintenance","type":"dry","class":"holistic","age":["adult"],"purpose":[],"protein":["lamb"],"allergens":{"chicken":false,"beef":false,"fish":false,"grains":false},"compositionParsed":false,"grainFree":false,"size":null,"tags":[],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","size":"название","allergens":"не разобран","class":"таблица владельца: со слов владельца","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"award-dlya-koshek-krupnyh-porod-iz-govyadiny","line":"award-cat-dlya-koshek-krupnyh-porod","type":"dry","class":"superpremium","age":["adult"],"purpose":[],"protein":["beef"],"allergens":{"chicken":false,"beef":true,"fish":false,"grains":false},"compositionParsed":false,"grainFree":false,"size":null,"tags":[],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","allergens":"не разобран","class":"таблица владельца: В названии и описании нет указания","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"award-dlya-koshek-hairball-indoor-iz-utki","line":"award-cat-dlya-koshek-hairball-indoor","type":"dry","class":"superpremium","age":["adult"],"purpose":["hairball"],"protein":["duck"],"allergens":{"chicken":false,"beef":false,"fish":false,"grains":false},"compositionParsed":false,"grainFree":false,"size":null,"tags":[],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","allergens":"не разобран","class":"таблица владельца: В названии и описании нет указания","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"award-dlya-koshek-sterilized-s-beloy-ryboy","line":"award-cat-dlya-koshek-sterilized","type":"dry","class":"superpremium","age":["adult"],"purpose":["sterilised"],"protein":["fish"],"allergens":{"chicken":false,"beef":false,"fish":true,"grains":false},"compositionParsed":false,"grainFree":false,"size":null,"tags":[],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","allergens":"не разобран","class":"таблица владельца: В названии и описании нет указания","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"award-dlya-koshek-urinary-iz-kuritsy","line":"award-cat-dlya-koshek-urinary","type":"dry","class":"superpremium","age":["adult"],"purpose":["urinary"],"protein":["chicken"],"allergens":{"chicken":true,"beef":false,"fish":false,"grains":false},"compositionParsed":false,"grainFree":false,"size":null,"tags":[],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","allergens":"не разобран","class":"таблица владельца: В названии и описании нет указания","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"award-adult-dlya-sobak-s-yagnenkom","line":"award-dog-adult-dlya-sobak","type":"dry","class":"superpremium","age":["adult"],"purpose":[],"protein":["lamb"],"allergens":{"chicken":true,"beef":false,"fish":true,"grains":true},"compositionParsed":false,"grainFree":false,"size":null,"tags":[],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","size":"название","allergens":"не разобран","class":"таблица владельца: В названии и описании нет указания","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"bon-appetit-gourmand-cat-s-lososem-kuritsey-i-risom","line":"bon-appetit-cat-gourmand-cat","type":"dry","class":"superpremium","age":["adult"],"purpose":[],"protein":["chicken","salmon"],"allergens":{"chicken":true,"beef":false,"fish":true,"grains":true},"compositionParsed":true,"grainFree":false,"size":null,"tags":[],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","allergens":"состав из описания WB","class":"таблица владельца: В названии и описании нет указания","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"bon-appetit-sterilized-cat-s-lososem-kuritsey-i-risom","line":"bon-appetit-cat-sterilized-cat","type":"dry","class":"superpremium","age":["adult"],"purpose":["sterilised"],"protein":["chicken","salmon"],"allergens":{"chicken":true,"beef":false,"fish":true,"grains":true},"compositionParsed":false,"grainFree":false,"size":null,"tags":[],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","allergens":"не разобран","class":"таблица владельца: В названии и описании нет указания","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"bon-appetit-urinary-cat-s-lososem-kuritsey-i-risom","line":"bon-appetit-cat-urinary-cat","type":"dry","class":"superpremium","age":["adult"],"purpose":["urinary"],"protein":["chicken","salmon"],"allergens":{"chicken":true,"beef":false,"fish":true,"grains":true},"compositionParsed":true,"grainFree":false,"size":null,"tags":[],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","allergens":"состав из описания WB","class":"таблица владельца: В названии и описании нет указания","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"brit-care-cat-anti-hairbal-s-beloy-ryboy","line":"brit-care-cat-cat-anti-hairbal","type":"dry","class":"superpremium","age":["adult"],"purpose":[],"protein":["fish"],"allergens":{"chicken":false,"beef":false,"fish":true,"grains":true},"compositionParsed":false,"grainFree":false,"size":null,"tags":[],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","allergens":"не разобран","class":"таблица владельца: Явное указание · описание","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"brit-care-cat-delicitus-s-indeykoy-i-utkoy","line":"brit-care-cat-cat-delicitus","type":"dry","class":"superpremium","age":["adult"],"purpose":[],"protein":["turkey","duck"],"allergens":{"chicken":true,"beef":false,"fish":false,"grains":true},"compositionParsed":false,"grainFree":false,"size":null,"tags":[],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","allergens":"не разобран","class":"таблица владельца: В названии и описании нет указания","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"brit-care-cat-indoor-stool-s-indeykoy-i-lososem","line":"brit-care-cat-cat-indoor-stool","type":"dry","class":"superpremium","age":["adult"],"purpose":[],"protein":["turkey","salmon"],"allergens":{"chicken":false,"beef":false,"fish":true,"grains":true},"compositionParsed":false,"grainFree":false,"size":null,"tags":[],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","allergens":"не разобран","class":"таблица владельца: В названии и описании нет указания","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"brit-care-cat-sensitive-s-indeykoy-i-yagnenkom","line":"brit-care-cat-cat-sensitive","type":"dry","class":"superpremium","age":["adult"],"purpose":["sensitive"],"protein":["turkey","lamb"],"allergens":{"chicken":false,"beef":false,"fish":false,"grains":true},"compositionParsed":false,"grainFree":false,"size":null,"tags":[],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","allergens":"не разобран","class":"таблица владельца: Явное указание · описание","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"brit-care-cat-sterilised-s-morskoy-ryboy-i-indeykoy","line":"brit-care-cat-cat-sterilised","type":"dry","class":"superpremium","age":["adult"],"purpose":["sterilised"],"protein":["turkey","fish"],"allergens":{"chicken":false,"beef":false,"fish":true,"grains":true},"compositionParsed":false,"grainFree":false,"size":null,"tags":[],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","allergens":"не разобран","class":"таблица владельца: Явное указание · описание","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"brit-care-cat-sterilised-metabolic-s-indeykoy","line":"brit-care-cat-cat-sterilised-metabolic","type":"dry","class":"superpremium","age":["adult"],"purpose":["sterilised"],"protein":["turkey"],"allergens":{"chicken":false,"beef":false,"fish":false,"grains":true},"compositionParsed":false,"grainFree":false,"size":null,"tags":[],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","allergens":"не разобран","class":"таблица владельца: Явное указание · описание","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"brit-care-cat-sterilised-urinary-s-indeykoy-i-utkoy","line":"brit-care-cat-cat-sterilised-urinary","type":"dry","class":"superpremium","age":["adult"],"purpose":["sterilised","urinary"],"protein":["turkey","duck"],"allergens":{"chicken":true,"beef":false,"fish":false,"grains":true},"compositionParsed":false,"grainFree":false,"size":null,"tags":[],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","allergens":"не разобран","class":"таблица владельца: В названии и описании нет указания","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"brit-premium-dlya-koshek-adult-chicken-s-kuritsey","line":"brit-premium-cat-dlya-koshek-adult-chicken","type":"dry","class":"premium","age":["adult"],"purpose":[],"protein":["chicken"],"allergens":{"chicken":true,"beef":false,"fish":true,"grains":true},"compositionParsed":false,"grainFree":false,"size":null,"tags":[],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","allergens":"не разобран","class":"таблица владельца: Явное указание · описание","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"brit-premium-dlya-koshek-adult-salmon-s-lososem","line":"brit-premium-cat-dlya-koshek-adult-salmon","type":"dry","class":"premium","age":["adult"],"purpose":[],"protein":["salmon"],"allergens":{"chicken":true,"beef":false,"fish":true,"grains":true},"compositionParsed":false,"grainFree":false,"size":null,"tags":[],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","allergens":"не разобран","class":"таблица владельца: Явное указание · описание","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"brit-premium-dlya-koshek-sensitive-s-yagnenkom-i-indeykoy","line":"brit-premium-cat-dlya-koshek-sensitive","type":"dry","class":"premium","age":["adult"],"purpose":["sensitive"],"protein":["turkey","lamb"],"allergens":{"chicken":true,"beef":false,"fish":true,"grains":true},"compositionParsed":false,"grainFree":false,"size":null,"tags":[],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","allergens":"не разобран","class":"таблица владельца: Явное указание · описание","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"brit-premium-dlya-sterilizovannyh-koshek-s-kuritsey","line":"brit-premium-cat-dlya-sterilizovannyh-koshek","type":"dry","class":"premium","age":["adult"],"purpose":["sterilised"],"protein":["chicken"],"allergens":{"chicken":true,"beef":false,"fish":true,"grains":true},"compositionParsed":false,"grainFree":false,"size":null,"tags":[],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","allergens":"не разобран","class":"таблица владельца: Явное указание · описание","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"brit-premium-s-indeykoy-yagnenkom-dlya-sobak-melkih-porod","line":"brit-premium-dog-s-indeykoy-yagnenkom-dlya-sobak-melkih-porod","type":"dry","class":"premium","age":["adult"],"purpose":[],"protein":["turkey","lamb"],"allergens":{"chicken":true,"beef":false,"fish":false,"grains":true},"compositionParsed":false,"grainFree":false,"size":"mini","tags":[],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","size":"название","allergens":"не разобран","class":"таблица владельца: Явное указание · описание","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"brit-premium-cat-sterilised-duck-chicken-s-utkoy","line":"brit-premium-cat-cat-sterilised-duck-chicken","type":"dry","class":"premium","age":["adult"],"purpose":["sterilised"],"protein":["chicken","duck"],"allergens":{"chicken":true,"beef":false,"fish":true,"grains":true},"compositionParsed":false,"grainFree":false,"size":null,"tags":[],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","allergens":"не разобран","class":"таблица владельца: Бренд и описание расходятся","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"brit-premium-cat-sterilized-s-lososem-i-kuritsey","line":"brit-premium-cat-cat-sterilized","type":"dry","class":"premium","age":["adult"],"purpose":["sterilised"],"protein":["chicken","salmon"],"allergens":{"chicken":true,"beef":false,"fish":true,"grains":true},"compositionParsed":false,"grainFree":false,"size":null,"tags":[],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","allergens":"не разобран","class":"таблица владельца: Бренд и описание расходятся","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"gemon-dlya-sterilizovannyh-koshek-s-govyadinoy","line":"gemon-cat-dlya-sterilizovannyh-koshek","type":"dry","class":"premium","age":["adult"],"purpose":["sterilised"],"protein":["beef"],"allergens":{"chicken":false,"beef":true,"fish":true,"grains":true},"compositionParsed":false,"grainFree":false,"size":null,"tags":[],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","allergens":"не разобран","class":"таблица владельца: В названии и описании нет указания","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"gosbi-exclusive-dlya-koshek-s-kuritsey-i-lososya","line":"gosbi-exclusive-cat-dlya-koshek","type":"dry","class":"superpremium","age":["adult"],"purpose":[],"protein":["chicken","salmon"],"allergens":{"chicken":true,"beef":false,"fish":true,"grains":true},"compositionParsed":true,"grainFree":false,"size":null,"tags":[],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","allergens":"состав из описания WB","class":"таблица владельца: Явное указание · описание","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"gosbi-exclusive-dlya-sobak-melkih-porod-s-yagnenkom","line":"gosbi-exclusive-dog-dlya-sobak-melkih-porod","type":"dry","class":"superpremium","age":["adult"],"purpose":[],"protein":["lamb"],"allergens":{"chicken":false,"beef":false,"fish":true,"grains":true},"compositionParsed":false,"grainFree":false,"size":"mini","tags":[],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","size":"название","allergens":"не разобран","class":"таблица владельца: Явное указание · описание","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"gosbi-exclusive-dlya-sobak-srednih-porod-s-yagnenkom","line":"gosbi-exclusive-dog-dlya-sobak-srednih-porod","type":"dry","class":"superpremium","age":["adult"],"purpose":[],"protein":["lamb"],"allergens":{"chicken":false,"beef":false,"fish":true,"grains":true},"compositionParsed":false,"grainFree":false,"size":"medium","tags":[],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","size":"название","allergens":"не разобран","class":"таблица владельца: Явное указание · описание","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"monge-bwild-grain-free-sterilised-cat-s-tuntsom","line":"monge-cat-bwild-grain-free-sterilised-cat","type":"dry","class":"superpremium","age":["adult"],"purpose":["sterilised"],"protein":["tuna"],"allergens":{"chicken":true,"beef":false,"fish":true,"grains":false},"compositionParsed":false,"grainFree":true,"size":null,"tags":[],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","allergens":"не разобран","class":"таблица владельца: В названии и описании нет указания","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"monge-cat-bwild-grain-free-s-lososem","line":"monge-cat-cat-bwild-grain-free","type":"dry","class":"holistic","age":["adult"],"purpose":[],"protein":["salmon"],"allergens":{"chicken":true,"beef":false,"fish":true,"grains":false},"compositionParsed":false,"grainFree":true,"size":null,"tags":[],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","allergens":"не разобран","class":"таблица владельца: Явное указание · описание","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"monge-cat-bwild-low-grain-s-zaytsem","line":"monge-cat-cat-bwild-low-grain","type":"dry","class":"superpremium","age":["adult"],"purpose":[],"protein":[],"allergens":{"chicken":false,"beef":false,"fish":true,"grains":true},"compositionParsed":false,"grainFree":false,"size":null,"tags":[],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","allergens":"не разобран","class":"таблица владельца: В названии и описании нет указания","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"monge-cat-pfb-daily-line-sensitive-s-kuritsey","line":"monge-cat-cat-pfb-daily-line-sensitive","type":"dry","class":"superpremium","age":["adult"],"purpose":["sensitive"],"protein":["chicken"],"allergens":{"chicken":true,"beef":false,"fish":true,"grains":true},"compositionParsed":false,"grainFree":false,"size":null,"tags":[],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","allergens":"не разобран","class":"таблица владельца: Явное указание · описание","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"monge-dog-monoprotein-mini-s-lososem","line":"monge-dog-dog-monoprotein-mini","type":"dry","class":"superpremium","age":["adult"],"purpose":[],"protein":["salmon"],"allergens":{"chicken":false,"beef":false,"fish":true,"grains":true},"compositionParsed":false,"grainFree":false,"size":"mini","tags":["monoprotein"],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","size":"название","allergens":"не разобран","class":"таблица владельца: В названии и описании нет указания","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"monge-natural-superpremium-adult-light-s-indeykoy","line":"monge-cat-natural-superpremium-adult-light","type":"dry","class":"superpremium","age":["adult"],"purpose":["weight"],"protein":["turkey"],"allergens":{"chicken":true,"beef":false,"fish":true,"grains":true},"compositionParsed":false,"grainFree":false,"size":null,"tags":[],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","allergens":"не разобран","class":"таблица владельца: со слов владельца","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"monge-natural-superpremium-adult-monoprotein-s-krolikom","line":"monge-cat-natural-superpremium-adult-monoprotein","type":"dry","class":"superpremium","age":["adult"],"purpose":[],"protein":["rabbit"],"allergens":{"chicken":true,"beef":false,"fish":false,"grains":true},"compositionParsed":false,"grainFree":false,"size":null,"tags":["monoprotein"],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","allergens":"не разобран","class":"таблица владельца: со слов владельца","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"monge-natural-superpremium-adult-monoprotein-s-lososem","line":"monge-cat-natural-superpremium-adult-monoprotein","type":"dry","class":"superpremium","age":["adult"],"purpose":[],"protein":["salmon"],"allergens":{"chicken":true,"beef":false,"fish":true,"grains":true},"compositionParsed":false,"grainFree":false,"size":null,"tags":["monoprotein"],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","allergens":"не разобран","class":"таблица владельца: со слов владельца","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"monge-natural-superpremium-all-breeds-adult-monoprotein-s-yagnenkom-risom-i-kartofelem","line":"monge-dog-natural-superpremium-all-breeds-adult-monoprotein","type":"dry","class":"superpremium","age":["adult"],"purpose":[],"protein":["lamb"],"allergens":{"chicken":true,"beef":false,"fish":false,"grains":true},"compositionParsed":false,"grainFree":false,"size":null,"tags":["monoprotein"],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","size":"название","allergens":"не разобран","class":"таблица владельца: со слов владельца","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"monge-natural-superpremium-hairball-s-kuritsey","line":"monge-cat-natural-superpremium-hairball","type":"dry","class":"superpremium","age":["adult"],"purpose":["hairball"],"protein":["chicken"],"allergens":{"chicken":true,"beef":false,"fish":true,"grains":true},"compositionParsed":false,"grainFree":false,"size":null,"tags":[],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","allergens":"не разобран","class":"таблица владельца: со слов владельца","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"monge-natural-superpremium-sterilised-s-kuritsey","line":"monge-cat-natural-superpremium-sterilised","type":"dry","class":"superpremium","age":["adult"],"purpose":["sterilised"],"protein":["chicken"],"allergens":{"chicken":true,"beef":false,"fish":true,"grains":true},"compositionParsed":false,"grainFree":false,"size":null,"tags":[],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","allergens":"не разобран","class":"таблица владельца: со слов владельца","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"monge-natural-superpremium-sterilised-monoprotein-s-govyadinoy","line":"monge-cat-natural-superpremium-sterilised-monoprotein","type":"dry","class":"superpremium","age":["adult"],"purpose":["sterilised"],"protein":["beef"],"allergens":{"chicken":true,"beef":true,"fish":true,"grains":true},"compositionParsed":false,"grainFree":false,"size":null,"tags":["monoprotein"],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","allergens":"не разобран","class":"таблица владельца: со слов владельца","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"monge-natural-superpremium-sterilised-monoprotein-s-utkoy","line":"monge-cat-natural-superpremium-sterilised-monoprotein","type":"dry","class":"superpremium","age":["adult"],"purpose":["sterilised"],"protein":["duck"],"allergens":{"chicken":false,"beef":false,"fish":false,"grains":true},"compositionParsed":false,"grainFree":false,"size":null,"tags":["monoprotein"],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","allergens":"не разобран","class":"таблица владельца: со слов владельца","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"monge-natural-superpremium-urinary-s-kuritsey","line":"monge-cat-natural-superpremium-urinary","type":"dry","class":"superpremium","age":["adult"],"purpose":["urinary"],"protein":["chicken"],"allergens":{"chicken":true,"beef":false,"fish":true,"grains":true},"compositionParsed":false,"grainFree":false,"size":null,"tags":[],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","allergens":"не разобран","class":"таблица владельца: со слов владельца","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"nature-s-protection-sterilised-cat-s-ptitsey","line":"nature-s-protection-cat-sterilised-cat","type":"dry","class":"superpremium","age":["adult"],"purpose":["sterilised"],"protein":["chicken"],"allergens":{"chicken":true,"beef":false,"fish":false,"grains":true},"compositionParsed":false,"grainFree":false,"size":null,"tags":[],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","allergens":"не разобран","class":"таблица владельца: со слов владельца","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"nature-s-protection-urinary-formula-s","line":"nature-s-protection-cat-urinary-formula-s","type":"dry","class":"superpremium","age":["adult"],"purpose":["urinary"],"protein":[],"allergens":{"chicken":false,"beef":false,"fish":false,"grains":false},"compositionParsed":false,"grainFree":false,"size":null,"tags":[],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","allergens":"не разобран","class":"таблица владельца: Явное указание · описание","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"oaks-farm-dlya-vzroslyh-koshek-s-beloy-ryboy","line":"oaks-farm-cat-dlya-vzroslyh-koshek","type":"dry","class":"superpremium","age":["adult"],"purpose":[],"protein":["fish"],"allergens":{"chicken":true,"beef":false,"fish":true,"grains":false},"compositionParsed":true,"grainFree":true,"size":null,"tags":[],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","allergens":"состав из описания WB","class":"таблица владельца: В названии и описании нет указания","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"oaks-farm-dlya-vzroslyh-koshek-s-lososem","line":"oaks-farm-cat-dlya-vzroslyh-koshek","type":"dry","class":"superpremium","age":["adult"],"purpose":[],"protein":["salmon"],"allergens":{"chicken":true,"beef":false,"fish":true,"grains":false},"compositionParsed":true,"grainFree":true,"size":null,"tags":[],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","allergens":"состав из описания WB","class":"таблица владельца: В названии и описании нет указания","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"oaks-farm-dlya-vzroslyh-koshek-s-seldyu","line":"oaks-farm-cat-dlya-vzroslyh-koshek","type":"dry","class":"superpremium","age":["adult"],"purpose":[],"protein":["fish"],"allergens":{"chicken":true,"beef":false,"fish":true,"grains":false},"compositionParsed":true,"grainFree":true,"size":null,"tags":[],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","allergens":"состав из описания WB","class":"таблица владельца: В названии и описании нет указания","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"oaks-farm-dlya-vzroslyh-sobak-melkih-porod-s-yagnenkom","line":"oaks-farm-dog-dlya-vzroslyh-sobak-melkih-porod","type":"dry","class":"superpremium","age":["adult"],"purpose":[],"protein":["lamb"],"allergens":{"chicken":true,"beef":false,"fish":false,"grains":false},"compositionParsed":true,"grainFree":true,"size":"mini","tags":[],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","size":"название","allergens":"состав из описания WB","class":"таблица владельца: В названии и описании нет указания","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"oaks-farm-dlya-koshek-s-lososem-i-krilem","line":"oaks-farm-cat-dlya-koshek","type":"dry","class":"superpremium","age":["adult"],"purpose":[],"protein":["salmon"],"allergens":{"chicken":true,"beef":false,"fish":true,"grains":false},"compositionParsed":true,"grainFree":true,"size":null,"tags":[],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","allergens":"состав из описания WB","class":"таблица владельца: В названии и описании нет указания","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"oaks-farm-dlya-sobak-melkih-porod-s-beloy-ryboy","line":"oaks-farm-dog-dlya-sobak-melkih-porod","type":"dry","class":"superpremium","age":["adult"],"purpose":[],"protein":["fish"],"allergens":{"chicken":true,"beef":false,"fish":true,"grains":false},"compositionParsed":true,"grainFree":true,"size":"mini","tags":[],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","size":"название","allergens":"состав из описания WB","class":"таблица владельца: В названии и описании нет указания","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"oaks-farm-s-yagnenkom-dlya-sterilizovannyh-koshek","line":"oaks-farm-cat-s-yagnenkom-dlya-sterilizovannyh-koshek","type":"dry","class":"superpremium","age":["adult"],"purpose":["sterilised"],"protein":["lamb"],"allergens":{"chicken":true,"beef":false,"fish":true,"grains":false},"compositionParsed":true,"grainFree":true,"size":null,"tags":[],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","allergens":"состав из описания WB","class":"таблица владельца: Явное указание · описание | В названии и описании нет указания","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"primordial-dlya-vzroslyh-sobak-s-sardinami-i-gusem","line":"primordial-dog-dlya-vzroslyh-sobak","type":"dry","class":"holistic","age":["adult"],"purpose":[],"protein":["goose","fish"],"allergens":{"chicken":true,"beef":false,"fish":true,"grains":false},"compositionParsed":true,"grainFree":true,"size":null,"tags":[],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","size":"название","allergens":"состав из описания WB","class":"таблица владельца: Явное указание · описание","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"primordial-dlya-sobak-dog-adult-s-utkoy-i-forelyu","line":"primordial-dog-dlya-sobak-dog-adult","type":"dry","class":"holistic","age":["adult"],"purpose":[],"protein":["duck","fish"],"allergens":{"chicken":false,"beef":false,"fish":true,"grains":false},"compositionParsed":false,"grainFree":true,"size":null,"tags":[],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","size":"название","allergens":"не разобран","class":"таблица владельца: Явное указание · описание","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"primordial-dlya-sobak-dog-adult-mini-s-sardinami-i-gusem","line":"primordial-dog-dlya-sobak-dog-adult-mini","type":"dry","class":"holistic","age":["adult"],"purpose":[],"protein":["goose","fish"],"allergens":{"chicken":false,"beef":false,"fish":true,"grains":false},"compositionParsed":false,"grainFree":true,"size":"mini","tags":[],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","size":"название","allergens":"не разобран","class":"таблица владельца: Явное указание · описание","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"primordial-dlya-sobak-dog-adult-mini-kaban-i-yagnenok","line":"primordial-dog-dlya-sobak-dog-adult-mini-kaban-i-yagnenok","type":"dry","class":"holistic","age":["adult"],"purpose":[],"protein":["lamb","boar"],"allergens":{"chicken":false,"beef":false,"fish":false,"grains":false},"compositionParsed":false,"grainFree":true,"size":"mini","tags":[],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","size":"название","allergens":"не разобран","class":"таблица владельца: Явное указание · описание","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"primordial-dlya-sobak-dog-mini-adult-perepelka-i-utka","line":"primordial-dog-dlya-sobak-dog-mini-adult-perepelka-i-utka","type":"dry","class":"holistic","age":["adult"],"purpose":[],"protein":["duck","quail"],"allergens":{"chicken":false,"beef":false,"fish":false,"grains":false},"compositionParsed":false,"grainFree":true,"size":"mini","tags":[],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","size":"название","allergens":"не разобран","class":"таблица владельца: Явное указание · описание","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"primordial-dog-adult-s-kabanom-i-yagnenkom","line":"primordial-dog-dog-adult","type":"dry","class":"holistic","age":["adult"],"purpose":[],"protein":["lamb","boar"],"allergens":{"chicken":true,"beef":false,"fish":false,"grains":false},"compositionParsed":false,"grainFree":true,"size":null,"tags":[],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","size":"название","allergens":"не разобран","class":"таблица владельца: Явное указание · описание","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"probalance-cat-light-s-indeykoy","line":"probalance-cat-cat-light","type":"dry","class":"premium","age":["adult"],"purpose":["weight"],"protein":["turkey"],"allergens":{"chicken":false,"beef":false,"fish":false,"grains":false},"compositionParsed":false,"grainFree":false,"size":null,"tags":[],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","allergens":"не разобран","class":"таблица владельца: Явное указание · описание","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"royal-canin-dlya-koshek-ageing-12","line":"royal-canin-cat-dlya-koshek-ageing-12","type":"dry","class":"premium","age":["senior"],"purpose":[],"protein":[],"allergens":{"chicken":true,"beef":false,"fish":true,"grains":true},"compositionParsed":false,"grainFree":false,"size":null,"tags":[],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","allergens":"не разобран","class":"таблица владельца: В названии и описании нет указания","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"royal-canin-dlya-koshek-sensible","line":"royal-canin-cat-dlya-koshek-sensible","type":"dry","class":"premium","age":["adult"],"purpose":[],"protein":[],"allergens":{"chicken":true,"beef":false,"fish":true,"grains":true},"compositionParsed":false,"grainFree":false,"size":null,"tags":[],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","allergens":"не разобран","class":"таблица владельца: В названии и описании нет указания","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"royal-canin-hair-skin-care","line":"royal-canin-cat-hair-skin-care","type":"dry","class":"premium","age":["adult"],"purpose":["skin-coat"],"protein":[],"allergens":{"chicken":false,"beef":false,"fish":false,"grains":false},"compositionParsed":false,"grainFree":false,"size":null,"tags":[],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","allergens":"не разобран","class":"таблица владельца: В названии и описании нет указания","line":"название, автоматически","inStock":"по умолчанию: есть"}},{"id":"royal-canin-mini-adult-dlya-melkih-porod","line":"royal-canin-dog-mini-adult-dlya-melkih-porod","type":"dry","class":"premium","age":["adult"],"purpose":[],"protein":[],"allergens":{"chicken":false,"beef":false,"fish":false,"grains":false},"compositionParsed":false,"grainFree":false,"size":"mini","tags":[],"inStock":true,"source":{"age":"название","purpose":"название","protein":"название","size":"название","allergens":"не разобран","class":"таблица владельца: Явное указание · описание","line":"название, автоматически","inStock":"по умолчанию: есть"}}]}</script>
+<!-- CATALOG:END -->
+<!-- RULES:START -->
+<script type="application/json" id="rules-data">{"status":"ЧЕРНОВИК до правил владельца (этап 1 карточки #1). Правила ниже взяты из примеров карточки и spec.md, тексты — из spec.md. Владелец подтверждает или заменяет каждое правило и каждый текст.","rules":[{"id":"sterilised-cat","when":{"species":"cat","sterilised":true},"require":{"purpose":["sterilised"]},"source":"пример из карточки #1: «для стерилизованных у стерилизованной кошки»"},{"id":"urinary-hidden-by-default","when":{},"exclude":{"purpose":["urinary"]},"source":"по умолчанию до решения владельца: корма Urinary не показываем никому (история 48 карточки)"},{"id":"allergy-prefer","when":{"features":["allergy"]},"prefer":{"purpose":["hypoallergenic"],"tags":["monoprotein"]},"source":"карточка #1: особенность только поднимает корм"},{"id":"allergy-unknown","when":{"features":["allergy"],"allergies":["unknown"]},"prefer":{"tags":["monoprotein"]},"note":"Если аллергию не подтвердил ветеринар, начните с него: так быстрее найти, на что реакция.","source":"карточка #1, история 20; текст из spec.md"},{"id":"sensitive-prefer","when":{"features":["sensitive"]},"prefer":{"purpose":["sensitive"]},"source":"карточка #1: особенность только поднимает корм"},{"id":"weight-prefer","when":{"features":["weight"]},"prefer":{"purpose":["weight","sterilised"]},"source":"пример из spec.md"},{"id":"hair-prefer","when":{"features":["hair"]},"prefer":{"purpose":["hairball","skin-coat"]},"source":"карточка #1: особенность только поднимает корм"}],"explain":{},"texts":{"young":"Котятам и щенкам норма и корм другие — напишите нам, подберём.","symptoms":"Это вопрос к ветеринару. Когда он подтвердит диагноз, напишите нам, подберём корм под его рекомендации.","fewData":"Под такие условия у нас мало данных на сайте, продавец подберёт из всего ассортимента.","wet":"Влажный корм и смешанное кормление подберём в чате.","stock":"Наличие и цену подтвердит продавец."}}</script>
+<!-- RULES:END -->
+<!-- SCRIPTS:START -->
+<script>
+// Калькулятор нормы корма. Классический скрипт: без export/import, только функции верхнего уровня.
+
+// Вес из поля ввода: «4,5», « 4.5 », «4,5 кг». Возвращает число > 0 или null.
+function parseWeight(input) {
+  const s = String(input).trim().replace(/\s*кг$/i, '').replace(',', '.');
+  if (!/^(\d+\.?\d*|\.\d+)$/.test(s)) return null;
+  const n = Number(s);
+  return n > 0 ? n : null;
+}
+
+// Норма для веса kg по таблице points (по возрастанию веса).
+// Точка: [kg, g] или диапазон: [kg, gFrom, gTo]. Между точками линейно отдельно для lo и hi.
+// Вне таблицы (меньше первой или больше последней точки) возвращает null.
+function normFor(points, kg) {
+  const first = points[0];
+  const last = points[points.length - 1];
+  if (kg < first[0] || kg > last[0]) return null;
+
+  const val = p => ({ kg: p[0], lo: p[1], hi: p.length > 2 ? p[2] : p[1] });
+  const pts = points.map(val);
+
+  for (const p of pts) {
+    if (p.kg === kg) return { lo: p.lo, hi: p.hi };
+  }
+  for (let i = 0; i < pts.length - 1; i++) {
+    const a = pts[i], b = pts[i + 1];
+    if (kg > a.kg && kg < b.kg) {
+      const t = (kg - a.kg) / (b.kg - a.kg);
+      return {
+        lo: a.lo + t * (b.lo - a.lo),
+        hi: a.hi + t * (b.hi - a.hi),
+      };
+    }
+  }
+  return null;
+}
+
+// Текст результата: граммы в день и кг в месяц (30 дней), запятая как разделитель.
+function formatResult(r) {
+  const lo = Math.round(r.lo);
+  const hi = Math.round(r.hi);
+  const fmtKg = g => (Math.round(g * 3 / 10) / 10).toFixed(1).replace('.', ',');
+  if (lo === hi) {
+    return `≈ ${lo} г в день · ≈ ${fmtKg(lo)} кг в месяц`;
+  }
+  return `≈ ${lo}–${hi} г в день · ≈ ${fmtKg(lo)}–${fmtKg(hi)} кг в месяц`;
+}
+
+// Интерфейс карточки: список кормов выбранного вида, варианты, пересчёт на лету.
+function initCalculator(doc, data) {
+  const card = doc.getElementById('calc');
+  const foodSel = doc.getElementById('calc-food');
+  const weightEl = doc.getElementById('calc-weight');
+  const variantWrap = doc.getElementById('calc-variant-wrap');
+  const variantLabel = doc.getElementById('calc-variant-label');
+  const variantSel = doc.getElementById('calc-variant');
+  const resultEl = doc.getElementById('calc-result');
+  const sourceEl = doc.getElementById('calc-source');
+  const speciesEls = Array.from(doc.querySelectorAll('input[name="species"]'));
+  if (!card || !foodSel || !weightEl || !variantSel || !resultEl) return;
+
+  const foods = data.foods;
+  const byId = {};
+  foods.forEach(f => { byId[f.id] = f; });
+  const species = () => (speciesEls.find(r => r.checked) || { value: 'cat' }).value;
+
+  function showHint(text) {
+    resultEl.className = 'calc-result calc-hint';
+    resultEl.textContent = text;
+  }
+
+  function fillFoods() {
+    foodSel.textContent = '';
+    const list = foods.filter(f => f.species === species())
+      .sort((a, b) => a.brand.localeCompare(b.brand, 'ru') || a.name.localeCompare(b.name, 'ru'));
+    let group = null, groupBrand = null;
+    list.forEach(f => {
+      if (f.brand !== groupBrand) {
+        group = doc.createElement('optgroup');
+        group.label = f.brand;
+        foodSel.appendChild(group);
+        groupBrand = f.brand;
+      }
+      group.appendChild(new Option(f.brand + ' — ' + f.name, f.id));
+    });
+    fillVariants();
+  }
+
+  function fillVariants() {
+    const food = byId[foodSel.value];
+    variantSel.textContent = '';
+    if (food && food.variants.length > 1) {
+      food.variants.forEach((v, i) => variantSel.appendChild(new Option(v.label, String(i))));
+      variantLabel.textContent = food.variantLabel || 'Вариант';
+      variantWrap.hidden = false;
+    } else {
+      variantWrap.hidden = true;
+    }
+  }
+
+  function update() {
+    const food = byId[foodSel.value];
+    sourceEl.textContent = food ? 'По таблице производителя: ' + food.sourceNote : '';
+    const raw = weightEl.value;
+    if (raw.trim() === '') return showHint('Введите вес питомца');
+    const kg = parseWeight(raw);
+    if (kg === null) return showHint('Введите вес числом, например 4,5');
+    const variant = food && (food.variants[Number(variantSel.value) || 0] || food.variants[0]);
+    const norm = variant ? normFor(variant.points, kg) : null;
+    if (norm === null) {
+      resultEl.className = 'calc-result calc-hint';
+      resultEl.textContent = 'Для такого веса в таблице производителя нормы нет — ';
+      const a = doc.createElement('a');
+      a.href = '#ask';
+      a.textContent = 'уточните у нас в чате';
+      resultEl.appendChild(a);
+      return;
+    }
+    resultEl.className = 'calc-result';
+    resultEl.textContent = formatResult(norm);
+  }
+
+  speciesEls.forEach(r => r.addEventListener('change', () => { fillFoods(); update(); }));
+  foodSel.addEventListener('change', () => { fillVariants(); update(); });
+  variantSel.addEventListener('change', update);
+  weightEl.addEventListener('input', update);
+
+  card.hidden = false;
+  fillFoods();
+  update();
+}
+
+if (typeof document !== 'undefined') {
+  initCalculator(document, JSON.parse(document.getElementById('norms-data').textContent));
+}
+
+if (typeof module !== 'undefined') module.exports = { parseWeight, normFor, formatResult, initCalculator };
+</script>
+<script>
+// Подбор корма: чистые функции без работы со страницей. Классический скрипт, как calculator.js:
+// в браузере normFor и formatResult уже глобальные, в Node берутся из shared/calculator.js.
+// Единственная точка входа для проверки и для повторного использования вне страницы — pick(answers, data).
+//
+// answers: { species: 'cat'|'dog', age: 'young'|'adult'|'senior', weight: число кг,
+//            sterilised: true|false|null, features: ['allergy','sensitive','weight','hair','symptoms'],
+//            allergies: ['chicken','beef','grains','fish','unknown'], level: 'premium'|'superpremium'|'holistic'|'any' }
+// data:    { norms, catalog, rules } — содержимое shared/norms.json, data/catalog.json, data/rules.json
+
+const pickerCalc = typeof module !== 'undefined' && typeof require !== 'undefined'
+  ? require('../shared/calculator.js')
+  : { normFor, formatResult };
+
+const CLASS_LABEL = { premium: 'Премиум', superpremium: 'Суперпремиум', holistic: 'Холистик' };
+// Сколько кормов показывать. В карточке #1 было 3, по решению владельца — 5.
+const MAX_ITEMS = 5;
+const CLASS_ORDER = ['premium', 'superpremium', 'holistic'];
+// Соседний класс, если своего меньше двух: к холистику и премиуму — суперпремиум,
+// к суперпремиуму — сначала холистик, потом премиум.
+const NEAR_CLASS = { holistic: ['superpremium'], premium: ['superpremium'], superpremium: ['holistic', 'premium'] };
+const ALLERGEN_LABEL = { chicken: 'курицы', beef: 'говядины', grains: 'злаков', fish: 'рыбы' };
+const SIZE_LABEL = { mini: 'для мелких пород', medium: 'для средних пород', large: 'для крупных пород' };
+
+// Размер собаки по весу: до 10 кг — мини, 10–25 кг — средняя, от 25 кг — крупная.
+function dogSize(kg) {
+  if (kg < 10) return 'mini';
+  if (kg < 25) return 'medium';
+  return 'large';
+}
+
+// Число из строки (FNV-1a): одинаковая строка — одинаковое число, в браузере и в Node.
+function hash(s) {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+
+const asList = (v) => (Array.isArray(v) ? v : v == null ? [] : [v]);
+const overlaps = (a, b) => asList(a).some((x) => asList(b).includes(x));
+
+// Условие правила выполнено, если совпали все его поля. Списки (features, allergies) — хотя бы одно значение.
+function ruleApplies(when, a) {
+  return Object.entries(when || {}).every(([k, v]) => (Array.isArray(v) ? overlaps(a[k], v) : a[k] === v));
+}
+// Корм подходит под часть правила (require/exclude/prefer), если по каждому полю есть общее значение.
+function foodMatches(part, food) {
+  return Object.entries(part).every(([field, values]) => overlaps(food[field], values));
+}
+
+// Строка таблицы нормы: при склонности к полноте — для полных или малоактивных, иначе обычная;
+// если таблица по образу жизни — «живёт в доме». Одна строка — она и есть. Выбрать нельзя — null («норму уточним в чате»).
+function pickVariant(normFood, features) {
+  const vs = normFood.variants;
+  if (vs.length === 1) return vs[0];
+  const re = features.includes('weight') ? /полнот|избыточ|малоактив|низк/i : /нормальн|обычн/i;
+  const hit = vs.filter((v) => re.test(v.label));
+  if (hit.length === 1) return hit[0];
+  // Таблица по образу жизни (Monge для собак): анкета его не спрашивает — берём «живёт в доме», самую скромную порцию.
+  const home = vs.filter((v) => /в доме/i.test(v.label));
+  return !hit.length && home.length === 1 ? home[0] : null;
+}
+
+function normOf(normFood, a) {
+  if (!normFood) return { text: null, source: null };
+  const v = pickVariant(normFood, a.features);
+  const r = v ? pickerCalc.normFor(v.points, a.weight) : null;
+  return { text: r ? pickerCalc.formatResult(r) : null, source: normFood.sourceNote, sourceKind: normFood.source };
+}
+
+// «Почему подходит»: только признаки каталога, совпавшие с анкетой.
+function reasonsFor(food, a, allergens) {
+  const out = [];
+  const p = asList(food.purpose);
+  if (a.species === 'cat' && a.sterilised && p.includes('sterilised')) out.push('для стерилизованных');
+  if (a.age === 'senior' && asList(food.age).includes('senior')) out.push('для пожилых');
+  if (a.species === 'dog' && food.size && food.size === dogSize(a.weight)) out.push(SIZE_LABEL[food.size]);
+  if (a.features.includes('sensitive') && p.includes('sensitive')) out.push('для чувствительного пищеварения');
+  if (a.features.includes('weight') && p.includes('weight')) out.push('для контроля веса');
+  if (a.features.includes('hair') && p.includes('hairball')) out.push('для вывода шерсти');
+  if (a.features.includes('hair') && p.includes('skin-coat')) out.push('для кожи и шерсти');
+  if (a.features.includes('allergy') && p.includes('hypoallergenic')) out.push('гипоаллергенный по данным производителя');
+  if (a.features.includes('allergy') && asList(food.tags).includes('monoprotein')) out.push('один источник белка');
+  if (allergens.length) out.push('в составе нет ' + allergens.map((x) => ALLERGEN_LABEL[x]).join(', '));
+  if (p.includes('urinary')) out.push('для профилактики мочекаменной болезни');
+  return out;
+}
+
+function pick(answers, data) {
+  const a = { features: [], allergies: [], ...answers };
+  if (!a.features.includes('allergy')) a.allergies = [];
+  const texts = data.rules.texts || {};
+  if (a.age === 'young') return { kind: 'stop', reason: 'young', text: texts.young };
+  if (a.features.includes('symptoms')) return { kind: 'stop', reason: 'symptoms', text: texts.symptoms };
+
+  const normsById = new Map(data.norms.foods.map((f) => [f.id, f]));
+  const active = data.rules.rules.filter((r) => ruleApplies(r.when, a));
+  const allergic = a.features.includes('allergy');
+  const allergens = allergic ? a.allergies.filter((x) => x !== 'unknown') : [];
+
+  // 1. Отбросить
+  const base = data.catalog.foods.filter((food) => {
+    const nf = normsById.get(food.id);
+    if (!nf || nf.species !== a.species) return false;
+    if (food.type !== 'dry' || food.inStock === false) return false;
+    if (a.age === 'adult' && !asList(food.age).includes('adult')) return false;
+    if (a.species === 'dog' && food.size && food.size !== dogSize(a.weight)) return false;
+    for (const r of active) {
+      if (r.require && !foodMatches(r.require, food)) return false;
+      if (r.exclude && Object.entries(r.exclude).some(([field, values]) => overlaps(food[field], values))) return false;
+    }
+    if (allergic && !food.compositionParsed) return false;
+    if (allergens.some((x) => food.allergens && food.allergens[x])) return false;
+    return true;
+  });
+
+  // 2. Класс и соседний класс
+  let pool;
+  if (a.level === 'any') pool = base.map((food) => ({ food, nearest: false }));
+  else {
+    pool = base.filter((f) => f.class === a.level).map((food) => ({ food, nearest: false }));
+    for (const near of NEAR_CLASS[a.level] || []) {
+      if (pool.length >= 2) break;
+      pool = pool.concat(base.filter((f) => f.class === near).map((food) => ({ food, nearest: true })));
+    }
+  }
+
+  // 3. Отсортировать. При равенстве — порядок, перемешанный по ответам анкеты, а не по алфавиту каталога:
+  // у разных питомцев разные корма, у одного и того же — всегда одна и та же подборка.
+  const prefers = active.filter((r) => r.prefer);
+  const seed = JSON.stringify([a.species, a.age, a.weight, a.sterilised, a.features, a.allergies, a.level]);
+  const scored = pool.map((x) => {
+    let score = prefers.filter((r) => Object.entries(r.prefer).some(([field, values]) => overlaps(x.food[field], values))).length;
+    if (a.age === 'senior' && asList(x.food.age).includes('senior')) score++;
+    const norm = normOf(normsById.get(x.food.id), a);
+    return { ...x, score, norm, brand: normsById.get(x.food.id).brand, tie: hash(seed + x.food.id) };
+  });
+  scored.sort((p, q) => (p.nearest - q.nearest) || (q.score - p.score) || (!!q.norm.text - !!p.norm.text)
+    || ((q.norm.sourceKind === 'photo') - (p.norm.sourceKind === 'photo')) || (p.tie - q.tie));
+
+  // 4. Первые MAX_ITEMS: не больше одного из линейки; «покажите разные» — не больше одного на класс.
+  // Сначала разные марки; вторая линейка той же марки — только если других марок не хватило.
+  const chosen = [], lines = new Set(), classes = new Set(), brands = new Set();
+  for (const sameBrand of [false, true])
+    for (const x of scored) {
+      if (chosen.length === MAX_ITEMS) break;
+      if (chosen.includes(x) || lines.has(x.food.line)) continue;
+      if (!sameBrand && brands.has(x.brand)) continue;
+      if (a.level === 'any' && x.food.class && classes.has(x.food.class)) continue;
+      lines.add(x.food.line);
+      brands.add(x.brand);
+      if (x.food.class) classes.add(x.food.class);
+      chosen.push(x);
+    }
+  chosen.sort((p, q) => scored.indexOf(p) - scored.indexOf(q));
+  const items = chosen.map((x) => {
+    const nf = normsById.get(x.food.id);
+    return {
+      id: x.food.id, brand: nf.brand, name: nf.name,
+      class: x.food.class, classLabel: CLASS_LABEL[x.food.class] || null,
+      nearest: x.nearest, reasons: reasonsFor(x.food, a, allergens), norm: x.norm,
+    };
+  });
+
+  // «Чем отличаются» — только если в подборке разные классы и у владельца есть текст для пары
+  const shown = CLASS_ORDER.filter((c) => items.some((it) => it.class === c));
+  const explain = [];
+  for (let i = 0; i < shown.length; i++)
+    for (let j = i + 1; j < shown.length; j++) {
+      const t = (data.rules.explain || {})[`${shown[j]}-vs-${shown[i]}`];
+      if (t) explain.push(t);
+    }
+
+  return {
+    kind: 'pick',
+    items,
+    fewData: items.length < 2 ? texts.fewData : null,
+    explain,
+    notes: active.filter((r) => r.note).map((r) => r.note),
+  };
+}
+
+// --- тексты для страницы и сообщения продавцу ---
+const AGE_LABEL = { young: 'до 1 года', adult: '1–7 лет', senior: 'старше 7 лет' };
+const FEATURE_LABEL = { allergy: 'аллергия или зуд', sensitive: 'чувствительное пищеварение', weight: 'склонность к полноте', hair: 'шерсть, колтуны' };
+const ALLERGY_LABEL = { chicken: 'курица', beef: 'говядина', grains: 'злаки', fish: 'рыба', unknown: 'не знаем на что' };
+const LEVEL_LABEL = { premium: 'премиум', superpremium: 'суперпремиум', holistic: 'холистик', any: 'покажите разные' };
+const fmtKg = (n) => String(n).replace('.', ',');
+
+// Сводка ответов одной строкой: «Кошка, 4,5 кг, 1–7 лет, стерилизована. Особенности: …»
+function summary(a) {
+  const parts = [a.species === 'cat' ? 'Кошка' : 'Собака', fmtKg(a.weight) + ' кг', AGE_LABEL[a.age]];
+  if (a.species === 'cat' && a.sterilised != null) parts.push(a.sterilised ? 'стерилизована' : 'не стерилизована');
+  let s = parts.join(', ') + '.';
+  const f = (a.features || []).filter((x) => FEATURE_LABEL[x]);
+  s += ' Особенности: ' + (f.length ? f.map((x) => FEATURE_LABEL[x]).join(', ') : 'нет') + '.';
+  if (f.includes('allergy') && (a.allergies || []).length) s += ' Аллергия: ' + a.allergies.map((x) => ALLERGY_LABEL[x]).join(', ') + '.';
+  s += ' Сухой, уровень: ' + LEVEL_LABEL[a.level] + '.';
+  return s;
+}
+
+function message(a, result) {
+  const lines = ['Здравствуйте! Подбор на сайте:', summary(a)];
+  if (result.kind === 'pick' && result.items.length) {
+    lines.push('Варианты: ' + result.items.map((it, i) => {
+      const g = it.norm.text && it.norm.text.match(/≈ ([\d–]+) г в день/);
+      return `${i + 1}) ${it.brand} ${it.name}${g ? ` (~${g[1]} г/день)` : ''}`;
+    }).join('; '));
+  }
+  lines.push('Подскажите наличие и цену.');
+  return lines.join('\n');
+}
+
+if (typeof module !== 'undefined') module.exports = { pick, summary, message, dogSize };
+</script>
+<script>
+// Страница подборщика: анкета по шагам, подборка, отправка продавцу.
+// Классический скрипт: pick, summary, message — из picker.js, parseWeight — из calculator.js.
+// Ответы живут только в форме на странице: после обновления анкета начинается заново.
+
+const TG_URL = 'https://t.me/zoomag_by';
+const VIBER_URL = 'viber://chat?number=%2B375298559903';
+
+function initApp(doc, win, data) {
+  const app = doc.getElementById('app');
+  const form = doc.getElementById('quiz');
+  const progress = doc.getElementById('progress');
+  const result = doc.getElementById('result');
+  const live = doc.getElementById('live');
+  const $ = (sel, el = doc) => el.querySelector(sel);
+  const $$ = (sel, el = doc) => Array.from(el.querySelectorAll(sel));
+  const radio = (name) => { const r = $(`input[name="${name}"]:checked`, form); return r ? r.value : null; };
+  const checks = (name) => $$(`input[name="${name}"]:checked`, form).map((c) => c.value);
+
+  // Вопрос об уровне задаём, только если у владельца есть классы для кормов этого вида.
+  // Пока классов нет, показываем разные корма: без класса фильтр по уровню всегда пуст.
+  const speciesOf = new Map(data.norms.foods.map((f) => [f.id, f.species]));
+  const hasClasses = (sp) => data.catalog.foods.some((f) => f.class && speciesOf.get(f.id) === sp);
+
+  function answers() {
+    const st = radio('sterilised');
+    const sp = radio('species');
+    const features = checks('features').filter((x) => x !== 'none');
+    return {
+      species: sp,
+      age: radio('age'),
+      weight: parseWeight($('#weight', form).value),
+      sterilised: sp !== 'cat' || st === null ? null : st === 'yes',
+      features,
+      featuresChosen: checks('features').length > 0,
+      allergies: features.includes('allergy') ? checks('allergies') : [],
+      level: sp && !hasClasses(sp) ? 'any' : radio('level'),
+    };
+  }
+
+  // Шаги для текущих ответов: стерилизация — только у кошек, «на что аллергия» — только при аллергии.
+  function steps(a) {
+    const s = ['species', 'age', 'weight'];
+    if (a.species !== 'dog') s.push('sterilised');
+    s.push('features');
+    if (a.features.includes('allergy')) s.push('allergies');
+    if (!a.species || hasClasses(a.species)) s.push('level');
+    return s;
+  }
+  const answered = {
+    species: (a) => !!a.species,
+    age: (a) => !!a.age,
+    weight: (a) => a.weight !== null,
+    sterilised: (a) => a.sterilised !== null,
+    features: (a) => a.featuresChosen,
+    allergies: (a) => a.allergies.length > 0,
+    level: (a) => !!a.level,
+  };
+  const ERRORS = {
+    weight: 'Введите вес числом, например 4,5',
+    features: 'Отметьте особенности или «Нет»',
+    allergies: 'Отметьте, на что аллергия, или «Не знаем»',
+  };
+  const stopAfter = (name, a) => (name === 'age' && a.age === 'young') || (name === 'features' && a.features.includes('symptoms'));
+
+  function go(hash) { if (win.location.hash === hash) render(); else win.location.hash = hash; }
+
+  function showStep(name) {
+    const a = answers();
+    const list = steps(a);
+    const i = list.indexOf(name);
+    $$('fieldset[data-step]', form).forEach((f) => { f.hidden = f.dataset.step !== name; });
+    result.hidden = true;
+    form.hidden = false;
+    progress.hidden = false;
+    progress.textContent = `Шаг ${i + 1} из ${list.length}`;
+    $('#back').hidden = i === 0;
+    const fs = $(`fieldset[data-step="${name}"]`, form);
+    $('.error', fs) && ($('.error', fs).textContent = '');
+    $('h2', fs).focus();
+  }
+
+  function next() {
+    const a = answers();
+    const list = steps(a);
+    const name = (win.location.hash.match(/^#step-(\w+)$/) || [])[1] || list[0];
+    if (!answered[name](a)) {
+      const err = $(`fieldset[data-step="${name}"] .error`, form);
+      if (err) err.textContent = ERRORS[name] || 'Выберите вариант';
+      return;
+    }
+    if (stopAfter(name, a)) return go('#result');
+    const i = list.indexOf(name);
+    go(i === list.length - 1 ? '#result' : `#step-${list[i + 1]}`);
+  }
+
+  function chatButtons(text) {
+    const wrap = doc.createElement('div');
+    wrap.className = 'actions';
+    const mk = (cls, href, label) => {
+      const el = doc.createElement('a');
+      el.className = 'btn ' + cls;
+      el.href = href;
+      el.textContent = label;
+      if (href.startsWith('http')) { el.target = '_blank'; el.rel = 'noopener'; }
+      if (text) el.addEventListener('click', () => copy(text));
+      wrap.appendChild(el);
+    };
+    mk('btn-tg', TG_URL, text ? 'Отправить в Telegram' : 'Написать в Telegram');
+    mk('btn-viber', VIBER_URL, text ? 'Отправить в Viber' : 'Написать в Viber');
+    return wrap;
+  }
+
+  // Текст в буфер: сначала синхронно через выделение (работает и с диска), потом Clipboard API.
+  function copy(text) {
+    const ta = $('#message', result);
+    let ok = false;
+    if (ta) {
+      ta.value = text;
+      ta.select();
+      try { ok = doc.execCommand('copy'); } catch (e) { ok = false; }
+    }
+    const hint = $('#copy-hint', result);
+    const say = (copied) => {
+      if (!hint) return;
+      hint.hidden = false;
+      hint.textContent = copied
+        ? 'Текст подборки скопирован. Вставьте его в чат и отправьте.'
+        : 'Скопируйте текст ниже и вставьте его в чат.';
+    };
+    say(ok);
+    if (!ok && win.navigator.clipboard) win.navigator.clipboard.writeText(text).then(() => say(true), () => say(false));
+  }
+
+  const el = (tag, cls, text) => { const e = doc.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+  function showResult() {
+    const a = answers();
+    const list = steps(a);
+    const firstMissing = list.find((s) => !answered[s](a));
+    const stopped = (a.age === 'young' && answered.age(a)) || (a.features.includes('symptoms'));
+    if (firstMissing && !stopped) return win.location.replace('#step-species');
+
+    const res = pick(a, data);
+    form.hidden = true;
+    progress.hidden = true;
+    result.hidden = false;
+    result.textContent = '';
+    const who = a.species === 'dog' ? 'вашей собаки' : 'вашей кошки';
+
+    if (res.kind === 'stop') {
+      const h = el('h2', null, res.reason === 'young' ? 'Подберём в чате' : 'Сначала к ветеринару');
+      h.tabIndex = -1;
+      result.append(h, el('p', null, res.text), chatButtons(null), backToStart());
+      h.focus();
+      live.textContent = res.text;
+      return;
+    }
+
+    const h = el('h2', null, `Подборка для ${who}`);
+    h.tabIndex = -1;
+    const sum = el('div', 'card summary');
+    sum.append(el('p', null, summary(a)));
+    const edit = el('button', 'link-btn', 'Изменить');
+    edit.type = 'button';
+    edit.addEventListener('click', () => go('#step-species'));
+    sum.append(edit);
+    result.append(h, sum);
+
+    for (const n of res.notes) result.append(el('p', 'note', n));
+
+    if (res.items.length) {
+      const ol = el('ol', 'picks');
+      for (const it of res.items) {
+        const li = el('li', 'card pick');
+        li.append(el('h3', null, `${it.brand} — ${it.name}`));
+        const meta = [it.classLabel || 'Класс уточнит продавец', 'сухой'];
+        const m = el('p', 'meta', meta.join(' · '));
+        if (it.nearest) m.append(el('span', 'tag', 'ближайший по уровню'));
+        li.append(m);
+        if (it.reasons.length) {
+          const ul = el('ul', 'reasons');
+          for (const r of it.reasons) ul.append(el('li', null, r));
+          li.append(ul);
+        }
+        li.append(el('p', 'norm', it.norm.text || 'Норму уточним в чате'));
+        if (it.norm.text) li.append(el('p', 'source', 'По таблице производителя: ' + it.norm.source));
+        ol.append(li);
+      }
+      result.append(ol);
+    }
+    if (res.fewData) result.append(el('p', 'note', res.fewData));
+    if (res.explain.length) {
+      const p = el('p', 'explain');
+      p.append(el('strong', null, 'Чем отличаются: '), doc.createTextNode(res.explain.join(' ')));
+      result.append(p);
+    }
+    result.append(el('p', 'muted', data.rules.texts.wet));
+
+    const text = message(a, res);
+    result.append(el('h3', null, 'Отправить подборку продавцу'));
+    result.append(chatButtons(text));
+    const hint = el('p', 'hint');
+    hint.id = 'copy-hint';
+    hint.hidden = true;
+    hint.setAttribute('role', 'status');
+    const label = el('label', 'msg-label', 'Текст сообщения');
+    label.htmlFor = 'message';
+    const ta = el('textarea');
+    ta.id = 'message';
+    ta.readOnly = true;
+    ta.rows = 6;
+    ta.value = text;
+    result.append(hint, label, ta, el('p', 'muted', data.rules.texts.stock), backToStart());
+    h.focus();
+    live.textContent = res.items.length ? `Подобрано кормов: ${res.items.length}` : res.fewData;
+  }
+
+  function backToStart() {
+    const b = el('button', 'link-btn', 'Пройти анкету заново');
+    b.type = 'button';
+    b.addEventListener('click', () => { form.reset(); go('#step-species'); });
+    return b;
+  }
+
+  function render() {
+    const h = win.location.hash;
+    const a = answers();
+    if (h === '#result') return showResult();
+    const name = (h.match(/^#step-(\w+)$/) || [])[1];
+    const list = steps(a);
+    // Открыли на середине без ответов (обновление страницы, ссылка) — с первого шага.
+    if (!name || !list.includes(name) || list.slice(0, list.indexOf(name)).some((s) => !answered[s](a))) {
+      if (h !== '#step-species') return win.location.replace('#step-species');
+    }
+    showStep(name && list.includes(name) ? name : 'species');
+  }
+
+  // «Нет» снимает остальные особенности, любая особенность снимает «Нет».
+  form.addEventListener('change', (e) => {
+    const t = e.target;
+    if (t.name === 'features') {
+      if (t.value === 'none' && t.checked) $$('input[name="features"]', form).forEach((c) => { if (c !== t) c.checked = false; });
+      else if (t.checked) $('input[name="features"][value="none"]', form).checked = false;
+    }
+    if (t.name === 'allergies') {
+      if (t.value === 'unknown' && t.checked) $$('input[name="allergies"]', form).forEach((c) => { if (c !== t) c.checked = false; });
+      else if (t.checked) $('input[name="allergies"][value="unknown"]', form).checked = false;
+    }
+    const err = t.closest('fieldset') && $('.error', t.closest('fieldset'));
+    if (err) err.textContent = '';
+  });
+  form.addEventListener('submit', (e) => { e.preventDefault(); next(); });
+  $('#back').addEventListener('click', () => win.history.back());
+  win.addEventListener('hashchange', render);
+
+  app.hidden = false;
+  doc.getElementById('nojs').hidden = true;
+  form.reset();
+  render();
+}
+
+if (typeof document !== 'undefined') {
+  const j = (id) => JSON.parse(document.getElementById(id).textContent);
+  initApp(document, window, { norms: j('norms-data'), catalog: j('catalog-data'), rules: j('rules-data') });
+}
+</script>
+<!-- SCRIPTS:END -->
+</body>
+</html>

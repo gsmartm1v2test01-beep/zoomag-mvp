@@ -1,0 +1,56 @@
+{
+ "status": "ЧЕРНОВИК до правил владельца (этап 1 карточки #1). Правила ниже взяты из примеров карточки и spec.md, тексты — из spec.md. Владелец подтверждает или заменяет каждое правило и каждый текст.",
+ "rules": [
+  {
+   "id": "sterilised-cat",
+   "when": { "species": "cat", "sterilised": true },
+   "require": { "purpose": ["sterilised"] },
+   "source": "пример из карточки #1: «для стерилизованных у стерилизованной кошки»"
+  },
+  {
+   "id": "urinary-hidden-by-default",
+   "when": {},
+   "exclude": { "purpose": ["urinary"] },
+   "source": "по умолчанию до решения владельца: корма Urinary не показываем никому (история 48 карточки)"
+  },
+  {
+   "id": "allergy-prefer",
+   "when": { "features": ["allergy"] },
+   "prefer": { "purpose": ["hypoallergenic"], "tags": ["monoprotein"] },
+   "source": "карточка #1: особенность только поднимает корм"
+  },
+  {
+   "id": "allergy-unknown",
+   "when": { "features": ["allergy"], "allergies": ["unknown"] },
+   "prefer": { "tags": ["monoprotein"] },
+   "note": "Если аллергию не подтвердил ветеринар, начните с него: так быстрее найти, на что реакция.",
+   "source": "карточка #1, история 20; текст из spec.md"
+  },
+  {
+   "id": "sensitive-prefer",
+   "when": { "features": ["sensitive"] },
+   "prefer": { "purpose": ["sensitive"] },
+   "source": "карточка #1: особенность только поднимает корм"
+  },
+  {
+   "id": "weight-prefer",
+   "when": { "features": ["weight"] },
+   "prefer": { "purpose": ["weight", "sterilised"] },
+   "source": "пример из spec.md"
+  },
+  {
+   "id": "hair-prefer",
+   "when": { "features": ["hair"] },
+   "prefer": { "purpose": ["hairball", "skin-coat"] },
+   "source": "карточка #1: особенность только поднимает корм"
+  }
+ ],
+ "explain": {},
+ "texts": {
+  "young": "Котятам и щенкам норма и корм другие — напишите нам, подберём.",
+  "symptoms": "Это вопрос к ветеринару. Когда он подтвердит диагноз, напишите нам, подберём корм под его рекомендации.",
+  "fewData": "Под такие условия у нас мало данных на сайте, продавец подберёт из всего ассортимента.",
+  "wet": "Влажный корм и смешанное кормление подберём в чате.",
+  "stock": "Наличие и цену подтвердит продавец."
+ }
+}

@@ -1,0 +1,137 @@
+// Калькулятор нормы корма. Классический скрипт: без export/import, только функции верхнего уровня.
+
+// Вес из поля ввода: «4,5», « 4.5 », «4,5 кг». Возвращает число > 0 или null.
+function parseWeight(input) {
+  const s = String(input).trim().replace(/\s*кг$/i, '').replace(',', '.');
+  if (!/^(\d+\.?\d*|\.\d+)$/.test(s)) return null;
+  const n = Number(s);
+  return n > 0 ? n : null;
+}
+
+// Норма для веса kg по таблице points (по возрастанию веса).
+// Точка: [kg, g] или диапазон: [kg, gFrom, gTo]. Между точками линейно отдельно для lo и hi.
+// Вне таблицы (меньше первой или больше последней точки) возвращает null.
+function normFor(points, kg) {
+  const first = points[0];
+  const last = points[points.length - 1];
+  if (kg < first[0] || kg > last[0]) return null;
+
+  const val = p => ({ kg: p[0], lo: p[1], hi: p.length > 2 ? p[2] : p[1] });
+  const pts = points.map(val);
+
+  for (const p of pts) {
+    if (p.kg === kg) return { lo: p.lo, hi: p.hi };
+  }
+  for (let i = 0; i < pts.length - 1; i++) {
+    const a = pts[i], b = pts[i + 1];
+    if (kg > a.kg && kg < b.kg) {
+      const t = (kg - a.kg) / (b.kg - a.kg);
+      return {
+        lo: a.lo + t * (b.lo - a.lo),
+        hi: a.hi + t * (b.hi - a.hi),
+      };
+    }
+  }
+  return null;
+}
+
+// Текст результата: граммы в день и кг в месяц (30 дней), запятая как разделитель.
+function formatResult(r) {
+  const lo = Math.round(r.lo);
+  const hi = Math.round(r.hi);
+  const fmtKg = g => (Math.round(g * 3 / 10) / 10).toFixed(1).replace('.', ',');
+  if (lo === hi) {
+    return `≈ ${lo} г в день · ≈ ${fmtKg(lo)} кг в месяц`;
+  }
+  return `≈ ${lo}–${hi} г в день · ≈ ${fmtKg(lo)}–${fmtKg(hi)} кг в месяц`;
+}
+
+// Интерфейс карточки: список кормов выбранного вида, варианты, пересчёт на лету.
+function initCalculator(doc, data) {
+  const card = doc.getElementById('calc');
+  const foodSel = doc.getElementById('calc-food');
+  const weightEl = doc.getElementById('calc-weight');
+  const variantWrap = doc.getElementById('calc-variant-wrap');
+  const variantLabel = doc.getElementById('calc-variant-label');
+  const variantSel = doc.getElementById('calc-variant');
+  const resultEl = doc.getElementById('calc-result');
+  const sourceEl = doc.getElementById('calc-source');
+  const speciesEls = Array.from(doc.querySelectorAll('input[name="species"]'));
+  if (!card || !foodSel || !weightEl || !variantSel || !resultEl) return;
+
+  const foods = data.foods;
+  const byId = {};
+  foods.forEach(f => { byId[f.id] = f; });
+  const species = () => (speciesEls.find(r => r.checked) || { value: 'cat' }).value;
+
+  function showHint(text) {
+    resultEl.className = 'calc-result calc-hint';
+    resultEl.textContent = text;
+  }
+
+  function fillFoods() {
+    foodSel.textContent = '';
+    const list = foods.filter(f => f.species === species())
+      .sort((a, b) => a.brand.localeCompare(b.brand, 'ru') || a.name.localeCompare(b.name, 'ru'));
+    let group = null, groupBrand = null;
+    list.forEach(f => {
+      if (f.brand !== groupBrand) {
+        group = doc.createElement('optgroup');
+        group.label = f.brand;
+        foodSel.appendChild(group);
+        groupBrand = f.brand;
+      }
+      group.appendChild(new Option(f.brand + ' — ' + f.name, f.id));
+    });
+    fillVariants();
+  }
+
+  function fillVariants() {
+    const food = byId[foodSel.value];
+    variantSel.textContent = '';
+    if (food && food.variants.length > 1) {
+      food.variants.forEach((v, i) => variantSel.appendChild(new Option(v.label, String(i))));
+      variantLabel.textContent = food.variantLabel || 'Вариант';
+      variantWrap.hidden = false;
+    } else {
+      variantWrap.hidden = true;
+    }
+  }
+
+  function update() {
+    const food = byId[foodSel.value];
+    sourceEl.textContent = food ? 'По таблице производителя: ' + food.sourceNote : '';
+    const raw = weightEl.value;
+    if (raw.trim() === '') return showHint('Введите вес питомца');
+    const kg = parseWeight(raw);
+    if (kg === null) return showHint('Введите вес числом, например 4,5');
+    const variant = food && (food.variants[Number(variantSel.value) || 0] || food.variants[0]);
+    const norm = variant ? normFor(variant.points, kg) : null;
+    if (norm === null) {
+      resultEl.className = 'calc-result calc-hint';
+      resultEl.textContent = 'Для такого веса в таблице производителя нормы нет — ';
+      const a = doc.createElement('a');
+      a.href = '#ask';
+      a.textContent = 'уточните у нас в чате';
+      resultEl.appendChild(a);
+      return;
+    }
+    resultEl.className = 'calc-result';
+    resultEl.textContent = formatResult(norm);
+  }
+
+  speciesEls.forEach(r => r.addEventListener('change', () => { fillFoods(); update(); }));
+  foodSel.addEventListener('change', () => { fillVariants(); update(); });
+  variantSel.addEventListener('change', update);
+  weightEl.addEventListener('input', update);
+
+  card.hidden = false;
+  fillFoods();
+  update();
+}
+
+if (typeof document !== 'undefined') {
+  initCalculator(document, JSON.parse(document.getElementById('norms-data').textContent));
+}
+
+if (typeof module !== 'undefined') module.exports = { parseWeight, normFor, formatResult, initCalculator };

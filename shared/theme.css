@@ -1,0 +1,102 @@
+/* Копия из zoomag-landing/index.html. Руками не править: node tools/sync-from-landing.mjs */
+:root {
+  /* светлая палитра */
+  --l-bg: #fbf6e9;
+  --l-surface: #ffffff;
+  --l-text: #1f3a2b;
+  --l-muted: #5d6f63;
+  --l-accent: #2f5d3f;
+  --l-accent-contrast: #ffffff;
+  --l-on-accent-muted: #e3ece6;
+  --l-shadow: 0 2px 12px rgba(31, 58, 43, 0.10);
+  /* тёмная палитра */
+  --d-bg: #141c17;
+  --d-surface: #1f2a23;
+  --d-text: #e8efe9;
+  --d-muted: #a9b8ad;
+  --d-accent: #86c99f;
+  --d-accent-contrast: #10231a;
+  --d-on-accent-muted: #1f3a2b;
+  --d-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+  /* общие */
+  --viber: #7360F2;
+  --on-viber: #ffffff;
+  --radius: 16px;
+  /* рисунок лотка (одинаков в обеих темах) */
+  --tray: #4fa3c7;
+  --tray-rim: #3b88ab;
+  --sand: #c9a463;
+  /* рисунок миски с влажным кормом (одинаков в обеих темах) */
+  --bowl: #d65f5f;
+  --bowl-rim: #b84a4a;
+  --meat: #9a5b3c;
+  --carrot: #f29b38;
+  --pea: #6dbb4f;
+  /* текущая тема: по умолчанию светлая */
+  --bg: var(--l-bg);
+  --surface: var(--l-surface);
+  --text: var(--l-text);
+  --muted: var(--l-muted);
+  --accent: var(--l-accent);
+  --accent-contrast: var(--l-accent-contrast);
+  --on-accent-muted: var(--l-on-accent-muted);
+  --shadow: var(--l-shadow);
+  --theme-icon: "🌙";
+  color-scheme: light;
+}
+/* Тема без скриптов: по умолчанию как в системе, кнопка переключает на противоположную */
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(#theme-toggle:checked)) {
+    --bg: var(--d-bg);
+    --surface: var(--d-surface);
+    --text: var(--d-text);
+    --muted: var(--d-muted);
+    --accent: var(--d-accent);
+    --accent-contrast: var(--d-accent-contrast);
+    --on-accent-muted: var(--d-on-accent-muted);
+    --shadow: var(--d-shadow);
+    --theme-icon: "☀️";
+    color-scheme: dark;
+  }
+}
+@media not all and (prefers-color-scheme: dark) {
+  :root:has(#theme-toggle:checked) {
+    --bg: var(--d-bg);
+    --surface: var(--d-surface);
+    --text: var(--d-text);
+    --muted: var(--d-muted);
+    --accent: var(--d-accent);
+    --accent-contrast: var(--d-accent-contrast);
+    --on-accent-muted: var(--d-on-accent-muted);
+    --shadow: var(--d-shadow);
+    --theme-icon: "☀️";
+    color-scheme: dark;
+  }
+}
+/* Тёмная система + нажатая кнопка: работают светлые значения из :root */
+.theme-toggle {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+.theme-btn {
+  position: absolute;
+  top: 12px; right: 12px;
+  display: flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  font-size: 1.375rem;
+  line-height: 1;
+}
+.theme-btn::before { content: var(--theme-icon); }
+.theme-toggle:focus-visible + .theme-btn { outline: 3px solid var(--text); outline-offset: 2px; }
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}

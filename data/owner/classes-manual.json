@@ -1,0 +1,17 @@
+{
+ "note": "Классы со слов владельца поверх таблицы: корм попадает в каталог, даже если его нет в таблице, и класс отсюда важнее таблицы. Корма с фото 03.12.2026 есть в наличии; их класс взят по марке из таблицы (Monge кошки — суперпремиум, Almo Nature собаки — холистик). Классы: premium, superpremium, holistic.",
+ "foods": {
+  "monge-natural-superpremium-sterilised-monoprotein-s-govyadinoy": "superpremium",
+  "monge-natural-superpremium-all-breeds-adult-monoprotein-s-yagnenkom-risom-i-kartofelem": "superpremium",
+  "nature-s-protection-sterilised-cat-s-ptitsey": "superpremium",
+  "monge-natural-superpremium-adult-monoprotein-s-krolikom": "superpremium",
+  "monge-natural-superpremium-adult-monoprotein-s-lososem": "superpremium",
+  "monge-natural-superpremium-sterilised-monoprotein-s-utkoy": "superpremium",
+  "monge-natural-superpremium-sterilised-s-kuritsey": "superpremium",
+  "monge-natural-superpremium-hairball-s-kuritsey": "superpremium",
+  "monge-natural-superpremium-urinary-s-kuritsey": "superpremium",
+  "monge-natural-superpremium-adult-light-s-indeykoy": "superpremium",
+  "almo-nature-life-maintenance-s-govyadinoy": "holistic",
+  "almo-nature-life-maintenance-s-yagnenkom": "holistic"
+ }
+}
