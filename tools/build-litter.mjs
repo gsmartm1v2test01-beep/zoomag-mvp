@@ -24,6 +24,10 @@ const TYPE_WORDS = {
   corn: /(?<!крахмал[а-яё]*\s+)кукуруз(?![а-яё]*\s+крахмал)|\bcorn\b/i,
   wood: /древес|pinio/i,
 };
+// Признак «с углём»: уголь держит запах, его поднимает причина «Пахнет». Кириллица в «Сarbon» — тоже carbon.
+// Слово целиком с начала: «треугольный», «прямоугольный» не в счёт.
+export const CARBON = /(?<![а-яё])(?:уголь|угол(?![а-яё])|угл[её]м|угл[яю])|[cс]arbon/i;
+const TAGS = ['carbon'];
 const typesIn = (s) => Object.keys(TYPE_WORDS).filter((t) => TYPE_WORDS[t].test(s));
 export function typeOf(name, description) {
   const byName = typesIn(name);
@@ -91,6 +95,7 @@ export function buildLitter(rows, owner) {
       products.set(key, p);
     }
     p.cards.push({ brand: wbBrand, name, how });
+    if (CARBON.test(name)) p.carbon = true;
     if (size && !p.sizes.includes(size)) p.sizes.push(size);
   }
   // id — марка и линейка; тип (и «впитывающий») дописываются, только если одно название носят разные товары.
@@ -118,6 +123,7 @@ export function buildLitter(rows, owner) {
       clumping: over.clumping ?? p.clumping ?? t.clumping,
       price,
       sizes: [...(over.sizes || p.sizes || [])].sort(bySize),
+      tags: p.carbon || CARBON.test(over.name || p.name) ? ['carbon'] : [],
       kittenOk: p.type !== 'silica' || owner.kittenOk.ids.includes(p.id),
       source: p.source,
     };
@@ -131,18 +137,30 @@ export function buildLitter(rows, owner) {
   for (const id of [...owner.kittenOk.ids, ...Object.keys(owner.products).filter((k) => k !== 'note')]) {
     if (!items.some((i) => i.id === id)) throw new Error(`litter-overrides.json: товара ${id} нет в каталоге`);
   }
+  // Причины смены ссылаются на виды и товары каталога: опечатка в id или виде — сборку останавливаем.
+  const reasons = {};
+  for (const [k, v] of Object.entries(owner.reasons)) {
+    if (k === 'note') continue;
+    if (!v.label) throw new Error(`litter-overrides.json: у причины ${k} нет label`);
+    for (const step of v.lift) {
+      for (const tag of step.tags || []) if (!TAGS.includes(tag)) throw new Error(`litter-overrides.json: причина ${k}: признака ${tag} нет (есть: ${TAGS.join(', ')})`);
+      for (const id of step.ids || []) if (!items.some((i) => i.id === id)) throw new Error(`litter-overrides.json: причина ${k}: товара ${id} нет в каталоге`);
+      for (const ty of step.types || []) if (!owner.types[ty]) throw new Error(`litter-overrides.json: причина ${k}: вида ${ty} нет`);
+    }
+    reasons[k] = v;
+  }
   const types = {};
   for (const [k, v] of Object.entries(owner.types)) if (k !== 'note') types[k] = { label: v.label, natural: v.natural, flushable: v.flushable, price: v.price };
-  return { types, items, review };
+  return { types, items, reasons, review };
 }
 
 function main(xlsxPath) {
   const owner = readJson('data/owner/litter-overrides.json');
   const rows = readSheet(xlsxPath, 'Товары').slice(4).filter((r) => String(r[COL.category] ?? '').trim() === CATEGORY);
-  const { types, items, review } = buildLitter(rows, owner);
+  const { types, items, reasons, review } = buildLitter(rows, owner);
 
   const today = new Date().toISOString().slice(0, 10);
-  writeFileSync(join(root, 'data/litter.json'), JSON.stringify({ updated: today, types, items }, null, 1)
+  writeFileSync(join(root, 'data/litter.json'), JSON.stringify({ updated: today, types, items, reasons }, null, 1)
     .replace(/\[\s+("[^"\]]*"(?:,\s+"[^"\]]*")*)\s+\]/g, (m, inner) => '[' + inner.replace(/,\s+/g, ', ') + ']') + '\n');
 
   const q = (s) => '"' + String(s ?? '').replace(/"/g, '""').replace(/\s+/g, ' ') + '"';

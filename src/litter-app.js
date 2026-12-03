@@ -10,15 +10,32 @@ function initLitterApp(doc, win, data) {
   const $ = (sel, el = doc) => el.querySelector(sel);
   const radio = (name) => { const r = $(`input[name="${name}"]:checked`, form); return r ? r.value : null; };
   const el = (tag, cls, text) => { const e = doc.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const checks = (name) => [...form.querySelectorAll(`input[name="${name}"]:checked`)].map((c) => c.value);
+
+  // Флажки «Что не подошло?» — из таблицы причин в данных: владелец добавит причину, она появится здесь.
+  const reasonsBox = $('#reasons-options', form);
+  for (const [key, r] of Object.entries(data.reasons)) {
+    const label = el('label', 'opt');
+    const input = doc.createElement('input');
+    input.type = 'checkbox';
+    input.name = 'reasons';
+    input.value = key;
+    label.append(input, ' ' + r.label);
+    reasonsBox.append(label);
+  }
 
   // «Ещё нет лотка» — только для котёнка: у взрослой кошки лоток уже есть (решение владельца 03.12.2026).
   const noneAllowed = (pet) => pet !== 'adult';
   function answers() {
     const pet = radio('pet');
     const current = radio('current');
+    // «Всё устраивает?» и причины — только когда нынешний вид известен; при «Не знаю» и «Ещё нет лотка» их нет.
+    const keep = knowsType({ current }) ? radio('keep') : null;
     return {
       pet,
       current: current === 'none' && !noneAllowed(pet) ? null : current,
+      keep,
+      reasons: keep === 'change' ? checks('reasons') : [],
       form: radio('form'),
       base: radio('base'),
       // Бентонит смывать нельзя: вопрос про смыв не задаём, старый ответ не учитываем.
@@ -26,11 +43,13 @@ function initLitterApp(doc, win, data) {
       budget: radio('budget'),
     };
   }
-  // Знает свой вид — вид, основа и смыв не нужны: показываем этот вид у разных производителей.
+  // Знает свой вид и он устраивает — вид, основа и смыв не нужны: показываем этот вид у разных производителей.
+  // Хочет сменить — спрашиваем, что не подошло, и дальше как без вида.
   const knowsType = (a) => !!data.types[a.current];
   function steps(a) {
-    if (knowsType(a)) return ['pet', 'current', 'budget'];
-    const s = ['pet', 'current', 'form', 'base'];
+    if (knowsType(a) && a.keep !== 'change') return ['pet', 'current', 'keep', 'budget'];
+    const s = knowsType(a) ? ['pet', 'current', 'keep', 'reasons'] : ['pet', 'current'];
+    s.push('form', 'base');
     if (a.base !== 'bentonite') s.push('flush');
     s.push('budget');
     return s;
@@ -38,6 +57,8 @@ function initLitterApp(doc, win, data) {
   const answered = {
     pet: (a) => !!a.pet,
     current: (a) => !!a.current,
+    keep: (a) => !!a.keep,
+    reasons: (a) => a.reasons.length > 0,
     form: (a) => !!a.form,
     base: (a) => !!a.base,
     flush: (a) => !!a.flush,
@@ -100,6 +121,7 @@ function initLitterApp(doc, win, data) {
     answers,
     steps,
     answered,
+    errors: { reasons: 'Отметьте, что не подошло' },
     showResult,
     onShowStep: (name) => {
       result.hidden = true;

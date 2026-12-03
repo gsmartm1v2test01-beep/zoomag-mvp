@@ -41,6 +41,7 @@
    "clumping": true,
    "price": 3,
    "sizes": ["6 л", "12 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -52,6 +53,7 @@
    "clumping": true,
    "price": 3,
    "sizes": ["6 л", "12 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -63,6 +65,7 @@
    "clumping": true,
    "price": 3,
    "sizes": ["6 л", "12 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -74,6 +77,7 @@
    "clumping": false,
    "price": 2,
    "sizes": ["4 л", "8 л"],
+   "tags": [],
    "kittenOk": false,
    "source": "wb"
   },
@@ -85,6 +89,7 @@
    "clumping": false,
    "price": 2,
    "sizes": ["12 л"],
+   "tags": [],
    "kittenOk": false,
    "source": "wb"
   },
@@ -96,6 +101,7 @@
    "clumping": true,
    "price": 2,
    "sizes": ["10 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -107,6 +113,7 @@
    "clumping": true,
    "price": 2,
    "sizes": ["5 л", "10 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -118,6 +125,7 @@
    "clumping": true,
    "price": 2,
    "sizes": ["10 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -129,6 +137,7 @@
    "clumping": true,
    "price": 2,
    "sizes": ["7 л", "14 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -140,6 +149,7 @@
    "clumping": true,
    "price": 2,
    "sizes": ["5 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -151,6 +161,7 @@
    "clumping": true,
    "price": 2,
    "sizes": ["10 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -162,6 +173,7 @@
    "clumping": true,
    "price": 2,
    "sizes": ["5 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -173,6 +185,7 @@
    "clumping": true,
    "price": 2,
    "sizes": ["7 л", "14 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -184,6 +197,7 @@
    "clumping": true,
    "price": 2,
    "sizes": ["7 л", "14 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -195,6 +209,7 @@
    "clumping": false,
    "price": 3,
    "sizes": ["3,8 л", "7,6 л", "15,2 л"],
+   "tags": [],
    "kittenOk": false,
    "source": "wb"
   },
@@ -206,6 +221,7 @@
    "clumping": false,
    "price": 3,
    "sizes": ["3,8 л", "7,6 л", "15,2 л"],
+   "tags": [],
    "kittenOk": false,
    "source": "wb"
   },
@@ -217,6 +233,7 @@
    "clumping": false,
    "price": 3,
    "sizes": ["3,8 л"],
+   "tags": [],
    "kittenOk": false,
    "source": "wb"
   },
@@ -228,6 +245,7 @@
    "clumping": true,
    "price": 3,
    "sizes": ["5 л", "10 л"],
+   "tags": ["carbon"],
    "kittenOk": true,
    "source": "wb"
   },
@@ -239,6 +257,7 @@
    "clumping": true,
    "price": 3,
    "sizes": ["5 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -250,6 +269,7 @@
    "clumping": true,
    "price": 3,
    "sizes": ["5 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -261,6 +281,7 @@
    "clumping": true,
    "price": 3,
    "sizes": ["10 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -272,6 +293,7 @@
    "clumping": true,
    "price": 3,
    "sizes": ["5 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -283,6 +305,7 @@
    "clumping": true,
    "price": 3,
    "sizes": ["5 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -294,6 +317,7 @@
    "clumping": true,
    "price": 2,
    "sizes": ["7 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -305,6 +329,7 @@
    "clumping": true,
    "price": 2,
    "sizes": ["7 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -316,6 +341,7 @@
    "clumping": true,
    "price": 2,
    "sizes": ["7 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -327,6 +353,7 @@
    "clumping": true,
    "price": 3,
    "sizes": ["5 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -338,6 +365,7 @@
    "clumping": true,
    "price": 2,
    "sizes": ["5 л", "10 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -349,6 +377,7 @@
    "clumping": true,
    "price": 2,
    "sizes": ["5 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -360,6 +389,7 @@
    "clumping": true,
    "price": 2,
    "sizes": ["5 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -371,6 +401,7 @@
    "clumping": true,
    "price": 2,
    "sizes": ["5 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -382,6 +413,7 @@
    "clumping": false,
    "price": 2,
    "sizes": ["5 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -393,6 +425,7 @@
    "clumping": true,
    "price": 3,
    "sizes": ["6 л", "12 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -404,6 +437,7 @@
    "clumping": true,
    "price": 3,
    "sizes": ["4 кг", "8 кг"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -415,6 +449,7 @@
    "clumping": true,
    "price": 3,
    "sizes": ["4 кг", "8 кг"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -426,6 +461,7 @@
    "clumping": true,
    "price": 3,
    "sizes": ["6 л", "10 л"],
+   "tags": ["carbon"],
    "kittenOk": true,
    "source": "wb"
   },
@@ -437,6 +473,7 @@
    "clumping": true,
    "price": 3,
    "sizes": ["6 л"],
+   "tags": ["carbon"],
    "kittenOk": true,
    "source": "wb"
   },
@@ -448,6 +485,7 @@
    "clumping": false,
    "price": 3,
    "sizes": ["3,8 л"],
+   "tags": [],
    "kittenOk": false,
    "source": "wb"
   },
@@ -459,6 +497,7 @@
    "clumping": false,
    "price": 3,
    "sizes": ["3,8 л", "7,6 л"],
+   "tags": [],
    "kittenOk": false,
    "source": "wb"
   },
@@ -470,6 +509,7 @@
    "clumping": true,
    "price": 2,
    "sizes": ["6 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -481,6 +521,7 @@
    "clumping": true,
    "price": 2,
    "sizes": ["6 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -492,6 +533,7 @@
    "clumping": true,
    "price": 2,
    "sizes": ["6 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -503,6 +545,7 @@
    "clumping": true,
    "price": 2,
    "sizes": ["6 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -514,6 +557,7 @@
    "clumping": false,
    "price": 3,
    "sizes": ["26,6 л"],
+   "tags": [],
    "kittenOk": false,
    "source": "wb"
   },
@@ -525,6 +569,7 @@
    "clumping": false,
    "price": 2,
    "sizes": ["4 л"],
+   "tags": [],
    "kittenOk": false,
    "source": "wb"
   },
@@ -536,6 +581,7 @@
    "clumping": false,
    "price": 2,
    "sizes": ["4 л"],
+   "tags": [],
    "kittenOk": false,
    "source": "wb"
   },
@@ -547,6 +593,7 @@
    "clumping": false,
    "price": 2,
    "sizes": ["4 л"],
+   "tags": [],
    "kittenOk": false,
    "source": "wb"
   },
@@ -558,6 +605,7 @@
    "clumping": true,
    "price": 1,
    "sizes": ["6 л", "12 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -569,6 +617,7 @@
    "clumping": true,
    "price": 1,
    "sizes": ["6 л", "12 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -580,6 +629,7 @@
    "clumping": true,
    "price": 1,
    "sizes": ["5 л", "10 л", "20 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -591,6 +641,7 @@
    "clumping": true,
    "price": 1,
    "sizes": ["5 л", "10 л", "20 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -602,6 +653,7 @@
    "clumping": true,
    "price": 1,
    "sizes": ["5 л", "10 л", "20 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -613,6 +665,7 @@
    "clumping": true,
    "price": 1,
    "sizes": ["6 л", "12 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -624,6 +677,7 @@
    "clumping": true,
    "price": 1,
    "sizes": ["6 л", "12 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -635,6 +689,7 @@
    "clumping": false,
    "price": 2,
    "sizes": ["4 л"],
+   "tags": [],
    "kittenOk": false,
    "source": "wb"
   },
@@ -646,6 +701,7 @@
    "clumping": true,
    "price": 1,
    "sizes": ["5 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -657,6 +713,7 @@
    "clumping": true,
    "price": 2,
    "sizes": ["5 л", "10 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -668,6 +725,7 @@
    "clumping": true,
    "price": 2,
    "sizes": ["5 л", "10 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -679,6 +737,7 @@
    "clumping": true,
    "price": 2,
    "sizes": ["5 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -690,6 +749,7 @@
    "clumping": false,
    "price": 2,
    "sizes": ["7,6 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -701,6 +761,7 @@
    "clumping": true,
    "price": 2,
    "sizes": ["6 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -712,6 +773,7 @@
    "clumping": true,
    "price": 2,
    "sizes": ["6 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -723,6 +785,7 @@
    "clumping": true,
    "price": 2,
    "sizes": ["6 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -734,6 +797,7 @@
    "clumping": true,
    "price": 3,
    "sizes": ["6 л", "12 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -745,6 +809,7 @@
    "clumping": true,
    "price": 2,
    "sizes": ["6 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -756,6 +821,7 @@
    "clumping": true,
    "price": 2,
    "sizes": ["6 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -767,6 +833,7 @@
    "clumping": true,
    "price": 1,
    "sizes": ["5 л", "10 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -778,6 +845,7 @@
    "clumping": true,
    "price": 1,
    "sizes": ["5 л", "10 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -789,6 +857,7 @@
    "clumping": true,
    "price": 1,
    "sizes": ["5 л", "10 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -800,6 +869,7 @@
    "clumping": true,
    "price": 1,
    "sizes": ["5 л", "10 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -811,6 +881,7 @@
    "clumping": false,
    "price": 1,
    "sizes": ["4 л"],
+   "tags": [],
    "kittenOk": false,
    "source": "wb"
   },
@@ -822,6 +893,7 @@
    "clumping": false,
    "price": 1,
    "sizes": ["4 л"],
+   "tags": [],
    "kittenOk": false,
    "source": "wb"
   },
@@ -833,6 +905,7 @@
    "clumping": false,
    "price": 1,
    "sizes": ["4 л"],
+   "tags": [],
    "kittenOk": false,
    "source": "wb"
   },
@@ -844,6 +917,7 @@
    "clumping": false,
    "price": 1,
    "sizes": ["4 л"],
+   "tags": [],
    "kittenOk": false,
    "source": "wb"
   },
@@ -855,6 +929,7 @@
    "clumping": true,
    "price": 1,
    "sizes": ["10 л", "20 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -866,6 +941,7 @@
    "clumping": true,
    "price": 1,
    "sizes": ["5 л", "10 л", "20 л"],
+   "tags": ["carbon"],
    "kittenOk": true,
    "source": "wb"
   },
@@ -877,6 +953,7 @@
    "clumping": true,
    "price": 1,
    "sizes": ["5 л", "10 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -888,6 +965,7 @@
    "clumping": true,
    "price": 1,
    "sizes": ["5 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -899,6 +977,7 @@
    "clumping": true,
    "price": 1,
    "sizes": ["10 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -910,6 +989,7 @@
    "clumping": true,
    "price": 1,
    "sizes": ["5 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -921,6 +1001,7 @@
    "clumping": true,
    "price": 3,
    "sizes": ["6 л", "12 л"],
+   "tags": ["carbon"],
    "kittenOk": true,
    "source": "wb"
   },
@@ -932,6 +1013,7 @@
    "clumping": true,
    "price": 3,
    "sizes": ["6 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -943,6 +1025,7 @@
    "clumping": true,
    "price": 2,
    "sizes": ["10 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -954,6 +1037,7 @@
    "clumping": true,
    "price": 1,
    "sizes": ["12 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -965,6 +1049,7 @@
    "clumping": true,
    "price": 1,
    "sizes": ["20 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -976,6 +1061,7 @@
    "clumping": true,
    "price": 2,
    "sizes": ["6 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -987,6 +1073,7 @@
    "clumping": true,
    "price": 3,
    "sizes": ["7 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -998,6 +1085,7 @@
    "clumping": true,
    "price": 3,
    "sizes": ["7 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -1009,6 +1097,7 @@
    "clumping": true,
    "price": 3,
    "sizes": ["7 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -1020,6 +1109,7 @@
    "clumping": true,
    "price": 3,
    "sizes": ["7 л"],
+   "tags": [],
    "kittenOk": true,
    "source": "wb"
   },
@@ -1031,8 +1121,74 @@
    "clumping": false,
    "price": 1,
    "sizes": ["3 кг", "7 кг", "15 кг"],
+   "tags": [],
    "kittenOk": true,
    "source": "manual"
   }
- ]
+ ],
+ "reasons": {
+  "smell": {
+   "label": "Пахнет",
+   "lift": [
+    {
+     "tags": ["carbon"]
+    },
+    {
+     "types": ["silica"]
+    }
+   ]
+  },
+  "dust": {
+   "label": "Пылит",
+   "lift": [
+    {
+     "types": ["tofu", "corn", "wood"]
+    }
+   ]
+  },
+  "scatter": {
+   "label": "Растаскивает по дому",
+   "lift": [
+    {
+     "types": ["wood"]
+    },
+    {
+     "types": ["tofu"]
+    }
+   ],
+   "note": "весь древесный — и Сима, и Benek Pinio (владелец 03.12.2026), тофу следом"
+  },
+  "clump": {
+   "label": "Плохо комкуется",
+   "lift": [
+    {
+     "types": ["bentonite", "tofu"]
+    }
+   ]
+  },
+  "heavy": {
+   "label": "Тяжело носить",
+   "lift": [
+    {
+     "types": ["tofu", "corn", "wood", "silica"]
+    }
+   ]
+  },
+  "price": {
+   "label": "Дорого",
+   "lift": [
+    {
+     "ids": ["sima-drevesnyy"]
+    },
+    {
+     "types": ["bentonite"]
+    }
+   ]
+  },
+  "avoids": {
+   "label": "Кошка не ходит в лоток",
+   "lift": [],
+   "say": "Если кошка перестала ходить в лоток внезапно — покажите её ветеринару. Если дело в наполнителе, напишите нам, подберём вместе. Новый наполнитель лучше дать дополнительно: поставьте рядом второй лоток с ним и не убирайте сразу старый — кошка выберет сама."
+  }
+ }
 }

@@ -304,6 +304,73 @@ check('подбор наполнителя: «почему» и текст дл�
   assert(!/по цене|дешевле/.test(t.why), `кукуруза, подешевле: ${t.why}`);
 });
 
+// --- 7. Устраивает или сменить, причины смены (#19) ---
+const ids = (r) => r.items.map((i) => i.id);
+const change = (current, reasons, more = {}) => LP.pick({ pet: 'adult', current, keep: 'change', reasons, ...more }, litter);
+check('наполнители: признак «с углём» ставит сборка по словам уголь / угол / carbon', () => {
+  const carbon = litter.items.filter((i) => (i.tags || []).includes('carbon')).map((i) => i.id).sort();
+  assert(carbon.join() === ['cat-step-carbon-power', 'cat-step-carbon-power-plus', 'cat-step-compact-white-carbon', 'cat-step-s-aktivirovannym-uglem', 'murkel-ugol'].join(), `с углём: ${carbon}`);
+  for (const r of ['smell', 'dust', 'scatter', 'clump', 'heavy', 'price', 'avoids']) assert(litter.reasons && litter.reasons[r] && litter.reasons[r].label, `нет причины ${r}`);
+});
+const { CARBON } = await import('../tools/build-litter.mjs');
+check('наполнители: «с углём» — слова уголь, угол, углём, carbon, но не «треугольный» и «угловой»', () => {
+  for (const s of ['с активированным углём', 'с углем', 'бентонитовый «Уголь»', 'угля', 'Carbon Power', 'Сarbon', 'угол']) assert(CARBON.test(s), `не нашёл уголь: ${s}`);
+  for (const s of ['треугольный лоток', 'прямоугольный', 'угловой лоток']) assert(!CARBON.test(s), `уголь там, где его нет: ${s}`);
+});
+check('подбор наполнителя: «устраивает» — только нынешний вид, котёнок и бюджет действуют', () => {
+  const r = LP.pick({ pet: 'kitten', current: 'silica', keep: 'yes', form: 'absorbing', base: 'natural' }, litter);
+  assert(r.items.length === 1 && r.items[0].brand === 'Elegant Cat', `котёнок/силикагель устраивает: ${ids(r)}`);
+  const t = LP.pick({ pet: 'adult', current: 'tofu', keep: 'yes', budget: 'cheap' }, litter);
+  assert(t.items.every((i) => i.type === 'tofu') && t.items[0].price === 1, `тофу устраивает: ${ids(t)}`);
+});
+check('подбор наполнителя: «хочу сменить» убирает нынешний вид, древесный — и Симу, и Pinio', () => {
+  for (const t of ['bentonite', 'tofu', 'corn', 'wood', 'silica']) {
+    const r = change(t, []);
+    assert(r.items.length >= 2 && r.items.every((i) => i.type !== t), `сменить ${t}: ${ids(r)}`);
+  }
+  // При смене действуют вид, основа и смыв.
+  const n = change('bentonite', [], { base: 'natural', flush: 'yes' });
+  assert(n.items.every((i) => ['tofu', 'corn', 'wood'].includes(i.type)), `сменить бентонит на натуральный: ${ids(n)}`);
+});
+check('подбор наполнителя: «пахнет» ставит товары с углём выше силикагеля', () => {
+  const r = change('corn', ['smell']);
+  const carbon = (i) => (i.tags || []).includes('carbon');
+  const lastCarbon = r.items.map(carbon).lastIndexOf(true), firstSilica = r.items.findIndex((i) => i.type === 'silica');
+  assert(carbon(r.items[0]) && firstSilica > lastCarbon, `пахнет: ${ids(r)}`);
+});
+// Владелец 03.12.2026: «Растаскивает» — и Сима, и древесный Benek, и тофу; поднятое причиной занимает места раньше неподнятого другого вида.
+check('подбор наполнителя: «растаскивает» — древесный Сима и Benek, тофу; без кукурузы', () => {
+  for (const budget of ['any', 'cheap', 'mid']) {
+    const r = change('bentonite', ['scatter'], { budget });
+    assert(r.items.some((i) => i.id === 'sima-drevesnyy') && r.items.some((i) => i.type === 'wood' && i.brand === 'Benek')
+      && r.items.some((i) => i.type === 'tofu'), `растаскивает, ${budget}: ${ids(r)}`);
+  }
+});
+check('подбор наполнителя: подъёмы от нескольких причин складываются', () => {
+  // «Пахнет» поднимает уголь, «Дорого» — Симу и бентонит: бентонит с углём получает оба подъёма и выходит первым.
+  const r = change('corn', ['smell', 'price']);
+  assert(r.items[0].type === 'bentonite' && (r.items[0].tags || []).includes('carbon'), `пахнет + дорого: ${ids(r)}`);
+  const one = change('corn', ['price']);
+  assert(one.items[0].id === 'sima-drevesnyy', `дорого: ${ids(one)}`);
+});
+check('подбор наполнителя: причины меняют только порядок, а «не ходит в лоток» — ещё и не порядок', () => {
+  const base = change('tofu', []);
+  const many = change('tofu', ['smell', 'dust', 'scatter', 'clump', 'heavy', 'price']);
+  assert(many.items.length === base.items.length, `причины сократили выдачу: ${ids(many)}`);
+  const avoids = change('tofu', ['avoids']);
+  assert(ids(avoids).join() === ids(base).join(), `не ходит в лоток поменял порядок: ${ids(avoids)}`);
+  assert(avoids.why.includes('Если кошка перестала ходить в лоток внезапно — покажите её ветеринару. Если дело в наполнителе, напишите нам, подберём вместе'), `строка про ветеринара: ${avoids.why}`);
+  // Владелец 03.12.2026: предложить дополнительный вариант — второй лоток с новым наполнителем.
+  assert(/второй лоток/.test(avoids.why), `совет про второй лоток: ${avoids.why}`);
+});
+check('подбор наполнителя: текст для чата — «сейчас бентонит, хочу сменить — пахнет, пылит»', () => {
+  const a = { pet: 'adult', current: 'bentonite', keep: 'change', reasons: ['smell', 'dust'] };
+  const m = LP.message(a, LP.pick(a, litter));
+  assert(m.includes('сейчас бентонит, хочу сменить — пахнет, пылит'), `текст: ${m}`);
+  const k = { pet: 'adult', current: 'bentonite', keep: 'yes' };
+  assert(/сейчас: бентонит, устраивает/.test(LP.message(k, LP.pick(k, litter))), 'устраивает в тексте');
+});
+
 // --- 3. Нормы и калькулятор: копии в shared/ совпадают с лендингом ---
 const landing = process.env.ZOOMAG_LANDING ? resolve(process.env.ZOOMAG_LANDING) : defaultLanding;
 if (!existsSync(join(landing, 'data/norms.json'))) {
