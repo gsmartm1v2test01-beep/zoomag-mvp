@@ -16,10 +16,33 @@ function initLitterApp(doc, win, data) {
   function answers() {
     const pet = radio('pet');
     const current = radio('current');
-    return { pet, current: current === 'none' && !noneAllowed(pet) ? null : current };
+    return {
+      pet,
+      current: current === 'none' && !noneAllowed(pet) ? null : current,
+      form: radio('form'),
+      base: radio('base'),
+      // Бентонит смывать нельзя: вопрос про смыв не задаём, старый ответ не учитываем.
+      flush: radio('base') === 'bentonite' ? 'no' : radio('flush'),
+      budget: radio('budget'),
+    };
   }
-  const steps = () => ['pet', 'current'];
-  const answered = { pet: (a) => !!a.pet, current: (a) => !!a.current };
+  // Знает свой вид — вид, основа и смыв не нужны: показываем этот вид у разных производителей.
+  const knowsType = (a) => !!data.types[a.current];
+  function steps(a) {
+    if (knowsType(a)) return ['pet', 'current', 'budget'];
+    const s = ['pet', 'current', 'form', 'base'];
+    if (a.base !== 'bentonite') s.push('flush');
+    s.push('budget');
+    return s;
+  }
+  const answered = {
+    pet: (a) => !!a.pet,
+    current: (a) => !!a.current,
+    form: (a) => !!a.form,
+    base: (a) => !!a.base,
+    flush: (a) => !!a.flush,
+    budget: (a) => !!a.budget,
+  };
 
   function showResult() {
     const a = answers();
@@ -47,7 +70,8 @@ function initLitterApp(doc, win, data) {
         const price = el('p', 'price');
         const signs = el('span', null, '₽'.repeat(it.price));
         signs.setAttribute('aria-hidden', 'true');
-        price.append(signs, el('span', 'visually-hidden', `Цена: ${it.priceLabel}`));
+        // ₽ — цена внутри вида (решение владельца 03.12.2026), так и подписываем: «₽₽ среди тофу».
+        price.append(signs, el('span', 'visually-hidden', `Цена: ${it.priceLabel}`), el('span', 'muted', ` среди: ${it.typeLabel}`));
         li.append(price);
         ol.append(li);
       }

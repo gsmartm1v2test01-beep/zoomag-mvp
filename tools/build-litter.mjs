@@ -107,13 +107,16 @@ export function buildLitter(rows, owner) {
   const items = [...products.values(), ...owner.manual.items.map((m) => ({ ...m, source: 'manual' }))].map((p) => {
     const t = owner.types[p.type];
     const over = owner.products[p.id] || {};
+    // ₽ на карточке — цена марки внутри вида. Новая марка без цены — сборку останавливаем, а не гадаем.
+    const price = over.price ?? t.brands[p.brand];
+    if (!price) throw new Error(`litter-overrides.json: нет цены марки «${p.brand}» в виде ${p.type} (types.${p.type}.brands)`);
     return {
       id: p.id,
       brand: p.brand,
       name: over.name || p.name,
       type: p.type,
       clumping: over.clumping ?? p.clumping ?? t.clumping,
-      price: over.price ?? p.price ?? t.price,
+      price,
       sizes: [...(over.sizes || p.sizes || [])].sort(bySize),
       kittenOk: p.type !== 'silica' || owner.kittenOk.ids.includes(p.id),
       source: p.source,
@@ -129,7 +132,7 @@ export function buildLitter(rows, owner) {
     if (!items.some((i) => i.id === id)) throw new Error(`litter-overrides.json: товара ${id} нет в каталоге`);
   }
   const types = {};
-  for (const [k, v] of Object.entries(owner.types)) if (k !== 'note') types[k] = { label: v.label, natural: v.natural, flushable: v.flushable };
+  for (const [k, v] of Object.entries(owner.types)) if (k !== 'note') types[k] = { label: v.label, natural: v.natural, flushable: v.flushable, price: v.price };
   return { types, items, review };
 }
 

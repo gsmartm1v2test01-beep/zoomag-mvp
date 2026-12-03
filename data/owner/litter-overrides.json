@@ -17,12 +17,17 @@
   "name": ["бумажн"]
  },
  "types": {
-  "note": "Свойства типа со слов владельца. price: 1 = ₽, 2 = ₽₽, 3 = ₽₽₽. Товар может переопределить clumping и price. Порядок — порядок показа, пока покупатель не выбрал вид, основу и бюджет.",
-  "bentonite": { "label": "бентонит", "clumping": true, "natural": false, "flushable": false, "price": 1 },
-  "tofu": { "label": "тофу", "clumping": true, "natural": true, "flushable": true, "price": 3 },
-  "corn": { "label": "кукуруза", "clumping": true, "natural": true, "flushable": true, "price": 2 },
-  "wood": { "label": "древесный", "clumping": true, "natural": true, "flushable": true, "price": 2 },
-  "silica": { "label": "силикагель", "clumping": false, "natural": false, "flushable": false, "price": 3 }
+  "note": "Свойства типа со слов владельца. price — цена вида среди всех наполнителей (1 = дешевле, 3 = дороже): по ней «подешевле» ставит первыми дешёвые виды, пока вид не известен. brands — ₽ марки внутри вида, их видит покупатель на карточке (владелец 03.12.2026: Cat Step дороже всех, Benek средне, RO-CAT и murkel дешевле, остальные дешевле Cat Step; древесный: Сима дешевле, Benek Pinio дороже). У каждой марки вида должна быть цена, иначе сборка остановится. Товар может переопределить clumping и price. Порядок — порядок показа, пока покупатель не выбрал вид, основу и бюджет.",
+  "bentonite": { "label": "бентонит", "clumping": true, "natural": false, "flushable": false, "price": 1,
+   "brands": { "Cat Step": 3, "Benek": 2, "FOR CATS": 2, "CAT LITTER (Borui)": 2, "RO-CAT": 1, "murkel": 1 } },
+  "tofu": { "label": "тофу", "clumping": true, "natural": true, "flushable": true, "price": 3,
+   "brands": { "Cat Step": 3, "FOR CATS": 2, "Cat's choice": 2, "murkel": 1 } },
+  "corn": { "label": "кукуруза", "clumping": true, "natural": true, "flushable": true, "price": 2,
+   "brands": { "Benek": 2 } },
+  "wood": { "label": "древесный", "clumping": true, "natural": true, "flushable": true, "price": 2,
+   "brands": { "Benek": 3, "Сима": 1 } },
+  "silica": { "label": "силикагель", "clumping": false, "natural": false, "flushable": false, "price": 3,
+   "brands": { "Cat Step": 3, "FOR CATS": 2, "Elegant Cat": 2, "murkel": 1 } }
  },
  "kittenOk": {
   "note": "Силикагель котятам не показываем, кроме этих товаров (id из data/litter.json).",
@@ -37,7 +42,7 @@
  "manual": {
   "note": "Товары, которых нет в выгрузке WB.",
   "items": [
-   { "id": "sima-drevesnyy", "brand": "Сима", "name": "Древесный впитывающий", "type": "wood", "clumping": false, "price": 1, "sizes": ["3 кг", "7 кг", "15 кг"] }
+   { "id": "sima-drevesnyy", "brand": "Сима", "name": "Древесный впитывающий", "type": "wood", "clumping": false, "sizes": ["3 кг", "7 кг", "15 кг"] }
   ]
  }
 }

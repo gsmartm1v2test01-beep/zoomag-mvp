@@ -4,27 +4,32 @@
   "bentonite": {
    "label": "бентонит",
    "natural": false,
-   "flushable": false
+   "flushable": false,
+   "price": 1
   },
   "tofu": {
    "label": "тофу",
    "natural": true,
-   "flushable": true
+   "flushable": true,
+   "price": 3
   },
   "corn": {
    "label": "кукуруза",
    "natural": true,
-   "flushable": true
+   "flushable": true,
+   "price": 2
   },
   "wood": {
    "label": "древесный",
    "natural": true,
-   "flushable": true
+   "flushable": true,
+   "price": 2
   },
   "silica": {
    "label": "силикагель",
    "natural": false,
-   "flushable": false
+   "flushable": false,
+   "price": 3
   }
  },
  "items": [
@@ -67,7 +72,7 @@
    "name": "Наполнитель силикагелевый Fresh Powder, впитывающий",
    "type": "silica",
    "clumping": false,
-   "price": 3,
+   "price": 2,
    "sizes": ["4 л", "8 л"],
    "kittenOk": false,
    "source": "wb"
@@ -78,7 +83,7 @@
    "name": "Наполнитель для туалета силикагелевый впитывающий",
    "type": "silica",
    "clumping": false,
-   "price": 3,
+   "price": 2,
    "sizes": ["12 л"],
    "kittenOk": false,
    "source": "wb"
@@ -89,7 +94,7 @@
    "name": "Наполнитель бентонитовый комкующийся Compact лаванда",
    "type": "bentonite",
    "clumping": true,
-   "price": 1,
+   "price": 2,
    "sizes": ["10 л"],
    "kittenOk": true,
    "source": "wb"
@@ -100,7 +105,7 @@
    "name": "Наполнитель бентонитовый комкующийся лаванда",
    "type": "bentonite",
    "clumping": true,
-   "price": 1,
+   "price": 2,
    "sizes": ["5 л", "10 л"],
    "kittenOk": true,
    "source": "wb"
@@ -111,7 +116,7 @@
    "name": "Наполнитель бентонитовый комкующийся Naturalny",
    "type": "bentonite",
    "clumping": true,
-   "price": 1,
+   "price": 2,
    "sizes": ["10 л"],
    "kittenOk": true,
    "source": "wb"
@@ -133,7 +138,7 @@
    "name": "Наполнитель бентонитовый комкующийся Standard Naturalny",
    "type": "bentonite",
    "clumping": true,
-   "price": 1,
+   "price": 2,
    "sizes": ["5 л"],
    "kittenOk": true,
    "source": "wb"
@@ -144,7 +149,7 @@
    "name": "Наполнитель бентонитовый комкующийся Compact Natural",
    "type": "bentonite",
    "clumping": true,
-   "price": 1,
+   "price": 2,
    "sizes": ["10 л"],
    "kittenOk": true,
    "source": "wb"
@@ -155,7 +160,7 @@
    "name": "Наполнитель бентонитовый, Compact",
    "type": "bentonite",
    "clumping": true,
-   "price": 1,
+   "price": 2,
    "sizes": ["5 л"],
    "kittenOk": true,
    "source": "wb"
@@ -221,7 +226,7 @@
    "name": "Наполнитель комкующийся Compact White Carbon",
    "type": "bentonite",
    "clumping": true,
-   "price": 1,
+   "price": 3,
    "sizes": ["5 л", "10 л"],
    "kittenOk": true,
    "source": "wb"
@@ -232,7 +237,7 @@
    "name": "Наполнитель бентонитовый комкующийся для котят",
    "type": "bentonite",
    "clumping": true,
-   "price": 1,
+   "price": 3,
    "sizes": ["5 л"],
    "kittenOk": true,
    "source": "wb"
@@ -243,7 +248,7 @@
    "name": "Минеральный наполнитель Compact White Lavender",
    "type": "bentonite",
    "clumping": true,
-   "price": 1,
+   "price": 3,
    "sizes": ["5 л"],
    "kittenOk": true,
    "source": "wb"
@@ -254,7 +259,7 @@
    "name": "Наполнитель комкующийся White Lavender",
    "type": "bentonite",
    "clumping": true,
-   "price": 1,
+   "price": 3,
    "sizes": ["10 л"],
    "kittenOk": true,
    "source": "wb"
@@ -265,7 +270,7 @@
    "name": "Наполнитель комкующийся White Aloe Vera",
    "type": "bentonite",
    "clumping": true,
-   "price": 1,
+   "price": 3,
    "sizes": ["5 л"],
    "kittenOk": true,
    "source": "wb"
@@ -276,7 +281,7 @@
    "name": "Наполнитель комкующийся White French Soap",
    "type": "bentonite",
    "clumping": true,
-   "price": 1,
+   "price": 3,
    "sizes": ["5 л"],
    "kittenOk": true,
    "source": "wb"
@@ -320,7 +325,7 @@
    "name": "Наполнитель комкующийся для туалета кошек",
    "type": "bentonite",
    "clumping": true,
-   "price": 1,
+   "price": 3,
    "sizes": ["5 л"],
    "kittenOk": true,
    "source": "wb"
@@ -331,7 +336,7 @@
    "name": "Наполнитель бентонитовый Compact \"морской бриз\"",
    "type": "bentonite",
    "clumping": true,
-   "price": 1,
+   "price": 2,
    "sizes": ["5 л", "10 л"],
    "kittenOk": true,
    "source": "wb"
@@ -342,7 +347,7 @@
    "name": "Наполнитель для туалета с алоэ",
    "type": "bentonite",
    "clumping": true,
-   "price": 1,
+   "price": 2,
    "sizes": ["5 л"],
    "kittenOk": true,
    "source": "wb"
@@ -353,7 +358,7 @@
    "name": "Наполнитель для туалета с лавандой",
    "type": "bentonite",
    "clumping": true,
-   "price": 1,
+   "price": 2,
    "sizes": ["5 л"],
    "kittenOk": true,
    "source": "wb"
@@ -364,7 +369,7 @@
    "name": "Наполнитель для туалета с кофе",
    "type": "bentonite",
    "clumping": true,
-   "price": 1,
+   "price": 2,
    "sizes": ["5 л"],
    "kittenOk": true,
    "source": "wb"
@@ -375,7 +380,7 @@
    "name": "Наполнитель для туалета впитывающий",
    "type": "bentonite",
    "clumping": false,
-   "price": 1,
+   "price": 2,
    "sizes": ["5 л"],
    "kittenOk": true,
    "source": "wb"
@@ -397,7 +402,7 @@
    "name": "Наполнитель комкующийся бентонитовый Grey Summer",
    "type": "bentonite",
    "clumping": true,
-   "price": 1,
+   "price": 3,
    "sizes": ["4 кг", "8 кг"],
    "kittenOk": true,
    "source": "wb"
@@ -408,7 +413,7 @@
    "name": "Наполнитель комкующийся бентонитовый Grey Original",
    "type": "bentonite",
    "clumping": true,
-   "price": 1,
+   "price": 3,
    "sizes": ["4 кг", "8 кг"],
    "kittenOk": true,
    "source": "wb"
@@ -419,7 +424,7 @@
    "name": "Наполнитель комкующийся бентонитовый Сarbon Power",
    "type": "bentonite",
    "clumping": true,
-   "price": 1,
+   "price": 3,
    "sizes": ["6 л", "10 л"],
    "kittenOk": true,
    "source": "wb"
@@ -430,7 +435,7 @@
    "name": "Наполнитель комкующийся бентонитовый Carbon Power Plus",
    "type": "bentonite",
    "clumping": true,
-   "price": 1,
+   "price": 3,
    "sizes": ["6 л"],
    "kittenOk": true,
    "source": "wb"
@@ -463,7 +468,7 @@
    "name": "Наполнитель для кошачьего туалета тофу с ароматом кофе",
    "type": "tofu",
    "clumping": true,
-   "price": 3,
+   "price": 2,
    "sizes": ["6 л"],
    "kittenOk": true,
    "source": "wb"
@@ -474,7 +479,7 @@
    "name": "Наполнитель для кошачьего туалета тофу, персик",
    "type": "tofu",
    "clumping": true,
-   "price": 3,
+   "price": 2,
    "sizes": ["6 л"],
    "kittenOk": true,
    "source": "wb"
@@ -485,7 +490,7 @@
    "name": "Наполнитель для кошачьего туалета тофу, лаванда",
    "type": "tofu",
    "clumping": true,
-   "price": 3,
+   "price": 2,
    "sizes": ["6 л"],
    "kittenOk": true,
    "source": "wb"
@@ -496,7 +501,7 @@
    "name": "Наполнитель для кошачьего туалета тофу, зелённый чай",
    "type": "tofu",
    "clumping": true,
-   "price": 3,
+   "price": 2,
    "sizes": ["6 л"],
    "kittenOk": true,
    "source": "wb"
@@ -518,7 +523,7 @@
    "name": "Наполнитель для туалета с лавандой",
    "type": "silica",
    "clumping": false,
-   "price": 3,
+   "price": 2,
    "sizes": ["4 л"],
    "kittenOk": false,
    "source": "wb"
@@ -529,7 +534,7 @@
    "name": "Наполнитель для туалета с зеленым чаем",
    "type": "silica",
    "clumping": false,
-   "price": 3,
+   "price": 2,
    "sizes": ["4 л"],
    "kittenOk": false,
    "source": "wb"
@@ -540,7 +545,7 @@
    "name": "Наполнитель для туалета с без запаха",
    "type": "silica",
    "clumping": false,
-   "price": 3,
+   "price": 2,
    "sizes": ["4 л"],
    "kittenOk": false,
    "source": "wb"
@@ -551,7 +556,7 @@
    "name": "Наполнитель TOFU «Зелёный чай» для кошек",
    "type": "tofu",
    "clumping": true,
-   "price": 3,
+   "price": 1,
    "sizes": ["6 л", "12 л"],
    "kittenOk": true,
    "source": "wb"
@@ -562,7 +567,7 @@
    "name": "Наполнитель TOFU «Нейтральный» для кошек",
    "type": "tofu",
    "clumping": true,
-   "price": 3,
+   "price": 1,
    "sizes": ["6 л", "12 л"],
    "kittenOk": true,
    "source": "wb"
@@ -606,7 +611,7 @@
    "name": "Наполнитель TOFU «Лаванда» для кошек",
    "type": "tofu",
    "clumping": true,
-   "price": 3,
+   "price": 1,
    "sizes": ["6 л", "12 л"],
    "kittenOk": true,
    "source": "wb"
@@ -617,7 +622,7 @@
    "name": "Наполнитель TOFU «Персик» для кошек",
    "type": "tofu",
    "clumping": true,
-   "price": 3,
+   "price": 1,
    "sizes": ["6 л", "12 л"],
    "kittenOk": true,
    "source": "wb"
@@ -628,7 +633,7 @@
    "name": "Наполнитель для туалета с алоэ вера",
    "type": "silica",
    "clumping": false,
-   "price": 3,
+   "price": 2,
    "sizes": ["4 л"],
    "kittenOk": false,
    "source": "wb"
@@ -650,7 +655,7 @@
    "name": "Наполнитель комкующийся бентонитовый (Лаванда)",
    "type": "bentonite",
    "clumping": true,
-   "price": 1,
+   "price": 2,
    "sizes": ["5 л", "10 л"],
    "kittenOk": true,
    "source": "wb"
@@ -661,7 +666,7 @@
    "name": "Наполнитель комкующийся бентонитовый (Яблоко)",
    "type": "bentonite",
    "clumping": true,
-   "price": 1,
+   "price": 2,
    "sizes": ["5 л", "10 л"],
    "kittenOk": true,
    "source": "wb"
@@ -672,7 +677,7 @@
    "name": "Наполнитель комкующийся бентонитовый (Лимон)",
    "type": "bentonite",
    "clumping": true,
-   "price": 1,
+   "price": 2,
    "sizes": ["5 л"],
    "kittenOk": true,
    "source": "wb"
@@ -683,7 +688,7 @@
    "name": "Наполнитель \"Звездный песок\", без запаха",
    "type": "silica",
    "clumping": false,
-   "price": 3,
+   "price": 2,
    "sizes": ["7,6 л"],
    "kittenOk": true,
    "source": "wb"
@@ -694,7 +699,7 @@
    "name": "Наполнитель Tofu Natural без запаха",
    "type": "tofu",
    "clumping": true,
-   "price": 3,
+   "price": 2,
    "sizes": ["6 л"],
    "kittenOk": true,
    "source": "wb"
@@ -705,7 +710,7 @@
    "name": "Наполнитель Tofu Natural с ароматом зеленого чая",
    "type": "tofu",
    "clumping": true,
-   "price": 3,
+   "price": 2,
    "sizes": ["6 л"],
    "kittenOk": true,
    "source": "wb"
@@ -716,7 +721,7 @@
    "name": "Наполнитель Tofu Natural с ароматом лаванды",
    "type": "tofu",
    "clumping": true,
-   "price": 3,
+   "price": 2,
    "sizes": ["6 л"],
    "kittenOk": true,
    "source": "wb"
@@ -738,7 +743,7 @@
    "name": "Наполнитель Tofu Lavender с ароматом лаванды",
    "type": "tofu",
    "clumping": true,
-   "price": 3,
+   "price": 2,
    "sizes": ["6 л"],
    "kittenOk": true,
    "source": "wb"
@@ -749,7 +754,7 @@
    "name": "Наполнитель Tofu Lavender с зеленого чая",
    "type": "tofu",
    "clumping": true,
-   "price": 3,
+   "price": 2,
    "sizes": ["6 л"],
    "kittenOk": true,
    "source": "wb"
@@ -804,7 +809,7 @@
    "name": "Наполнитель силикагелевый «Нейтральный»",
    "type": "silica",
    "clumping": false,
-   "price": 3,
+   "price": 1,
    "sizes": ["4 л"],
    "kittenOk": false,
    "source": "wb"
@@ -815,7 +820,7 @@
    "name": "Наполнитель силикагелевый «Алоэ вера»",
    "type": "silica",
    "clumping": false,
-   "price": 3,
+   "price": 1,
    "sizes": ["4 л"],
    "kittenOk": false,
    "source": "wb"
@@ -826,7 +831,7 @@
    "name": "Наполнитель силикагелевый «Лаванда» для кошек",
    "type": "silica",
    "clumping": false,
-   "price": 3,
+   "price": 1,
    "sizes": ["4 л"],
    "kittenOk": false,
    "source": "wb"
@@ -837,7 +842,7 @@
    "name": "Наполнитель силикагелевый «Скошенная трава»",
    "type": "silica",
    "clumping": false,
-   "price": 3,
+   "price": 1,
    "sizes": ["4 л"],
    "kittenOk": false,
    "source": "wb"
@@ -936,7 +941,7 @@
    "name": "Наполнитель для кошачьего туалета бентонитовый",
    "type": "bentonite",
    "clumping": true,
-   "price": 1,
+   "price": 2,
    "sizes": ["10 л"],
    "kittenOk": true,
    "source": "wb"
@@ -947,7 +952,7 @@
    "name": "Наполнитель соевый с ароматом персика",
    "type": "tofu",
    "clumping": true,
-   "price": 3,
+   "price": 1,
    "sizes": ["12 л"],
    "kittenOk": true,
    "source": "wb"
@@ -969,7 +974,7 @@
    "name": "Наполнитель для кошачьего туалета тофу",
    "type": "tofu",
    "clumping": true,
-   "price": 3,
+   "price": 2,
    "sizes": ["6 л"],
    "kittenOk": true,
    "source": "wb"
@@ -980,7 +985,7 @@
    "name": "Наполнитель древесный комкующийся, зелёный чай",
    "type": "wood",
    "clumping": true,
-   "price": 2,
+   "price": 3,
    "sizes": ["7 л"],
    "kittenOk": true,
    "source": "wb"
@@ -991,7 +996,7 @@
    "name": "Наполнитель древесный комкующийся натуральный",
    "type": "wood",
    "clumping": true,
-   "price": 2,
+   "price": 3,
    "sizes": ["7 л"],
    "kittenOk": true,
    "source": "wb"
@@ -1002,7 +1007,7 @@
    "name": "Наполнитель древесный комкующийся, таёжный лес",
    "type": "wood",
    "clumping": true,
-   "price": 2,
+   "price": 3,
    "sizes": ["7 л"],
    "kittenOk": true,
    "source": "wb"
@@ -1013,7 +1018,7 @@
    "name": "Наполнитель древесный комкующийся, цитрус",
    "type": "wood",
    "clumping": true,
-   "price": 2,
+   "price": 3,
    "sizes": ["7 л"],
    "kittenOk": true,
    "source": "wb"

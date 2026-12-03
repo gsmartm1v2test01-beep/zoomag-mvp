@@ -143,11 +143,14 @@ function initWizard(doc, win, opts) {
       return opts.showResult();
     }
     const name = stepOf(h);
-    // Открыли на середине без ответов (обновление страницы, ссылка) — с первого шага.
+    // Открыли на середине без ответов (обновление страницы, ссылка) или шага больше нет в анкете
+    // (ответ поменялся, а браузер вернул «Вперёд» на старый шаг) — на первый неотвеченный шаг.
     if (!name || !list.includes(name) || list.slice(0, list.indexOf(name)).some((s) => !answered[s](a))) {
-      if (h !== `#step-${list[0]}`) return win.location.replace(`#step-${list[0]}`);
+      const target = list.find((s) => !answered[s](a)) || list[list.length - 1];
+      if (h !== `#step-${target}`) return win.location.replace(`#step-${target}`);
+      return showStep(target);
     }
-    showStep(name && list.includes(name) ? name : list[0]);
+    showStep(name);
   }
 
   // Ответ снимает ошибку на своём шаге.

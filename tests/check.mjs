@@ -132,10 +132,20 @@ check('наполнители: Сима на месте — древесный, 
   assert(s.type === 'wood' && s.clumping === false && s.price === 1, `Сима: ${JSON.stringify(s)}`);
   assert(['3 кг', '7 кг', '15 кг'].every((x) => s.sizes.includes(x)), `Сима: фасовки ${s.sizes}`);
 });
-check('наполнители: древесный Benek (Super Pinio) — wood, комкующийся, ₽₽', () => {
+check('наполнители: древесный Benek (Super Pinio) — wood, комкующийся', () => {
   const p = litter.items.filter((i) => i.brand === 'Benek' && i.type === 'wood');
   assert(p.length > 0, 'нет древесного Benek');
-  for (const i of p) assert(i.clumping === true && i.price === 2, `${i.id}: ${JSON.stringify(i)}`);
+  for (const i of p) assert(i.clumping === true, `${i.id}: ${JSON.stringify(i)}`);
+});
+// Владелец 03.12.2026: ₽ — цена внутри вида. Cat Step дороже всех, Benek средне, RO-CAT и murkel дешевле;
+// остальные марки дешевле Cat Step. Древесный: Сима дешевле, Benek Pinio дороже.
+check('наполнители: ₽ — цена внутри вида, по маркам со слов владельца', () => {
+  const tier = (brand, type) => [...new Set(litter.items.filter((i) => i.brand === brand && i.type === type).map((i) => i.price))];
+  const want = [['Cat Step', 'bentonite', 3], ['Cat Step', 'tofu', 3], ['Cat Step', 'silica', 3], ['Benek', 'bentonite', 2],
+    ['RO-CAT', 'bentonite', 1], ['murkel', 'bentonite', 1], ['murkel', 'tofu', 1], ['murkel', 'silica', 1], ['Benek', 'wood', 3], ['Сима', 'wood', 1]];
+  for (const [b, t, p] of want) assert(tier(b, t).join() === String(p), `${b} / ${t}: ${tier(b, t)}, нужно ${p}`);
+  for (const i of litter.items) if (i.brand !== 'Cat Step' && i.type !== 'wood') assert(i.price < 3, `${i.id}: дешевле Cat Step, а цена ${i.price}`);
+  for (const t of Object.keys(litter.types)) assert([1, 2, 3].includes(litter.types[t].price), `тип ${t}: цена вида ${litter.types[t].price}`);
 });
 check('наполнители: силикагель котятам только «Звёздный песок»', () => {
   const ok = litter.items.filter((i) => i.type === 'silica' && i.kittenOk);
@@ -218,6 +228,80 @@ check('подбор наполнителя: текст для чата — от�
   assert(/взрослая кошка/.test(mb) && /сейчас: не знаю/.test(mb), `взрослая / не знаю: ${mb}`);
   const c = { pet: 'adult', current: 'tofu' };
   assert(/сейчас: тофу/.test(LP.message(c, LP.pick(c, litter))), 'взрослая / тофу');
+});
+
+// --- 6. Вид, основа, смыв, бюджет (#18) ---
+const NATURAL = ['tofu', 'corn', 'wood'];
+check('подбор наполнителя: «комкующийся» и «впитывающий» оставляют только этот вид, «не знаю» не фильтрует', () => {
+  for (const pet of PETS) {
+    const c = LP.pick({ pet, current: 'none', form: 'clumping' }, litter);
+    assert(c.items.length >= 2 && c.items.every((i) => i.clumping), `${pet}/комкующийся: ${c.items.map((i) => i.id)}`);
+    const a = LP.pick({ pet, current: 'none', form: 'absorbing' }, litter);
+    assert(a.items.length >= 2 && a.items.every((i) => !i.clumping), `${pet}/впитывающий: ${a.items.map((i) => i.id)}`);
+  }
+  const any = LP.pick({ pet: 'adult', current: 'none', form: 'any' }, litter);
+  assert(any.items.length === LP.pick({ pet: 'adult', current: 'none' }, litter).items.length, '«не знаю» сократил выдачу');
+});
+check('подбор наполнителя: «натуральный» — тофу, кукуруза, древесный; «бентонит» — только бентонит', () => {
+  const n = LP.pick({ pet: 'adult', current: 'none', base: 'natural' }, litter);
+  assert(n.items.length >= 2 && n.items.every((i) => NATURAL.includes(i.type)), `натуральный: ${n.items.map((i) => i.type)}`);
+  const b = LP.pick({ pet: 'adult', current: 'none', base: 'bentonite' }, litter);
+  assert(b.items.length >= 2 && b.items.every((i) => i.type === 'bentonite'), `бентонит: ${b.items.map((i) => i.type)}`);
+});
+check('подбор наполнителя: «смываю в унитаз» не показывает бентонит и силикагель', () => {
+  for (const pet of PETS) for (const form of ['clumping', 'absorbing', 'any']) {
+    const r = LP.pick({ pet, current: 'none', form, flush: 'yes' }, litter);
+    assert(r.items.every((i) => i.type !== 'bentonite' && i.type !== 'silica'), `${pet}/${form}: ${r.items.map((i) => i.id)}`);
+  }
+});
+check('подбор наполнителя: бюджет меняет порядок, но не сокращает выдачу', () => {
+  for (const pet of PETS) for (const current of CURRENT) {
+    const base = { pet, current };
+    const cheap = LP.pick({ ...base, budget: 'cheap' }, litter).items;
+    const mid = LP.pick({ ...base, budget: 'mid' }, litter).items;
+    const any = LP.pick({ ...base, budget: 'any' }, litter).items;
+    assert(cheap.length === any.length && mid.length === any.length, `${pet}/${current}: ${cheap.length}/${mid.length}/${any.length}`);
+    // Вид не известен: сначала дешёвые виды (бентонит), внутри вида — дешёвые марки.
+    assert(cheap[0].type === 'bentonite' && cheap[0].price === 1, `${pet}/${current} подешевле: ${cheap.map((i) => i.id)}`);
+    const tp = (i) => litter.types[i.type].price;
+    assert(cheap.every((i, k) => k === 0 || tp(cheap[k - 1]) <= tp(i)), `${pet}/${current} подешевле, виды: ${cheap.map(tp)}`);
+    assert(tp(mid[0]) === 2 && mid[0].price === 2, `${pet}/${current} средний: ${mid.map((i) => i.id)}`);
+  }
+  // Вид известен: порядок по цене марки внутри вида.
+  const tofu = LP.pick({ pet: 'adult', current: 'tofu', budget: 'cheap' }, litter).items;
+  assert(tofu[0].brand === 'murkel' && tofu.every((i, k) => k === 0 || tofu[k - 1].price <= i.price), `тофу подешевле: ${tofu.map((i) => i.brand)}`);
+  const tofuMid = LP.pick({ pet: 'adult', current: 'tofu', budget: 'mid' }, litter).items;
+  assert(tofuMid[0].price === 2, `тофу средний: ${tofuMid.map((i) => i.brand)}`);
+  const wood = LP.pick({ pet: 'adult', current: 'wood', budget: 'cheap' }, litter).items;
+  assert(wood[0].brand === 'Сима', `древесный подешевле: ${wood.map((i) => i.brand)}`);
+});
+check('подбор наполнителя: невозможные ответы — «подберём вручную» и кнопки чата', () => {
+  const r = LP.pick({ pet: 'adult', current: 'none', form: 'absorbing', base: 'bentonite', flush: 'yes' }, litter);
+  assert(r.items.length === 0 && /подберём вручную/.test(r.empty), `пусто: ${r.items.map((i) => i.id)}`);
+  assert(/подберите/.test(LP.message({ pet: 'adult', current: 'none', form: 'absorbing', base: 'bentonite', flush: 'yes' }, r)), 'текст для чата при пустой выдаче');
+});
+check('подбор наполнителя: знаю свой вид — вид, основа и смыв не учитываются', () => {
+  const r = LP.pick({ pet: 'adult', current: 'bentonite', form: 'absorbing', base: 'natural', flush: 'yes' }, litter);
+  assert(r.items.length >= 2 && r.items.every((i) => i.type === 'bentonite'), `бентонит: ${r.items.map((i) => i.id)}`);
+});
+check('подбор наполнителя: «почему» и текст для чата учитывают новые ответы', () => {
+  const a = { pet: 'adult', current: 'none', form: 'clumping', base: 'natural', flush: 'yes', budget: 'mid' };
+  const r = LP.pick(a, litter);
+  assert(/комку/.test(r.why) && /натуральн/.test(r.why) && /унитаз/.test(r.why) && /средние по цене/.test(r.why), `почему: ${r.why}`);
+  const m = LP.message(a, r);
+  assert(/комкующийся/.test(m) && /натуральный/.test(m) && /смываю в унитаз/.test(m) && /средний бюджет/.test(m), `текст: ${m}`);
+  // Ревью #18: «сначала средние» без единого ₽₽ в выдаче — неправда.
+  const ab = LP.pick({ pet: 'adult', current: 'unknown', form: 'absorbing', budget: 'mid' }, litter);
+  assert(ab.items.some((i) => i.price === 2) || !/средние/.test(ab.why), `впитывающий, средний: ${ab.why} / ${ab.items.map((i) => i.price)}`);
+  // Силикагель убран ответами, а не котёнком, — пометки про котёнка нет.
+  const kf = LP.pick({ pet: 'kitten', current: 'none', flush: 'yes' }, litter);
+  assert(!/силикагел/.test(kf.why), `котёнок, смыв: ${kf.why}`);
+  // Один подходящий товар — так и говорим.
+  const one = LP.pick({ pet: 'adult', current: 'unknown', form: 'absorbing', base: 'natural' }, litter);
+  assert(one.items.length === 1 && /один вариант/.test(one.why), `впитывающий натуральный: ${one.items.map((i) => i.id)} / ${one.why}`);
+  // Кукуруза только Benek, цена одна: бюджет порядок не меняет, и «почему» не должно говорить «сначала подешевле».
+  const t = LP.pick({ pet: 'adult', current: 'corn', budget: 'cheap' }, litter);
+  assert(!/по цене|дешевле/.test(t.why), `кукуруза, подешевле: ${t.why}`);
 });
 
 // --- 3. Нормы и калькулятор: копии в shared/ совпадают с лендингом ---
