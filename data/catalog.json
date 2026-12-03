@@ -2,6 +2,64 @@
  "updated": "2026-12-03",
  "foods": [
   {
+   "id": "advance-cat-sterilised-s-indeykoy",
+   "line": "advance-cat-cat-sterilised",
+   "type": "dry",
+   "class": "superpremium",
+   "age": ["adult"],
+   "purpose": ["sterilised"],
+   "protein": ["turkey"],
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": true,
+    "grains": true
+   },
+   "compositionParsed": false,
+   "grainFree": false,
+   "size": null,
+   "tags": [],
+   "inStock": true,
+   "source": {
+    "age": "название",
+    "purpose": "название",
+    "protein": "название",
+    "allergens": "не разобран",
+    "class": "таблица владельца: В названии и описании нет указания",
+    "line": "название, автоматически",
+    "inStock": "по умолчанию: есть"
+   }
+  },
+  {
+   "id": "advance-cat-sterilized-s-indeykoy",
+   "line": "advance-cat-cat-sterilized",
+   "type": "dry",
+   "class": "superpremium",
+   "age": ["adult"],
+   "purpose": ["sterilised"],
+   "protein": ["turkey"],
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": true,
+    "grains": true
+   },
+   "compositionParsed": false,
+   "grainFree": false,
+   "size": null,
+   "tags": [],
+   "inStock": true,
+   "source": {
+    "age": "название",
+    "purpose": "название",
+    "protein": "название",
+    "allergens": "не разобран",
+    "class": "таблица владельца: Явное указание · описание | В названии и описании нет указания",
+    "line": "название, автоматически",
+    "inStock": "по умолчанию: есть"
+   }
+  },
+  {
    "id": "almo-nature-dlya-sobak-krupnyh-porod-s-yagnenkom",
    "line": "almo-nature-dog-dlya-sobak-krupnyh-porod",
    "type": "dry",
@@ -732,6 +790,152 @@
    }
   },
   {
+   "id": "dibaq-sense-delicious-s-ryboy-i-indeykoy",
+   "line": "dibaq-cat-sense-delicious",
+   "type": "dry",
+   "class": "holistic",
+   "age": ["adult"],
+   "purpose": [],
+   "protein": ["turkey", "fish"],
+   "allergens": {
+    "chicken": false,
+    "beef": false,
+    "fish": true,
+    "grains": false
+   },
+   "compositionParsed": false,
+   "grainFree": false,
+   "size": null,
+   "tags": [],
+   "inStock": true,
+   "source": {
+    "age": "название",
+    "purpose": "название",
+    "protein": "название",
+    "allergens": "не разобран",
+    "class": "таблица владельца: Явное указание · название",
+    "line": "название, автоматически",
+    "inStock": "по умолчанию: есть"
+   }
+  },
+  {
+   "id": "dibaq-sense-hairball-s-indeykoy-i-utkoy",
+   "line": "dibaq-cat-sense-hairball",
+   "type": "dry",
+   "class": "holistic",
+   "age": ["adult"],
+   "purpose": ["hairball"],
+   "protein": ["turkey", "duck"],
+   "allergens": {
+    "chicken": false,
+    "beef": false,
+    "fish": false,
+    "grains": false
+   },
+   "compositionParsed": false,
+   "grainFree": false,
+   "size": null,
+   "tags": [],
+   "inStock": true,
+   "source": {
+    "age": "название",
+    "purpose": "название",
+    "protein": "название",
+    "allergens": "не разобран",
+    "class": "таблица владельца: Явное указание · название",
+    "line": "название, автоматически",
+    "inStock": "по умолчанию: есть"
+   }
+  },
+  {
+   "id": "dibaq-sense-sterilized-s-kuritsey-i-utkoy",
+   "line": "dibaq-cat-sense-sterilized",
+   "type": "dry",
+   "class": "holistic",
+   "age": ["adult"],
+   "purpose": ["sterilised"],
+   "protein": ["chicken", "duck"],
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": false,
+    "grains": false
+   },
+   "compositionParsed": false,
+   "grainFree": false,
+   "size": null,
+   "tags": [],
+   "inStock": true,
+   "source": {
+    "age": "название",
+    "purpose": "название",
+    "protein": "название",
+    "allergens": "не разобран",
+    "class": "таблица владельца: Явное указание · название",
+    "line": "название, автоматически",
+    "inStock": "по умолчанию: есть"
+   }
+  },
+  {
+   "id": "dibaq-sense-urinary-s-lososem-i-tuntsom",
+   "line": "dibaq-cat-sense-urinary",
+   "type": "dry",
+   "class": "holistic",
+   "age": ["adult"],
+   "purpose": ["urinary"],
+   "protein": ["salmon", "tuna"],
+   "allergens": {
+    "chicken": false,
+    "beef": false,
+    "fish": true,
+    "grains": false
+   },
+   "compositionParsed": false,
+   "grainFree": false,
+   "size": null,
+   "tags": [],
+   "inStock": true,
+   "source": {
+    "age": "название",
+    "purpose": "название",
+    "protein": "название",
+    "allergens": "не разобран",
+    "class": "таблица владельца: Явное указание · название",
+    "line": "название, автоматически",
+    "inStock": "по умолчанию: есть"
+   }
+  },
+  {
+   "id": "dibaq-wild-dlya-sobak-s-oleninoy",
+   "line": "dibaq-dog-wild-dlya-sobak",
+   "type": "dry",
+   "class": "holistic",
+   "age": ["adult"],
+   "purpose": [],
+   "protein": ["venison"],
+   "allergens": {
+    "chicken": false,
+    "beef": false,
+    "fish": true,
+    "grains": false
+   },
+   "compositionParsed": true,
+   "grainFree": true,
+   "size": null,
+   "tags": [],
+   "inStock": true,
+   "source": {
+    "age": "название",
+    "purpose": "название",
+    "protein": "название",
+    "size": "название",
+    "allergens": "состав из описания WB",
+    "class": "таблица владельца: В названии и описании нет указания",
+    "line": "название, автоматически",
+    "inStock": "по умолчанию: есть"
+   }
+  },
+  {
    "id": "gemon-dlya-sterilizovannyh-koshek-s-govyadinoy",
    "line": "gemon-cat-dlya-sterilizovannyh-koshek",
    "type": "dry",
@@ -755,6 +959,243 @@
     "purpose": "название",
     "protein": "название",
     "allergens": "не разобран",
+    "class": "таблица владельца: В названии и описании нет указания",
+    "line": "название, автоматически",
+    "inStock": "по умолчанию: есть"
+   }
+  },
+  {
+   "id": "go-dlya-vzroslyh-sobak-s-ptitsey",
+   "line": "go-dog-dlya-vzroslyh-sobak",
+   "type": "dry",
+   "class": "holistic",
+   "age": ["adult"],
+   "purpose": [],
+   "protein": ["chicken"],
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": true,
+    "grains": false
+   },
+   "compositionParsed": false,
+   "grainFree": true,
+   "size": null,
+   "tags": [],
+   "inStock": true,
+   "source": {
+    "age": "название",
+    "purpose": "название",
+    "protein": "название",
+    "size": "название",
+    "allergens": "не разобран",
+    "class": "таблица владельца: В названии и описании нет указания",
+    "line": "название, автоматически",
+    "inStock": "по умолчанию: есть"
+   }
+  },
+  {
+   "id": "go-dlya-koshek-s-kuritsey",
+   "line": "go-cat-dlya-koshek",
+   "type": "dry",
+   "class": "holistic",
+   "age": ["adult"],
+   "purpose": [],
+   "protein": ["chicken"],
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": true,
+    "grains": true
+   },
+   "compositionParsed": false,
+   "grainFree": false,
+   "size": null,
+   "tags": [],
+   "inStock": true,
+   "source": {
+    "age": "название",
+    "purpose": "название",
+    "protein": "название",
+    "allergens": "не разобран",
+    "class": "таблица владельца: В названии и описании нет указания",
+    "line": "название, автоматически",
+    "inStock": "по умолчанию: есть"
+   }
+  },
+  {
+   "id": "go-dlya-koshek-s-kuritsey-indeykoy-i-utkoy",
+   "line": "go-cat-dlya-koshek",
+   "type": "dry",
+   "class": "holistic",
+   "age": ["adult"],
+   "purpose": [],
+   "protein": ["chicken", "turkey", "duck"],
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": true,
+    "grains": false
+   },
+   "compositionParsed": false,
+   "grainFree": true,
+   "size": null,
+   "tags": [],
+   "inStock": true,
+   "source": {
+    "age": "название",
+    "purpose": "название",
+    "protein": "название",
+    "allergens": "не разобран",
+    "class": "таблица владельца: В названии и описании нет указания",
+    "line": "название, автоматически",
+    "inStock": "по умолчанию: есть"
+   }
+  },
+  {
+   "id": "go-korm-suhoy-dlya-sobak-s-yagnenkom-skin-coat",
+   "line": "go-dog-korm-suhoy-dlya-sobak",
+   "type": "dry",
+   "class": "holistic",
+   "age": ["adult"],
+   "purpose": ["skin-coat"],
+   "protein": ["lamb"],
+   "allergens": {
+    "chicken": false,
+    "beef": false,
+    "fish": true,
+    "grains": true
+   },
+   "compositionParsed": false,
+   "grainFree": false,
+   "size": null,
+   "tags": [],
+   "inStock": true,
+   "source": {
+    "age": "название",
+    "purpose": "название",
+    "protein": "название",
+    "size": "название",
+    "allergens": "не разобран",
+    "class": "таблица владельца: В названии и описании нет указания",
+    "line": "название, автоматически",
+    "inStock": "по умолчанию: есть"
+   }
+  },
+  {
+   "id": "go-s-utkoy-dlya-kotyat-i-koshek",
+   "line": "go-cat-s-utkoy-dlya-kotyat-i-koshek",
+   "type": "dry",
+   "class": "holistic",
+   "age": ["adult"],
+   "purpose": [],
+   "protein": ["duck"],
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": false,
+    "grains": false
+   },
+   "compositionParsed": false,
+   "grainFree": true,
+   "size": null,
+   "tags": [],
+   "inStock": true,
+   "source": {
+    "age": "название",
+    "purpose": "название",
+    "protein": "название",
+    "allergens": "не разобран",
+    "class": "таблица владельца: В названии и описании нет указания",
+    "line": "название, автоматически",
+    "inStock": "по умолчанию: есть"
+   }
+  },
+  {
+   "id": "go-sensitivities-grain-free-s-lososem",
+   "line": "go-dog-sensitivities-grain-free",
+   "type": "dry",
+   "class": "holistic",
+   "age": ["adult"],
+   "purpose": ["sensitive"],
+   "protein": ["salmon"],
+   "allergens": {
+    "chicken": false,
+    "beef": false,
+    "fish": true,
+    "grains": false
+   },
+   "compositionParsed": true,
+   "grainFree": true,
+   "size": null,
+   "tags": [],
+   "inStock": true,
+   "source": {
+    "age": "название",
+    "purpose": "название",
+    "protein": "название",
+    "size": "название",
+    "allergens": "состав с фото упаковки (фото(2)/изображение_viber_2026-12-03_18-39-28-153.jpg)",
+    "class": "таблица владельца: В названии и описании нет указания",
+    "line": "название, автоматически",
+    "inStock": "по умолчанию: есть"
+   }
+  },
+  {
+   "id": "go-sensitivities-grain-free-s-utkoy",
+   "line": "go-dog-sensitivities-grain-free",
+   "type": "dry",
+   "class": "holistic",
+   "age": ["adult"],
+   "purpose": ["sensitive"],
+   "protein": ["duck"],
+   "allergens": {
+    "chicken": false,
+    "beef": false,
+    "fish": true,
+    "grains": false
+   },
+   "compositionParsed": false,
+   "grainFree": true,
+   "size": null,
+   "tags": [],
+   "inStock": true,
+   "source": {
+    "age": "название",
+    "purpose": "название",
+    "protein": "название",
+    "size": "название",
+    "allergens": "не разобран",
+    "class": "таблица владельца: В названии и описании нет указания",
+    "line": "название, автоматически",
+    "inStock": "по умолчанию: есть"
+   }
+  },
+  {
+   "id": "go-sensitivities-grain-free-s-yagnenkom",
+   "line": "go-dog-sensitivities-grain-free",
+   "type": "dry",
+   "class": "holistic",
+   "age": ["adult"],
+   "purpose": ["sensitive"],
+   "protein": ["lamb"],
+   "allergens": {
+    "chicken": false,
+    "beef": false,
+    "fish": true,
+    "grains": false
+   },
+   "compositionParsed": true,
+   "grainFree": true,
+   "size": null,
+   "tags": [],
+   "inStock": true,
+   "source": {
+    "age": "название",
+    "purpose": "название",
+    "protein": "название",
+    "size": "название",
+    "allergens": "состав с фото упаковки (фото(2)/изображение_viber_2026-12-03_18-39-27-860.jpg)",
     "class": "таблица владельца: В названии и описании нет указания",
     "line": "название, автоматически",
     "inStock": "по умолчанию: есть"
@@ -785,6 +1226,36 @@
     "protein": "название",
     "allergens": "состав из описания WB",
     "class": "таблица владельца: Явное указание · описание",
+    "line": "название, автоматически",
+    "inStock": "по умолчанию: есть"
+   }
+  },
+  {
+   "id": "gosbi-exclusive-dlya-sobak-melkih-porod-s-utkoy",
+   "line": "gosbi-exclusive-dog-dlya-sobak-melkih-porod",
+   "type": "dry",
+   "class": "superpremium",
+   "age": ["adult"],
+   "purpose": [],
+   "protein": ["duck"],
+   "allergens": {
+    "chicken": false,
+    "beef": false,
+    "fish": true,
+    "grains": false
+   },
+   "compositionParsed": false,
+   "grainFree": true,
+   "size": "mini",
+   "tags": [],
+   "inStock": true,
+   "source": {
+    "age": "название",
+    "purpose": "название",
+    "protein": "название",
+    "size": "название",
+    "allergens": "не разобран",
+    "class": "таблица владельца: Холистик / Премиум",
     "line": "название, автоматически",
     "inStock": "по умолчанию: есть"
    }
@@ -1258,6 +1729,94 @@
    }
   },
   {
+   "id": "nature-s-protection-indoor-s-ptitsey",
+   "line": "nature-s-protection-cat-indoor",
+   "type": "dry",
+   "class": "superpremium",
+   "age": ["adult"],
+   "purpose": [],
+   "protein": ["chicken"],
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": true,
+    "grains": true
+   },
+   "compositionParsed": true,
+   "grainFree": false,
+   "size": null,
+   "tags": [],
+   "inStock": true,
+   "source": {
+    "age": "название",
+    "purpose": "название",
+    "protein": "название",
+    "allergens": "состав с фото упаковки (фото(2)/изображение_viber_2026-12-03_18-38-19-925.jpg)",
+    "class": "таблица владельца: со слов владельца",
+    "line": "название, автоматически",
+    "inStock": "по умолчанию: есть"
+   }
+  },
+  {
+   "id": "nature-s-protection-mini-extra-dlya-melkih-porod-s-lososem",
+   "line": "nature-s-protection-dog-mini-extra-dlya-melkih-porod",
+   "type": "dry",
+   "class": "superpremium",
+   "age": ["adult"],
+   "purpose": [],
+   "protein": ["salmon"],
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": true,
+    "grains": true
+   },
+   "compositionParsed": true,
+   "grainFree": false,
+   "size": "mini",
+   "tags": [],
+   "inStock": true,
+   "source": {
+    "age": "название",
+    "purpose": "название",
+    "protein": "название",
+    "size": "название",
+    "allergens": "состав с фото упаковки (фото(2)/изображение_viber_2026-12-03_18-38-19-743.jpg)",
+    "class": "таблица владельца: Явное указание · описание",
+    "line": "название, автоматически",
+    "inStock": "по умолчанию: есть"
+   }
+  },
+  {
+   "id": "nature-s-protection-sensitive-digestion-s-ptitsey",
+   "line": "nature-s-protection-cat-sensitive-digestion",
+   "type": "dry",
+   "class": "superpremium",
+   "age": ["adult"],
+   "purpose": ["sensitive"],
+   "protein": ["chicken"],
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": false,
+    "grains": false
+   },
+   "compositionParsed": false,
+   "grainFree": false,
+   "size": null,
+   "tags": [],
+   "inStock": true,
+   "source": {
+    "age": "название",
+    "purpose": "название",
+    "protein": "название",
+    "allergens": "не разобран",
+    "class": "таблица владельца: Явное указание · описание",
+    "line": "название, автоматически",
+    "inStock": "по умолчанию: есть"
+   }
+  },
+  {
    "id": "nature-s-protection-sterilised-cat-s-ptitsey",
    "line": "nature-s-protection-cat-sterilised-cat",
    "type": "dry",
@@ -1287,20 +1846,20 @@
    }
   },
   {
-   "id": "nature-s-protection-urinary-formula-s",
-   "line": "nature-s-protection-cat-urinary-formula-s",
+   "id": "nature-s-protection-sterilised-long-hair-s-ptitsey",
+   "line": "nature-s-protection-cat-sterilised-long-hair",
    "type": "dry",
    "class": "superpremium",
    "age": ["adult"],
-   "purpose": ["urinary"],
-   "protein": [],
+   "purpose": ["sterilised"],
+   "protein": ["chicken"],
    "allergens": {
-    "chicken": false,
+    "chicken": true,
     "beef": false,
-    "fish": false,
-    "grains": false
+    "fish": true,
+    "grains": true
    },
-   "compositionParsed": false,
+   "compositionParsed": true,
    "grainFree": false,
    "size": null,
    "tags": [],
@@ -1309,7 +1868,36 @@
     "age": "название",
     "purpose": "название",
     "protein": "название",
-    "allergens": "не разобран",
+    "allergens": "состав с фото упаковки (фото(2)/изображение_viber_2026-12-03_18-38-19-339.jpg)",
+    "class": "таблица владельца: со слов владельца",
+    "line": "название, автоматически",
+    "inStock": "по умолчанию: есть"
+   }
+  },
+  {
+   "id": "nature-s-protection-urinary-formula-s",
+   "line": "nature-s-protection-cat-urinary-formula-s",
+   "type": "dry",
+   "class": "superpremium",
+   "age": ["adult"],
+   "purpose": ["urinary"],
+   "protein": [],
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": true,
+    "grains": true
+   },
+   "compositionParsed": true,
+   "grainFree": false,
+   "size": null,
+   "tags": [],
+   "inStock": true,
+   "source": {
+    "age": "название",
+    "purpose": "название",
+    "protein": "название",
+    "allergens": "состав с фото упаковки (фото(2)/изображение_viber_2026-12-03_18-38-19-907.jpg)",
     "class": "таблица владельца: Явное указание · описание",
     "line": "название, автоматически",
     "inStock": "по умолчанию: есть"
@@ -1367,7 +1955,7 @@
     "age": "название",
     "purpose": "название",
     "protein": "название",
-    "allergens": "состав из описания WB",
+    "allergens": "состав с фото упаковки (фото(2)/изображение_viber_2026-12-03_18-38-19-633.jpg)",
     "class": "таблица владельца: В названии и описании нет указания",
     "line": "название, автоматически",
     "inStock": "по умолчанию: есть"
@@ -1396,7 +1984,7 @@
     "age": "название",
     "purpose": "название",
     "protein": "название",
-    "allergens": "состав из описания WB",
+    "allergens": "состав с фото упаковки (фото(2)/изображение_viber_2026-12-03_18-38-19-434.jpg)",
     "class": "таблица владельца: В названии и описании нет указания",
     "line": "название, автоматически",
     "inStock": "по умолчанию: есть"
@@ -1456,6 +2044,35 @@
     "purpose": "название",
     "protein": "название",
     "allergens": "состав из описания WB",
+    "class": "таблица владельца: В названии и описании нет указания",
+    "line": "название, автоматически",
+    "inStock": "по умолчанию: есть"
+   }
+  },
+  {
+   "id": "oaks-farm-dlya-koshek-sterilised-8-cat-losos",
+   "line": "oaks-farm-cat-dlya-koshek-sterilised-8-cat-losos",
+   "type": "dry",
+   "class": "superpremium",
+   "age": ["adult"],
+   "purpose": ["sterilised"],
+   "protein": ["salmon"],
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": true,
+    "grains": false
+   },
+   "compositionParsed": true,
+   "grainFree": true,
+   "size": null,
+   "tags": [],
+   "inStock": true,
+   "source": {
+    "age": "название",
+    "purpose": "название",
+    "protein": "название",
+    "allergens": "состав с фото упаковки (фото(2)/изображение_viber_2026-12-03_18-38-19-463.jpg)",
     "class": "таблица владельца: В названии и описании нет указания",
     "line": "название, автоматически",
     "inStock": "по умолчанию: есть"
@@ -1759,6 +2376,64 @@
    }
   },
   {
+   "id": "royal-canin-dlya-koshek-canin-ageing-11",
+   "line": "royal-canin-cat-dlya-koshek-canin-ageing-11",
+   "type": "dry",
+   "class": "premium",
+   "age": ["senior"],
+   "purpose": [],
+   "protein": [],
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": true,
+    "grains": true
+   },
+   "compositionParsed": false,
+   "grainFree": false,
+   "size": null,
+   "tags": [],
+   "inStock": true,
+   "source": {
+    "age": "название",
+    "purpose": "название",
+    "protein": "название",
+    "allergens": "не разобран",
+    "class": "таблица владельца: В названии и описании нет указания",
+    "line": "название, автоматически",
+    "inStock": "по умолчанию: есть"
+   }
+  },
+  {
+   "id": "royal-canin-dlya-koshek-hairball-care",
+   "line": "royal-canin-cat-dlya-koshek-hairball-care",
+   "type": "dry",
+   "class": "premium",
+   "age": ["adult"],
+   "purpose": ["hairball"],
+   "protein": [],
+   "allergens": {
+    "chicken": false,
+    "beef": false,
+    "fish": true,
+    "grains": true
+   },
+   "compositionParsed": false,
+   "grainFree": false,
+   "size": null,
+   "tags": [],
+   "inStock": true,
+   "source": {
+    "age": "название",
+    "purpose": "название",
+    "protein": "название",
+    "allergens": "не разобран",
+    "class": "таблица владельца: В названии и описании нет указания",
+    "line": "название, автоматически",
+    "inStock": "по умолчанию: есть"
+   }
+  },
+  {
    "id": "royal-canin-dlya-koshek-sensible",
    "line": "royal-canin-cat-dlya-koshek-sensible",
    "type": "dry",
@@ -1768,6 +2443,35 @@
    "protein": [],
    "allergens": {
     "chicken": true,
+    "beef": false,
+    "fish": true,
+    "grains": true
+   },
+   "compositionParsed": false,
+   "grainFree": false,
+   "size": null,
+   "tags": [],
+   "inStock": true,
+   "source": {
+    "age": "название",
+    "purpose": "название",
+    "protein": "название",
+    "allergens": "не разобран",
+    "class": "таблица владельца: В названии и описании нет указания",
+    "line": "название, автоматически",
+    "inStock": "по умолчанию: есть"
+   }
+  },
+  {
+   "id": "royal-canin-dlya-koshek-urinary-care",
+   "line": "royal-canin-cat-dlya-koshek-urinary-care",
+   "type": "dry",
+   "class": "premium",
+   "age": ["adult"],
+   "purpose": ["urinary"],
+   "protein": [],
+   "allergens": {
+    "chicken": false,
     "beef": false,
     "fish": true,
     "grains": true
@@ -1842,6 +2546,36 @@
     "size": "название",
     "allergens": "не разобран",
     "class": "таблица владельца: Явное указание · описание",
+    "line": "название, автоматически",
+    "inStock": "по умолчанию: есть"
+   }
+  },
+  {
+   "id": "royal-canin-x-small-adult-dlya-melkih-porod",
+   "line": "royal-canin-dog-x-small-adult-dlya-melkih-porod",
+   "type": "dry",
+   "class": "premium",
+   "age": ["adult"],
+   "purpose": [],
+   "protein": [],
+   "allergens": {
+    "chicken": false,
+    "beef": false,
+    "fish": false,
+    "grains": false
+   },
+   "compositionParsed": false,
+   "grainFree": false,
+   "size": "mini",
+   "tags": [],
+   "inStock": true,
+   "source": {
+    "age": "название",
+    "purpose": "название",
+    "protein": "название",
+    "size": "название",
+    "allergens": "не разобран",
+    "class": "таблица владельца: В названии и описании нет указания",
     "line": "название, автоматически",
     "inStock": "по умолчанию: есть"
    }

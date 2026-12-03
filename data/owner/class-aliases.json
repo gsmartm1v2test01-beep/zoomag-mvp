@@ -2,6 +2,14 @@
  "note": "Корм норм → его карточки в таблице классов, когда название на WB другое. Значение — регулярное выражение по наименованию карточки той же марки. Добавлять только то, в чём уверен владелец.",
  "aliases": {
   "royal-canin-hair-skin-care": "Hair Skin Care",
-  "nature-s-protection-urinary-formula-s": "Urinary Formula S"
+  "nature-s-protection-urinary-formula-s": "Urinary Formula S",
+  "nature-s-protection-sensitive-digestion-s-ptitsey": "Sensitive Digestion",
+  "dibaq-sense-delicious-s-ryboy-i-indeykoy": "Delicious",
+  "dibaq-sense-hairball-s-indeykoy-i-utkoy": "Hairball",
+  "dibaq-sense-sterilized-s-kuritsey-i-utkoy": "Sterilized",
+  "dibaq-sense-urinary-s-lososem-i-tuntsom": "Urinary",
+  "go-sensitivities-grain-free-s-utkoy": "с уткой для щенков и собак",
+  "go-sensitivities-grain-free-s-yagnenkom": "с ягнёнком для щенков и собак",
+  "go-sensitivities-grain-free-s-lososem": "с лососем для щенков и собак"
  }
 }
