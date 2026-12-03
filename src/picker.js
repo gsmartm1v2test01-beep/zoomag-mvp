@@ -81,6 +81,7 @@ function reasonsFor(food, a, allergens) {
   if (a.features.includes('allergy') && p.includes('hypoallergenic')) out.push('гипоаллергенный по данным производителя');
   if (a.features.includes('allergy') && asList(food.tags).includes('monoprotein')) out.push('один источник белка');
   if (allergens.length) out.push('в составе нет ' + allergens.map((x) => ALLERGEN_LABEL[x]).join(', '));
+  if (allergens.includes('chicken') && food.chickenFat) out.push('есть очищенный куриный жир: белка в нём практически нет, аллергию он обычно не вызывает');
   if (p.includes('urinary')) out.push('для профилактики мочекаменной болезни');
   return out;
 }

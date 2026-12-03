@@ -91,9 +91,16 @@ export function compositionOf(description) {
   return null;
 }
 
-export function allergensOf(text) {
+// Куриный (птичий) жир. Аллергия — реакция на белок, а в очищенном жире белка практически нет,
+// поэтому в холистике и суперпремиуме владелец не считает куриный жир аллергеном (решение владельца).
+// В премиуме жир по-прежнему считается курицей: качество очистки там не гарантировано.
+export const CHICKEN_FAT = /(очищенн[а-яё]*\s+)?(курин[а-яё]*|птич[а-яё]*)\s+жир[а-яё]*|жир[а-яё]*\s+(курин[а-яё]*|кур(иц[а-яё]*)?|цыпл[а-яё]*|птиц[а-яё]*)(?![а-яё])|(chicken|poultry)\s+fat/gi;
+export const FAT_NOT_ALLERGEN = ['superpremium', 'holistic'];
+
+// fatOk: класс, где куриный жир не аллерген. Тогда курица ищется в составе без упоминаний жира.
+export function allergensOf(text, fatOk = false) {
   const out = {};
-  for (const [k, re] of Object.entries(ALLERGEN)) out[k] = re.test(text);
+  for (const [k, re] of Object.entries(ALLERGEN)) out[k] = re.test(k === 'chicken' && fatOk ? text.replace(CHICKEN_FAT, ' ') : text);
   return out;
 }
 
@@ -112,6 +119,8 @@ function validate(e) {
   const bad = (m) => { throw new Error(`catalog-overrides.json, ${e.id}: ${m}`); };
   if (e.class !== null && !CLASSES.includes(e.class)) bad(`класс «${e.class}», допустимо: ${CLASSES.join(', ')} или null`);
   if (typeof e.compositionParsed !== 'boolean') bad('compositionParsed должен быть true или false');
+  if (typeof e.chickenFat !== 'boolean') bad('chickenFat должен быть true или false');
+  if (e.chickenFat && (e.allergens.chicken || !FAT_NOT_ALLERGEN.includes(e.class))) bad('chickenFat: только у холистика и суперпремиума без курицы в составе');
   for (const k of Object.keys(ALLERGEN)) if (typeof e.allergens?.[k] !== 'boolean') bad(`allergens.${k} должен быть true или false`);
   for (const k of ['age', 'purpose', 'protein', 'tags']) if (!Array.isArray(e[k])) bad(`${k} должен быть списком`);
   if (!e.age.every((x) => x === 'adult' || x === 'senior')) bad('age: только adult или senior');
@@ -169,26 +178,32 @@ export function buildCatalog(rows, norms, owner) {
     else if (comps.some((c) => !c.complete)) issues.push('не найден конец состава в описании');
     else if (comps.some((c) => AMBIGUOUS.test(c.text))) issues.push('в составе компонент без указания животного: ' + comps.map((c) => (c.text.match(AMBIGUOUS) || [''])[0]).filter(Boolean)[0]);
     else compositionParsed = true;
-    for (const c of comps) if (c) { const a = allergensOf(c.text); for (const k in a) allergens[k] ||= a[k]; }
-    const fromName = allergensOf(nameText);
-    for (const k in fromName) allergens[k] ||= fromName[k];
-    if (grainFreeClaim && allergens.grains) issues.push('заявлено «без зерна», но в составе есть злаки: считаем со злаками');
-    src.allergens = !compositionParsed ? 'не разобран' : photo ? `состав с фото упаковки (${photo.photo})` : 'состав из описания WB';
-
     const cls = own.class;
     if (cls && !CLASSES.includes(cls)) throw new Error(`classes.json: неизвестный класс «${cls}» для ${f.id}`);
+    // Класс с учётом правки владельца: от него зависит, считать ли куриный жир аллергеном.
+    const ov = owner.overrides[f.id];
+    const fatOk = FAT_NOT_ALLERGEN.includes(ov && 'class' in ov ? ov.class : cls);
+
+    for (const c of comps) if (c) { const a = allergensOf(c.text, fatOk); for (const k in a) allergens[k] ||= a[k]; }
+    const fromName = allergensOf(nameText, fatOk);
+    for (const k in fromName) allergens[k] ||= fromName[k];
+    // Курица только в виде жира: в подборке аллергика на курицу корм остаётся, но с честной пометкой.
+    const chickenFat = fatOk && !allergens.chicken && comps.some((c) => c && new RegExp(CHICKEN_FAT.source, 'i').test(c.text));
+    if (grainFreeClaim && allergens.grains) issues.push('заявлено «без зерна», но в составе есть злаки: считаем со злаками');
+    src.allergens = !compositionParsed ? 'не разобран' : photo ? `состав с фото упаковки (${photo.photo})` : 'состав из описания WB';
+    if (chickenFat) src.allergens += '; куриный жир не считаем аллергеном (класс холистик или суперпремиум)';
+
     if (!cls) issues.push(`класс в таблице владельца: «${own.label}»`);
     src.class = cls ? `таблица владельца: ${own.basis}` : 'не задан';
 
     const entry = {
       id: f.id, line: lineOf(f), type: 'dry', class: cls, age, purpose, protein,
-      allergens, compositionParsed, grainFree: grainFreeClaim && !allergens.grains,
+      allergens, chickenFat, compositionParsed, grainFree: grainFreeClaim && !allergens.grains,
       size, tags, inStock: !owner.outOfStock.includes(f.id), source: src,
     };
     src.line = 'название, автоматически';
     src.inStock = owner.outOfStock.includes(f.id) ? 'владелец: нет в наличии' : 'по умолчанию: есть';
 
-    const ov = owner.overrides[f.id];
     if (ov) for (const [k, v] of Object.entries(ov)) { if (k === 'note') continue; entry[k] = v; src[k] = 'владелец'; }
     validate(entry);
 

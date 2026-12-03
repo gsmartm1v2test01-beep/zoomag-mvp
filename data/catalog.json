@@ -15,6 +15,7 @@
     "fish": true,
     "grains": true
    },
+   "chickenFat": false,
    "compositionParsed": false,
    "grainFree": false,
    "size": null,
@@ -44,6 +45,7 @@
     "fish": true,
     "grains": true
    },
+   "chickenFat": false,
    "compositionParsed": false,
    "grainFree": false,
    "size": null,
@@ -73,6 +75,7 @@
     "fish": false,
     "grains": false
    },
+   "chickenFat": false,
    "compositionParsed": false,
    "grainFree": false,
    "size": "large",
@@ -103,6 +106,7 @@
     "fish": false,
     "grains": false
    },
+   "chickenFat": false,
    "compositionParsed": false,
    "grainFree": false,
    "size": null,
@@ -133,6 +137,7 @@
     "fish": false,
     "grains": false
    },
+   "chickenFat": false,
    "compositionParsed": false,
    "grainFree": false,
    "size": null,
@@ -163,6 +168,7 @@
     "fish": false,
     "grains": false
    },
+   "chickenFat": false,
    "compositionParsed": false,
    "grainFree": false,
    "size": null,
@@ -192,6 +198,7 @@
     "fish": false,
     "grains": false
    },
+   "chickenFat": false,
    "compositionParsed": false,
    "grainFree": false,
    "size": null,
@@ -221,6 +228,7 @@
     "fish": true,
     "grains": false
    },
+   "chickenFat": false,
    "compositionParsed": false,
    "grainFree": false,
    "size": null,
@@ -250,6 +258,7 @@
     "fish": false,
     "grains": false
    },
+   "chickenFat": false,
    "compositionParsed": false,
    "grainFree": false,
    "size": null,
@@ -279,6 +288,7 @@
     "fish": true,
     "grains": true
    },
+   "chickenFat": false,
    "compositionParsed": false,
    "grainFree": false,
    "size": null,
@@ -309,6 +319,7 @@
     "fish": true,
     "grains": true
    },
+   "chickenFat": false,
    "compositionParsed": true,
    "grainFree": false,
    "size": null,
@@ -338,6 +349,7 @@
     "fish": true,
     "grains": true
    },
+   "chickenFat": false,
    "compositionParsed": false,
    "grainFree": false,
    "size": null,
@@ -367,6 +379,7 @@
     "fish": true,
     "grains": true
    },
+   "chickenFat": false,
    "compositionParsed": true,
    "grainFree": false,
    "size": null,
@@ -396,6 +409,7 @@
     "fish": true,
     "grains": true
    },
+   "chickenFat": false,
    "compositionParsed": false,
    "grainFree": false,
    "size": null,
@@ -425,6 +439,7 @@
     "fish": false,
     "grains": true
    },
+   "chickenFat": false,
    "compositionParsed": false,
    "grainFree": false,
    "size": null,
@@ -454,6 +469,7 @@
     "fish": true,
     "grains": true
    },
+   "chickenFat": false,
    "compositionParsed": false,
    "grainFree": false,
    "size": null,
@@ -483,6 +499,7 @@
     "fish": false,
     "grains": true
    },
+   "chickenFat": false,
    "compositionParsed": false,
    "grainFree": false,
    "size": null,
@@ -512,6 +529,7 @@
     "fish": true,
     "grains": true
    },
+   "chickenFat": false,
    "compositionParsed": false,
    "grainFree": false,
    "size": null,
@@ -541,6 +559,7 @@
     "fish": false,
     "grains": true
    },
+   "chickenFat": false,
    "compositionParsed": false,
    "grainFree": false,
    "size": null,
@@ -570,6 +589,7 @@
     "fish": false,
     "grains": true
    },
+   "chickenFat": false,
    "compositionParsed": false,
    "grainFree": false,
    "size": null,
@@ -599,6 +619,7 @@
     "fish": true,
     "grains": true
    },
+   "chickenFat": false,
    "compositionParsed": false,
    "grainFree": false,
    "size": null,
@@ -628,6 +649,7 @@
     "fish": true,
     "grains": true
    },
+   "chickenFat": false,
    "compositionParsed": false,
    "grainFree": false,
    "size": null,
@@ -657,6 +679,7 @@
     "fish": true,
     "grains": true
    },
+   "chickenFat": false,
    "compositionParsed": false,
    "grainFree": false,
    "size": null,
@@ -686,6 +709,7 @@
     "fish": true,
     "grains": true
    },
+   "chickenFat": false,
    "compositionParsed": false,
    "grainFree": false,
    "size": null,
@@ -715,6 +739,7 @@
     "fish": false,
     "grains": true
    },
+   "chickenFat": false,
    "compositionParsed": false,
    "grainFree": false,
    "size": "mini",
@@ -745,6 +770,7 @@
     "fish": true,
     "grains": true
    },
+   "chickenFat": false,
    "compositionParsed": false,
    "grainFree": false,
    "size": null,
@@ -774,6 +800,7 @@
     "fish": true,
     "grains": true
    },
+   "chickenFat": false,
    "compositionParsed": false,
    "grainFree": false,
    "size": null,
@@ -803,6 +830,7 @@
     "fish": true,
     "grains": false
    },
+   "chickenFat": false,
    "compositionParsed": false,
    "grainFree": false,
    "size": null,
@@ -832,6 +860,7 @@
     "fish": false,
     "grains": false
    },
+   "chickenFat": false,
    "compositionParsed": false,
    "grainFree": false,
    "size": null,
@@ -861,6 +890,7 @@
     "fish": false,
     "grains": false
    },
+   "chickenFat": false,
    "compositionParsed": false,
    "grainFree": false,
    "size": null,
@@ -890,6 +920,7 @@
     "fish": true,
     "grains": false
    },
+   "chickenFat": false,
    "compositionParsed": false,
    "grainFree": false,
    "size": null,
@@ -919,6 +950,7 @@
     "fish": true,
     "grains": false
    },
+   "chickenFat": false,
    "compositionParsed": true,
    "grainFree": true,
    "size": null,
@@ -949,6 +981,7 @@
     "fish": true,
     "grains": true
    },
+   "chickenFat": false,
    "compositionParsed": false,
    "grainFree": false,
    "size": null,
@@ -978,7 +1011,8 @@
     "fish": true,
     "grains": false
    },
-   "compositionParsed": false,
+   "chickenFat": false,
+   "compositionParsed": true,
    "grainFree": true,
    "size": null,
    "tags": [],
@@ -991,7 +1025,8 @@
     "allergens": "не разобран",
     "class": "таблица владельца: В названии и описании нет указания",
     "line": "название, автоматически",
-    "inStock": "по умолчанию: есть"
+    "inStock": "по умолчанию: есть",
+    "compositionParsed": "владелец"
    }
   },
   {
@@ -1008,7 +1043,8 @@
     "fish": true,
     "grains": true
    },
-   "compositionParsed": false,
+   "chickenFat": false,
+   "compositionParsed": true,
    "grainFree": false,
    "size": null,
    "tags": [],
@@ -1020,7 +1056,8 @@
     "allergens": "не разобран",
     "class": "таблица владельца: В названии и описании нет указания",
     "line": "название, автоматически",
-    "inStock": "по умолчанию: есть"
+    "inStock": "по умолчанию: есть",
+    "compositionParsed": "владелец"
    }
   },
   {
@@ -1037,7 +1074,8 @@
     "fish": true,
     "grains": false
    },
-   "compositionParsed": false,
+   "chickenFat": false,
+   "compositionParsed": true,
    "grainFree": true,
    "size": null,
    "tags": [],
@@ -1049,7 +1087,8 @@
     "allergens": "не разобран",
     "class": "таблица владельца: В названии и описании нет указания",
     "line": "название, автоматически",
-    "inStock": "по умолчанию: есть"
+    "inStock": "по умолчанию: есть",
+    "compositionParsed": "владелец"
    }
   },
   {
@@ -1066,7 +1105,8 @@
     "fish": true,
     "grains": true
    },
-   "compositionParsed": false,
+   "chickenFat": false,
+   "compositionParsed": true,
    "grainFree": false,
    "size": null,
    "tags": [],
@@ -1079,7 +1119,8 @@
     "allergens": "не разобран",
     "class": "таблица владельца: В названии и описании нет указания",
     "line": "название, автоматически",
-    "inStock": "по умолчанию: есть"
+    "inStock": "по умолчанию: есть",
+    "compositionParsed": "владелец"
    }
   },
   {
@@ -1091,12 +1132,13 @@
    "purpose": [],
    "protein": ["duck"],
    "allergens": {
-    "chicken": true,
+    "chicken": false,
     "beef": false,
     "fish": false,
     "grains": false
    },
-   "compositionParsed": false,
+   "chickenFat": true,
+   "compositionParsed": true,
    "grainFree": true,
    "size": null,
    "tags": [],
@@ -1105,10 +1147,11 @@
     "age": "название",
     "purpose": "название",
     "protein": "название",
-    "allergens": "не разобран",
+    "allergens": "не разобран; куриный жир не считаем аллергеном (класс холистик или суперпремиум)",
     "class": "таблица владельца: В названии и описании нет указания",
     "line": "название, автоматически",
-    "inStock": "по умолчанию: есть"
+    "inStock": "по умолчанию: есть",
+    "compositionParsed": "владелец"
    }
   },
   {
@@ -1125,6 +1168,7 @@
     "fish": true,
     "grains": false
    },
+   "chickenFat": false,
    "compositionParsed": true,
    "grainFree": true,
    "size": null,
@@ -1155,7 +1199,8 @@
     "fish": true,
     "grains": false
    },
-   "compositionParsed": false,
+   "chickenFat": false,
+   "compositionParsed": true,
    "grainFree": true,
    "size": null,
    "tags": [],
@@ -1168,7 +1213,8 @@
     "allergens": "не разобран",
     "class": "таблица владельца: В названии и описании нет указания",
     "line": "название, автоматически",
-    "inStock": "по умолчанию: есть"
+    "inStock": "по умолчанию: есть",
+    "compositionParsed": "владелец"
    }
   },
   {
@@ -1185,6 +1231,7 @@
     "fish": true,
     "grains": false
    },
+   "chickenFat": false,
    "compositionParsed": true,
    "grainFree": true,
    "size": null,
@@ -1215,6 +1262,7 @@
     "fish": true,
     "grains": true
    },
+   "chickenFat": false,
    "compositionParsed": true,
    "grainFree": false,
    "size": null,
@@ -1244,6 +1292,7 @@
     "fish": true,
     "grains": false
    },
+   "chickenFat": false,
    "compositionParsed": false,
    "grainFree": true,
    "size": "mini",
@@ -1274,6 +1323,7 @@
     "fish": true,
     "grains": true
    },
+   "chickenFat": false,
    "compositionParsed": false,
    "grainFree": false,
    "size": "mini",
@@ -1304,6 +1354,7 @@
     "fish": true,
     "grains": true
    },
+   "chickenFat": false,
    "compositionParsed": false,
    "grainFree": false,
    "size": "medium",
@@ -1334,6 +1385,7 @@
     "fish": true,
     "grains": false
    },
+   "chickenFat": false,
    "compositionParsed": false,
    "grainFree": true,
    "size": null,
@@ -1363,6 +1415,7 @@
     "fish": true,
     "grains": false
    },
+   "chickenFat": false,
    "compositionParsed": false,
    "grainFree": true,
    "size": null,
@@ -1392,6 +1445,7 @@
     "fish": true,
     "grains": true
    },
+   "chickenFat": false,
    "compositionParsed": false,
    "grainFree": false,
    "size": null,
@@ -1421,6 +1475,7 @@
     "fish": true,
     "grains": true
    },
+   "chickenFat": false,
    "compositionParsed": false,
    "grainFree": false,
    "size": null,
@@ -1450,6 +1505,7 @@
     "fish": true,
     "grains": true
    },
+   "chickenFat": false,
    "compositionParsed": false,
    "grainFree": false,
    "size": "mini",
@@ -1475,11 +1531,12 @@
    "purpose": ["weight"],
    "protein": ["turkey"],
    "allergens": {
-    "chicken": true,
+    "chicken": false,
     "beef": false,
     "fish": true,
     "grains": true
    },
+   "chickenFat": true,
    "compositionParsed": false,
    "grainFree": false,
    "size": null,
@@ -1489,7 +1546,7 @@
     "age": "название",
     "purpose": "название",
     "protein": "название",
-    "allergens": "не разобран",
+    "allergens": "не разобран; куриный жир не считаем аллергеном (класс холистик или суперпремиум)",
     "class": "таблица владельца: со слов владельца",
     "line": "название, автоматически",
     "inStock": "по умолчанию: есть"
@@ -1504,11 +1561,12 @@
    "purpose": [],
    "protein": ["rabbit"],
    "allergens": {
-    "chicken": true,
+    "chicken": false,
     "beef": false,
     "fish": false,
     "grains": true
    },
+   "chickenFat": true,
    "compositionParsed": false,
    "grainFree": false,
    "size": null,
@@ -1518,7 +1576,7 @@
     "age": "название",
     "purpose": "название",
     "protein": "название",
-    "allergens": "не разобран",
+    "allergens": "не разобран; куриный жир не считаем аллергеном (класс холистик или суперпремиум)",
     "class": "таблица владельца: со слов владельца",
     "line": "название, автоматически",
     "inStock": "по умолчанию: есть"
@@ -1533,11 +1591,12 @@
    "purpose": [],
    "protein": ["salmon"],
    "allergens": {
-    "chicken": true,
+    "chicken": false,
     "beef": false,
     "fish": true,
     "grains": true
    },
+   "chickenFat": true,
    "compositionParsed": false,
    "grainFree": false,
    "size": null,
@@ -1547,7 +1606,7 @@
     "age": "название",
     "purpose": "название",
     "protein": "название",
-    "allergens": "не разобран",
+    "allergens": "не разобран; куриный жир не считаем аллергеном (класс холистик или суперпремиум)",
     "class": "таблица владельца: со слов владельца",
     "line": "название, автоматически",
     "inStock": "по умолчанию: есть"
@@ -1562,11 +1621,12 @@
    "purpose": [],
    "protein": ["lamb"],
    "allergens": {
-    "chicken": true,
+    "chicken": false,
     "beef": false,
     "fish": false,
     "grains": true
    },
+   "chickenFat": true,
    "compositionParsed": false,
    "grainFree": false,
    "size": null,
@@ -1577,7 +1637,7 @@
     "purpose": "название",
     "protein": "название",
     "size": "название",
-    "allergens": "не разобран",
+    "allergens": "не разобран; куриный жир не считаем аллергеном (класс холистик или суперпремиум)",
     "class": "таблица владельца: со слов владельца",
     "line": "название, автоматически",
     "inStock": "по умолчанию: есть"
@@ -1597,6 +1657,7 @@
     "fish": true,
     "grains": true
    },
+   "chickenFat": false,
    "compositionParsed": false,
    "grainFree": false,
    "size": null,
@@ -1626,6 +1687,7 @@
     "fish": true,
     "grains": true
    },
+   "chickenFat": false,
    "compositionParsed": false,
    "grainFree": false,
    "size": null,
@@ -1650,11 +1712,12 @@
    "purpose": ["sterilised"],
    "protein": ["beef"],
    "allergens": {
-    "chicken": true,
+    "chicken": false,
     "beef": true,
     "fish": true,
     "grains": true
    },
+   "chickenFat": true,
    "compositionParsed": false,
    "grainFree": false,
    "size": null,
@@ -1664,7 +1727,7 @@
     "age": "название",
     "purpose": "название",
     "protein": "название",
-    "allergens": "не разобран",
+    "allergens": "не разобран; куриный жир не считаем аллергеном (класс холистик или суперпремиум)",
     "class": "таблица владельца: со слов владельца",
     "line": "название, автоматически",
     "inStock": "по умолчанию: есть"
@@ -1684,6 +1747,7 @@
     "fish": false,
     "grains": true
    },
+   "chickenFat": false,
    "compositionParsed": false,
    "grainFree": false,
    "size": null,
@@ -1713,6 +1777,7 @@
     "fish": true,
     "grains": true
    },
+   "chickenFat": false,
    "compositionParsed": false,
    "grainFree": false,
    "size": null,
@@ -1742,6 +1807,7 @@
     "fish": true,
     "grains": true
    },
+   "chickenFat": false,
    "compositionParsed": true,
    "grainFree": false,
    "size": null,
@@ -1766,11 +1832,12 @@
    "purpose": [],
    "protein": ["salmon"],
    "allergens": {
-    "chicken": true,
+    "chicken": false,
     "beef": false,
     "fish": true,
     "grains": true
    },
+   "chickenFat": true,
    "compositionParsed": true,
    "grainFree": false,
    "size": "mini",
@@ -1781,7 +1848,7 @@
     "purpose": "название",
     "protein": "название",
     "size": "название",
-    "allergens": "состав с фото упаковки (фото(2)/изображение_viber_2026-12-03_18-38-19-743.jpg)",
+    "allergens": "состав с фото упаковки (фото(2)/изображение_viber_2026-12-03_18-38-19-743.jpg); куриный жир не считаем аллергеном (класс холистик или суперпремиум)",
     "class": "таблица владельца: Явное указание · описание",
     "line": "название, автоматически",
     "inStock": "по умолчанию: есть"
@@ -1801,6 +1868,7 @@
     "fish": false,
     "grains": false
    },
+   "chickenFat": false,
    "compositionParsed": false,
    "grainFree": false,
    "size": null,
@@ -1830,6 +1898,7 @@
     "fish": false,
     "grains": true
    },
+   "chickenFat": false,
    "compositionParsed": false,
    "grainFree": false,
    "size": null,
@@ -1859,6 +1928,7 @@
     "fish": true,
     "grains": true
    },
+   "chickenFat": false,
    "compositionParsed": true,
    "grainFree": false,
    "size": null,
@@ -1888,6 +1958,7 @@
     "fish": true,
     "grains": true
    },
+   "chickenFat": false,
    "compositionParsed": true,
    "grainFree": false,
    "size": null,
@@ -1912,11 +1983,12 @@
    "purpose": [],
    "protein": ["fish"],
    "allergens": {
-    "chicken": true,
+    "chicken": false,
     "beef": false,
     "fish": true,
     "grains": false
    },
+   "chickenFat": true,
    "compositionParsed": true,
    "grainFree": true,
    "size": null,
@@ -1926,7 +1998,7 @@
     "age": "название",
     "purpose": "название",
     "protein": "название",
-    "allergens": "состав из описания WB",
+    "allergens": "состав из описания WB; куриный жир не считаем аллергеном (класс холистик или суперпремиум)",
     "class": "таблица владельца: В названии и описании нет указания",
     "line": "название, автоматически",
     "inStock": "по умолчанию: есть"
@@ -1941,11 +2013,12 @@
    "purpose": [],
    "protein": ["salmon"],
    "allergens": {
-    "chicken": true,
+    "chicken": false,
     "beef": false,
     "fish": true,
     "grains": false
    },
+   "chickenFat": true,
    "compositionParsed": true,
    "grainFree": true,
    "size": null,
@@ -1955,7 +2028,7 @@
     "age": "название",
     "purpose": "название",
     "protein": "название",
-    "allergens": "состав с фото упаковки (фото(2)/изображение_viber_2026-12-03_18-38-19-633.jpg)",
+    "allergens": "состав с фото упаковки (фото(2)/изображение_viber_2026-12-03_18-38-19-633.jpg); куриный жир не считаем аллергеном (класс холистик или суперпремиум)",
     "class": "таблица владельца: В названии и описании нет указания",
     "line": "название, автоматически",
     "inStock": "по умолчанию: есть"
@@ -1970,11 +2043,12 @@
    "purpose": [],
    "protein": ["fish"],
    "allergens": {
-    "chicken": true,
+    "chicken": false,
     "beef": false,
     "fish": true,
     "grains": false
    },
+   "chickenFat": true,
    "compositionParsed": true,
    "grainFree": true,
    "size": null,
@@ -1984,7 +2058,7 @@
     "age": "название",
     "purpose": "название",
     "protein": "название",
-    "allergens": "состав с фото упаковки (фото(2)/изображение_viber_2026-12-03_18-38-19-434.jpg)",
+    "allergens": "состав с фото упаковки (фото(2)/изображение_viber_2026-12-03_18-38-19-434.jpg); куриный жир не считаем аллергеном (класс холистик или суперпремиум)",
     "class": "таблица владельца: В названии и описании нет указания",
     "line": "название, автоматически",
     "inStock": "по умолчанию: есть"
@@ -1999,11 +2073,12 @@
    "purpose": [],
    "protein": ["lamb"],
    "allergens": {
-    "chicken": true,
+    "chicken": false,
     "beef": false,
     "fish": false,
     "grains": false
    },
+   "chickenFat": true,
    "compositionParsed": true,
    "grainFree": true,
    "size": "mini",
@@ -2014,7 +2089,7 @@
     "purpose": "название",
     "protein": "название",
     "size": "название",
-    "allergens": "состав из описания WB",
+    "allergens": "состав из описания WB; куриный жир не считаем аллергеном (класс холистик или суперпремиум)",
     "class": "таблица владельца: В названии и описании нет указания",
     "line": "название, автоматически",
     "inStock": "по умолчанию: есть"
@@ -2029,11 +2104,12 @@
    "purpose": [],
    "protein": ["salmon"],
    "allergens": {
-    "chicken": true,
+    "chicken": false,
     "beef": false,
     "fish": true,
     "grains": false
    },
+   "chickenFat": true,
    "compositionParsed": true,
    "grainFree": true,
    "size": null,
@@ -2043,7 +2119,7 @@
     "age": "название",
     "purpose": "название",
     "protein": "название",
-    "allergens": "состав из описания WB",
+    "allergens": "состав из описания WB; куриный жир не считаем аллергеном (класс холистик или суперпремиум)",
     "class": "таблица владельца: В названии и описании нет указания",
     "line": "название, автоматически",
     "inStock": "по умолчанию: есть"
@@ -2058,11 +2134,12 @@
    "purpose": ["sterilised"],
    "protein": ["salmon"],
    "allergens": {
-    "chicken": true,
+    "chicken": false,
     "beef": false,
     "fish": true,
     "grains": false
    },
+   "chickenFat": true,
    "compositionParsed": true,
    "grainFree": true,
    "size": null,
@@ -2072,7 +2149,7 @@
     "age": "название",
     "purpose": "название",
     "protein": "название",
-    "allergens": "состав с фото упаковки (фото(2)/изображение_viber_2026-12-03_18-38-19-463.jpg)",
+    "allergens": "состав с фото упаковки (фото(2)/изображение_viber_2026-12-03_18-38-19-463.jpg); куриный жир не считаем аллергеном (класс холистик или суперпремиум)",
     "class": "таблица владельца: В названии и описании нет указания",
     "line": "название, автоматически",
     "inStock": "по умолчанию: есть"
@@ -2087,11 +2164,12 @@
    "purpose": [],
    "protein": ["fish"],
    "allergens": {
-    "chicken": true,
+    "chicken": false,
     "beef": false,
     "fish": true,
     "grains": false
    },
+   "chickenFat": true,
    "compositionParsed": true,
    "grainFree": true,
    "size": "mini",
@@ -2102,7 +2180,7 @@
     "purpose": "название",
     "protein": "название",
     "size": "название",
-    "allergens": "состав из описания WB",
+    "allergens": "состав из описания WB; куриный жир не считаем аллергеном (класс холистик или суперпремиум)",
     "class": "таблица владельца: В названии и описании нет указания",
     "line": "название, автоматически",
     "inStock": "по умолчанию: есть"
@@ -2117,11 +2195,12 @@
    "purpose": ["sterilised"],
    "protein": ["lamb"],
    "allergens": {
-    "chicken": true,
+    "chicken": false,
     "beef": false,
     "fish": true,
     "grains": false
    },
+   "chickenFat": true,
    "compositionParsed": true,
    "grainFree": true,
    "size": null,
@@ -2131,7 +2210,7 @@
     "age": "название",
     "purpose": "название",
     "protein": "название",
-    "allergens": "состав из описания WB",
+    "allergens": "состав из описания WB; куриный жир не считаем аллергеном (класс холистик или суперпремиум)",
     "class": "таблица владельца: Явное указание · описание | В названии и описании нет указания",
     "line": "название, автоматически",
     "inStock": "по умолчанию: есть"
@@ -2146,11 +2225,12 @@
    "purpose": [],
    "protein": ["goose", "fish"],
    "allergens": {
-    "chicken": true,
+    "chicken": false,
     "beef": false,
     "fish": true,
     "grains": false
    },
+   "chickenFat": true,
    "compositionParsed": true,
    "grainFree": true,
    "size": null,
@@ -2161,7 +2241,7 @@
     "purpose": "название",
     "protein": "название",
     "size": "название",
-    "allergens": "состав из описания WB",
+    "allergens": "состав из описания WB; куриный жир не считаем аллергеном (класс холистик или суперпремиум)",
     "class": "таблица владельца: Явное указание · описание",
     "line": "название, автоматически",
     "inStock": "по умолчанию: есть"
@@ -2181,6 +2261,7 @@
     "fish": true,
     "grains": false
    },
+   "chickenFat": false,
    "compositionParsed": false,
    "grainFree": true,
    "size": null,
@@ -2211,6 +2292,7 @@
     "fish": true,
     "grains": false
    },
+   "chickenFat": false,
    "compositionParsed": false,
    "grainFree": true,
    "size": "mini",
@@ -2241,6 +2323,7 @@
     "fish": false,
     "grains": false
    },
+   "chickenFat": false,
    "compositionParsed": false,
    "grainFree": true,
    "size": "mini",
@@ -2271,6 +2354,7 @@
     "fish": false,
     "grains": false
    },
+   "chickenFat": false,
    "compositionParsed": false,
    "grainFree": true,
    "size": "mini",
@@ -2296,11 +2380,12 @@
    "purpose": [],
    "protein": ["lamb", "boar"],
    "allergens": {
-    "chicken": true,
+    "chicken": false,
     "beef": false,
     "fish": false,
     "grains": false
    },
+   "chickenFat": true,
    "compositionParsed": false,
    "grainFree": true,
    "size": null,
@@ -2311,7 +2396,7 @@
     "purpose": "название",
     "protein": "название",
     "size": "название",
-    "allergens": "не разобран",
+    "allergens": "не разобран; куриный жир не считаем аллергеном (класс холистик или суперпремиум)",
     "class": "таблица владельца: Явное указание · описание",
     "line": "название, автоматически",
     "inStock": "по умолчанию: есть"
@@ -2331,6 +2416,7 @@
     "fish": false,
     "grains": false
    },
+   "chickenFat": false,
    "compositionParsed": false,
    "grainFree": false,
    "size": null,
@@ -2360,6 +2446,7 @@
     "fish": true,
     "grains": true
    },
+   "chickenFat": false,
    "compositionParsed": false,
    "grainFree": false,
    "size": null,
@@ -2389,6 +2476,7 @@
     "fish": true,
     "grains": true
    },
+   "chickenFat": false,
    "compositionParsed": false,
    "grainFree": false,
    "size": null,
@@ -2418,6 +2506,7 @@
     "fish": true,
     "grains": true
    },
+   "chickenFat": false,
    "compositionParsed": false,
    "grainFree": false,
    "size": null,
@@ -2447,6 +2536,7 @@
     "fish": true,
     "grains": true
    },
+   "chickenFat": false,
    "compositionParsed": false,
    "grainFree": false,
    "size": null,
@@ -2476,6 +2566,7 @@
     "fish": true,
     "grains": true
    },
+   "chickenFat": false,
    "compositionParsed": false,
    "grainFree": false,
    "size": null,
@@ -2505,6 +2596,7 @@
     "fish": false,
     "grains": false
    },
+   "chickenFat": false,
    "compositionParsed": false,
    "grainFree": false,
    "size": null,
@@ -2534,6 +2626,7 @@
     "fish": false,
     "grains": false
    },
+   "chickenFat": false,
    "compositionParsed": false,
    "grainFree": false,
    "size": "mini",
@@ -2564,6 +2657,7 @@
     "fish": false,
     "grains": false
    },
+   "chickenFat": false,
    "compositionParsed": false,
    "grainFree": false,
    "size": "mini",
