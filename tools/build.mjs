@@ -18,6 +18,10 @@ export const PAGES = {
     data: { NORMS: ['norms-data', 'shared/norms.json'], CATALOG: ['catalog-data', 'data/catalog.json'], RULES: ['rules-data', 'data/rules.json'] },
     scripts: ['shared/calculator.js', 'src/picker.js', 'src/app.js'],
   },
+  'litter.html': {
+    data: { LITTER: ['litter-data', 'data/litter.json'] },
+    scripts: ['src/litter-picker.js', 'src/litter-app.js'],
+  },
 };
 
 // Собранная страница: что должно лежать в файле при текущих исходниках.

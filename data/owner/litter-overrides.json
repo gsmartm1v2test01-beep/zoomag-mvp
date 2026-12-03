@@ -1,0 +1,43 @@
+{
+ "note": "Правки владельца для каталога наполнителей (tools/build-litter.mjs). Решения 03.12.2026, см. docs/litter-spec.md.",
+ "brands": {
+  "note": "Какие марки WB берём и как их показывать. Марок, которых здесь нет, в каталоге нет (Pi-Pi-Bent, ALMO NATURE, Felin, vitapol, SunFlower-Zoo, нейтрализаторы Borui).",
+  "Cat step": "Cat Step",
+  "FOR CATS": "FOR CATS",
+  "Benek": "Benek",
+  "Super Benek": "Benek",
+  "murkel": "murkel",
+  "RO-CAT": "RO-CAT",
+  "Cat's choice": "Cat's choice",
+  "CAT LITTER": "CAT LITTER (Borui)",
+  "Elegant Cat": "Elegant Cat"
+ },
+ "exclude": {
+  "note": "Карточки, которые не берём, по словам в названии.",
+  "name": ["бумажн"]
+ },
+ "types": {
+  "note": "Свойства типа со слов владельца. price: 1 = ₽, 2 = ₽₽, 3 = ₽₽₽. Товар может переопределить clumping и price. Порядок — порядок показа, пока покупатель не выбрал вид, основу и бюджет.",
+  "bentonite": { "label": "бентонит", "clumping": true, "natural": false, "flushable": false, "price": 1 },
+  "tofu": { "label": "тофу", "clumping": true, "natural": true, "flushable": true, "price": 3 },
+  "corn": { "label": "кукуруза", "clumping": true, "natural": true, "flushable": true, "price": 2 },
+  "wood": { "label": "древесный", "clumping": true, "natural": true, "flushable": true, "price": 2 },
+  "silica": { "label": "силикагель", "clumping": false, "natural": false, "flushable": false, "price": 3 }
+ },
+ "kittenOk": {
+  "note": "Силикагель котятам не показываем, кроме этих товаров (id из data/litter.json).",
+  "ids": ["elegant-cat-zvezdnyy-pesok-bez-zapakha"]
+ },
+ "products": {
+  "note": "Переопределения у отдельных товаров по id: clumping, price, name, sizes.",
+  "cat-step-s-aktivirovannym-uglem": { "name": "Tofu Carbon с активированным углём" },
+  "cat-step-kofe": { "name": "Tofu Latte, аромат кофе" },
+  "cat-step-white-french-soap": { "sizes": ["5 л"], "note": "фасовки нет в карточке WB, со слов владельца 03.12.2026" }
+ },
+ "manual": {
+  "note": "Товары, которых нет в выгрузке WB.",
+  "items": [
+   { "id": "sima-drevesnyy", "brand": "Сима", "name": "Древесный впитывающий", "type": "wood", "clumping": false, "price": 1, "sizes": ["3 кг", "7 кг", "15 кг"] }
+  ]
+ }
+}

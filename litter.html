@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Подобрать наполнитель для кошачьего лотка — ZooMag</title>
+<meta name="description" content="Ответьте на пару вопросов — покажем 2–3 наполнителя из ассортимента ZooMag и отправим подборку продавцу.">
+<style>
+/* THEME:START */
+/* Копия из zoomag-landing/index.html. Руками не править: node tools/sync-from-landing.mjs */
+:root {
+  /* светлая палитра */
+  --l-bg: #fbf6e9;
+  --l-surface: #ffffff;
+  --l-text: #1f3a2b;
+  --l-muted: #5d6f63;
+  --l-accent: #2f5d3f;
+  --l-accent-contrast: #ffffff;
+  --l-on-accent-muted: #e3ece6;
+  --l-shadow: 0 2px 12px rgba(31, 58, 43, 0.10);
+  /* тёмная палитра */
+  --d-bg: #141c17;
+  --d-surface: #1f2a23;
+  --d-text: #e8efe9;
+  --d-muted: #a9b8ad;
+  --d-accent: #86c99f;
+  --d-accent-contrast: #10231a;
+  --d-on-accent-muted: #1f3a2b;
+  --d-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+  /* общие */
+  --viber: #7360F2;
+  --on-viber: #ffffff;
+  --radius: 16px;
+  /* рисунок лотка (одинаков в обеих темах) */
+  --tray: #4fa3c7;
+  --tray-rim: #3b88ab;
+  --sand: #c9a463;
+  /* рисунок миски с влажным кормом (одинаков в обеих темах) */
+  --bowl: #d65f5f;
+  --bowl-rim: #b84a4a;
+  --meat: #9a5b3c;
+  --carrot: #f29b38;
+  --pea: #6dbb4f;
+  /* текущая тема: по умолчанию светлая */
+  --bg: var(--l-bg);
+  --surface: var(--l-surface);
+  --text: var(--l-text);
+  --muted: var(--l-muted);
+  --accent: var(--l-accent);
+  --accent-contrast: var(--l-accent-contrast);
+  --on-accent-muted: var(--l-on-accent-muted);
+  --shadow: var(--l-shadow);
+  --theme-icon: "🌙";
+  color-scheme: light;
+}
+/* Тема без скриптов: по умолчанию как в системе, кнопка переключает на противоположную */
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(#theme-toggle:checked)) {
+    --bg: var(--d-bg);
+    --surface: var(--d-surface);
+    --text: var(--d-text);
+    --muted: var(--d-muted);
+    --accent: var(--d-accent);
+    --accent-contrast: var(--d-accent-contrast);
+    --on-accent-muted: var(--d-on-accent-muted);
+    --shadow: var(--d-shadow);
+    --theme-icon: "☀️";
+    color-scheme: dark;
+  }
+}
+@media not all and (prefers-color-scheme: dark) {
+  :root:has(#theme-toggle:checked) {
+    --bg: var(--d-bg);
+    --surface: var(--d-surface);
+    --text: var(--d-text);
+    --muted: var(--d-muted);
+    --accent: var(--d-accent);
+    --accent-contrast: var(--d-accent-contrast);
+    --on-accent-muted: var(--d-on-accent-muted);
+    --shadow: var(--d-shadow);
+    --theme-icon: "☀️";
+    color-scheme: dark;
+  }
+}
+/* Тёмная система + нажатая кнопка: работают светлые значения из :root */
+.theme-toggle {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+.theme-btn {
+  position: absolute;
+  top: 12px; right: 12px;
+  display: flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  font-size: 1.375rem;
+  line-height: 1;
+}
+.theme-btn::before { content: var(--theme-icon); }
+.theme-toggle:focus-visible + .theme-btn { outline: 3px solid var(--text); outline-offset: 2px; }
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+/* THEME:END */
+/* WIZARD-CSS:START */
+/* Общие стили страниц подбора: анкета по шагам, карточки, кнопки чатов, подборка. Встраивается сборкой. */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+h1, h2, h3, p { margin: 0 0 0.75em; overflow-wrap: anywhere; }
+h1 { font-size: 1.75rem; line-height: 1.2; }
+h2 { font-size: 1.5rem; line-height: 1.25; }
+h3 { font-size: 1.125rem; line-height: 1.3; }
+h2:focus { outline: none; }
+a { color: var(--accent); }
+.container { max-width: 720px; margin: 0 auto; padding: 64px 16px 40px; }
+.lead { color: var(--muted); }
+.muted, .source, .meta { color: var(--muted); font-size: 0.9375rem; }
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  margin: 16px 0;
+  overflow-wrap: anywhere;
+}
+.actions { display: flex; flex-direction: column; gap: 12px; margin: 16px 0 12px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; max-width: 100%; padding: 12px 24px;
+  border: 0; border-radius: var(--radius);
+  font: inherit; font-size: 1.1875rem; font-weight: 700;
+  text-align: center; text-decoration: none; cursor: pointer;
+}
+.btn-tg, .btn-next { background: var(--accent); color: var(--accent-contrast); }
+.btn-viber { background: var(--viber); color: var(--on-viber); }
+.btn-back { background: transparent; color: var(--text); border: 2px solid var(--muted); }
+.btn:focus-visible, .link-btn:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+.link-btn {
+  min-height: 48px; padding: 8px 0; background: none; border: 0;
+  color: var(--accent); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer;
+}
+#progress { color: var(--muted); font-weight: 700; margin: 0 0 8px; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+legend { padding: 0; margin-bottom: 12px; }
+legend h2 { margin: 0; }
+.options { display: grid; gap: 10px; }
+.opt {
+  display: flex; align-items: center; gap: 12px;
+  min-height: 56px; padding: 10px 16px;
+  background: var(--surface); box-shadow: var(--shadow);
+  border: 2px solid transparent; border-radius: var(--radius);
+  cursor: pointer;
+}
+.opt input { width: 22px; height: 22px; margin: 0; flex: none; accent-color: var(--accent); }
+.opt:has(input:checked) { border-color: var(--accent); }
+.opt:has(input:focus-visible) { outline: 3px solid var(--text); outline-offset: 2px; }
+.opt small { display: block; color: var(--muted); font-size: 0.875rem; }
+.opt-stop { border-style: dashed; border-color: var(--muted); }
+.field input {
+  display: block; width: 100%; max-width: 240px; min-height: 48px; margin-top: 4px; padding: 8px 12px;
+  background: var(--bg); color: var(--text); border: 2px solid var(--muted); border-radius: 12px;
+  font: inherit; font-size: 1.25rem;
+}
+.field input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.error { color: var(--bowl-rim); font-weight: 700; min-height: 1.5em; margin: 8px 0 0; }
+.nav { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.nav .btn { flex: 1 1 140px; }
+.summary p { margin-bottom: 4px; }
+.picks { list-style: none; padding: 0; margin: 0; counter-reset: pick; }
+.pick { counter-increment: pick; }
+.pick h3::before { content: counter(pick) ". "; color: var(--accent); }
+.tag { display: inline-block; margin-left: 8px; padding: 0 8px; border-radius: 8px; background: var(--bg); color: var(--text); font-size: 0.8125rem; }
+.reasons { margin: 0 0 8px; padding-left: 0; list-style: none; }
+.reasons li::before { content: "✓ "; color: var(--accent); font-weight: 700; }
+.norm { font-size: 1.25rem; font-weight: 700; color: var(--accent); margin: 8px 0 4px; }
+.note, .explain { background: var(--surface); border-left: 4px solid var(--accent); padding: 12px 16px; border-radius: 8px; }
+.hint { font-weight: 700; color: var(--accent); }
+.msg-label { display: block; font-size: 0.9375rem; color: var(--muted); }
+textarea {
+  display: block; width: 100%; margin: 4px 0 12px; padding: 10px 12px;
+  background: var(--surface); color: var(--text); border: 2px solid var(--muted); border-radius: 12px;
+  font: inherit; font-size: 0.9375rem; resize: vertical;
+}
+[hidden] { display: none !important; }
+@media (min-width: 720px) {
+  h1 { font-size: 2.25rem; }
+  .actions { flex-direction: row; }
+}
+/* WIZARD-CSS:END */
+.price { margin: 4px 0 0; font-size: 1.125rem; font-weight: 700; color: var(--accent); letter-spacing: 0.05em; }
+</style>
+</head>
+<body>
+<input type="checkbox" id="theme-toggle" class="theme-toggle">
+<label for="theme-toggle" class="theme-btn"><span class="visually-hidden">Сменить тему: светлая или тёмная</span></label>
+<main class="container">
+  <p class="muted">ZooMag · подбор наполнителя</p>
+  <h1>Подберём наполнитель для кошачьего лотка</h1>
+
+  <div id="nojs">
+    <p>Напишите нам в Telegram или Viber: расспросим про кошку и лоток и подберём 2–3 наполнителя.</p>
+<!-- NOJS-CHAT:START -->
+<div class="actions">
+  <a class="btn btn-tg" href="https://t.me/zoomag_by" target="_blank" rel="noopener">Написать в Telegram</a>
+  <a class="btn btn-viber" href="viber://chat?number=%2B375298559903">Написать в Viber</a>
+</div>
+<p class="muted phone">Viber и телефон: <a href="tel:+375298559903">+375 29 855-99-03</a></p>
+<!-- NOJS-CHAT:END -->
+  </div>
+
+  <div id="app" hidden>
+    <p class="lead">Ответьте на пару вопросов — покажем 2–3 наполнителя из нашего ассортимента.</p>
+    <p id="progress" aria-live="off"></p>
+    <form id="quiz" novalidate>
+      <fieldset data-step="pet">
+        <legend><h2 tabindex="-1">Кто у вас?</h2></legend>
+        <div class="options">
+          <label class="opt"><input type="radio" name="pet" value="kitten"> Котёнок</label>
+          <label class="opt"><input type="radio" name="pet" value="adult"> Взрослая кошка</label>
+        </div>
+        <p class="error" aria-live="polite"></p>
+      </fieldset>
+
+      <fieldset data-step="current" hidden>
+        <legend><h2 tabindex="-1">Чем пользуетесь сейчас?</h2></legend>
+        <div class="options">
+          <label class="opt"><input type="radio" name="current" value="bentonite"><span>Бентонит<small>глиняный, серый или белый</small></span></label>
+          <label class="opt"><input type="radio" name="current" value="tofu"><span>Тофу<small>соевый, гранулы-палочки</small></span></label>
+          <label class="opt"><input type="radio" name="current" value="corn"> Кукуруза</label>
+          <label class="opt"><input type="radio" name="current" value="wood"><span>Древесный<small>опилки или пеллеты</small></span></label>
+          <label class="opt"><input type="radio" name="current" value="silica"><span>Силикагель<small>кристаллы или мелкие гранулы</small></span></label>
+          <label class="opt"><input type="radio" name="current" value="unknown"> Не знаю</label>
+          <label class="opt" id="opt-none"><input type="radio" name="current" value="none"> Ещё нет лотка</label>
+        </div>
+        <p class="error" aria-live="polite"></p>
+      </fieldset>
+
+      <div class="nav">
+        <button type="button" id="back" class="btn btn-back">Назад</button>
+        <button type="submit" class="btn btn-next">Дальше</button>
+      </div>
+    </form>
+    <section id="result" hidden></section>
+    <p id="live" class="visually-hidden" aria-live="polite"></p>
+  </div>
+</main>
+<!-- LITTER:START -->
+<script type="application/json" id="litter-data">{"updated":"2026-12-03","types":{"bentonite":{"label":"бентонит","natural":false,"flushable":false},"tofu":{"label":"тофу","natural":true,"flushable":true},"corn":{"label":"кукуруза","natural":true,"flushable":true},"wood":{"label":"древесный","natural":true,"flushable":true},"silica":{"label":"силикагель","natural":false,"flushable":false}},"items":[{"id":"cat-step-tofu-green-tea","brand":"Cat Step","name":"Наполнитель тофу Tofu Green Tea комкующийся","type":"tofu","clumping":true,"price":3,"sizes":["6 л","12 л"],"kittenOk":true,"source":"wb"},{"id":"cat-step-tofu-tutti-frutti","brand":"Cat Step","name":"Наполнитель комкующийся растительный Tofu Tutti Frutti","type":"tofu","clumping":true,"price":3,"sizes":["6 л","12 л"],"kittenOk":true,"source":"wb"},{"id":"cat-step-tofu-original-bez-otdushek","brand":"Cat Step","name":"Наполнитель тофу Tofu Original без отдушек","type":"tofu","clumping":true,"price":3,"sizes":["6 л","12 л"],"kittenOk":true,"source":"wb"},{"id":"for-cats-fresh-powder","brand":"FOR CATS","name":"Наполнитель силикагелевый Fresh Powder, впитывающий","type":"silica","clumping":false,"price":3,"sizes":["4 л","8 л"],"kittenOk":false,"source":"wb"},{"id":"for-cats-silica","brand":"FOR CATS","name":"Наполнитель для туалета силикагелевый впитывающий","type":"silica","clumping":false,"price":3,"sizes":["12 л"],"kittenOk":false,"source":"wb"},{"id":"benek-compact-lavanda","brand":"Benek","name":"Наполнитель бентонитовый комкующийся Compact лаванда","type":"bentonite","clumping":true,"price":1,"sizes":["10 л"],"kittenOk":true,"source":"wb"},{"id":"benek-lavanda","brand":"Benek","name":"Наполнитель бентонитовый комкующийся лаванда","type":"bentonite","clumping":true,"price":1,"sizes":["5 л","10 л"],"kittenOk":true,"source":"wb"},{"id":"benek-naturalny","brand":"Benek","name":"Наполнитель бентонитовый комкующийся Naturalny","type":"bentonite","clumping":true,"price":1,"sizes":["10 л"],"kittenOk":true,"source":"wb"},{"id":"benek-bez-zapakha","brand":"Benek","name":"Наполнитель кукурузный, без запаха","type":"corn","clumping":true,"price":2,"sizes":["7 л","14 л"],"kittenOk":true,"source":"wb"},{"id":"benek-standard-naturalny","brand":"Benek","name":"Наполнитель бентонитовый комкующийся Standard Naturalny","type":"bentonite","clumping":true,"price":1,"sizes":["5 л"],"kittenOk":true,"source":"wb"},{"id":"benek-compact-natural","brand":"Benek","name":"Наполнитель бентонитовый комкующийся Compact Natural","type":"bentonite","clumping":true,"price":1,"sizes":["10 л"],"kittenOk":true,"source":"wb"},{"id":"benek-compact","brand":"Benek","name":"Наполнитель бентонитовый, Compact","type":"bentonite","clumping":true,"price":1,"sizes":["5 л"],"kittenOk":true,"source":"wb"},{"id":"benek-morskaya-svezhest","brand":"Benek","name":"Наполнитель кукурузный, морская свежесть","type":"corn","clumping":true,"price":2,"sizes":["7 л","14 л"],"kittenOk":true,"source":"wb"},{"id":"benek-svezhaya-trava","brand":"Benek","name":"Наполнитель кукурузный, свежая трава","type":"corn","clumping":true,"price":2,"sizes":["7 л","14 л"],"kittenOk":true,"source":"wb"},{"id":"cat-step-arctic-blue-bez-zapakha","brand":"Cat Step","name":"Силикагелевый наполнитель Arctic Blue без запаха","type":"silica","clumping":false,"price":3,"sizes":["3,8 л","7,6 л","15,2 л"],"kittenOk":false,"source":"wb"},{"id":"cat-step-arctic-lavanda","brand":"Cat Step","name":"Наполнитель силикагелевый Arctic, лаванда","type":"silica","clumping":false,"price":3,"sizes":["3,8 л","7,6 л","15,2 л"],"kittenOk":false,"source":"wb"},{"id":"cat-step-arctic-pink","brand":"Cat Step","name":"Наполнитель Arctic Pink впитывающий силикагелевый","type":"silica","clumping":false,"price":3,"sizes":["3,8 л"],"kittenOk":false,"source":"wb"},{"id":"cat-step-compact-white-carbon","brand":"Cat Step","name":"Наполнитель комкующийся Compact White Carbon","type":"bentonite","clumping":true,"price":1,"sizes":["5 л","10 л"],"kittenOk":true,"source":"wb"},{"id":"cat-step-dlya-kotyat","brand":"Cat Step","name":"Наполнитель бентонитовый комкующийся для котят","type":"bentonite","clumping":true,"price":1,"sizes":["5 л"],"kittenOk":true,"source":"wb"},{"id":"cat-step-compact-white-lavender","brand":"Cat Step","name":"Минеральный наполнитель Compact White Lavender","type":"bentonite","clumping":true,"price":1,"sizes":["5 л"],"kittenOk":true,"source":"wb"},{"id":"cat-step-white-lavender","brand":"Cat Step","name":"Наполнитель комкующийся White Lavender","type":"bentonite","clumping":true,"price":1,"sizes":["10 л"],"kittenOk":true,"source":"wb"},{"id":"cat-step-white-aloe-vera","brand":"Cat Step","name":"Наполнитель комкующийся White Aloe Vera","type":"bentonite","clumping":true,"price":1,"sizes":["5 л"],"kittenOk":true,"source":"wb"},{"id":"cat-step-white-french-soap","brand":"Cat Step","name":"Наполнитель комкующийся White French Soap","type":"bentonite","clumping":true,"price":1,"sizes":["5 л"],"kittenOk":true,"source":"wb"},{"id":"benek-corn-cat-ultra-morskoy-briz","brand":"Benek","name":"Corn Cat Ультра, морской бриз","type":"corn","clumping":true,"price":2,"sizes":["7 л"],"kittenOk":true,"source":"wb"},{"id":"benek-corn-cat-natural-ultra-bez-zapakha","brand":"Benek","name":"Corn Cat natural Ультра, без запаха","type":"corn","clumping":true,"price":2,"sizes":["7 л"],"kittenOk":true,"source":"wb"},{"id":"benek-corn-cat-ultra-svezhaya-trava","brand":"Benek","name":"Corn Cat Ультра, свежая трава","type":"corn","clumping":true,"price":2,"sizes":["7 л"],"kittenOk":true,"source":"wb"},{"id":"cat-step","brand":"Cat Step","name":"Наполнитель комкующийся для туалета кошек","type":"bentonite","clumping":true,"price":1,"sizes":["5 л"],"kittenOk":true,"source":"wb"},{"id":"benek-compact-morskoy-briz","brand":"Benek","name":"Наполнитель бентонитовый Compact \"морской бриз\"","type":"bentonite","clumping":true,"price":1,"sizes":["5 л","10 л"],"kittenOk":true,"source":"wb"},{"id":"for-cats-s-aloe","brand":"FOR CATS","name":"Наполнитель для туалета с алоэ","type":"bentonite","clumping":true,"price":1,"sizes":["5 л"],"kittenOk":true,"source":"wb"},{"id":"for-cats-s-lavandoy-bentonite","brand":"FOR CATS","name":"Наполнитель для туалета с лавандой","type":"bentonite","clumping":true,"price":1,"sizes":["5 л"],"kittenOk":true,"source":"wb"},{"id":"for-cats-s-kofe","brand":"FOR CATS","name":"Наполнитель для туалета с кофе","type":"bentonite","clumping":true,"price":1,"sizes":["5 л"],"kittenOk":true,"source":"wb"},{"id":"for-cats-bentonite","brand":"FOR CATS","name":"Наполнитель для туалета впитывающий","type":"bentonite","clumping":false,"price":1,"sizes":["5 л"],"kittenOk":true,"source":"wb"},{"id":"cat-step-tofu-vanilla","brand":"Cat Step","name":"Наполнитель комкующийся растительный Tofu Vanilla","type":"tofu","clumping":true,"price":3,"sizes":["6 л","12 л"],"kittenOk":true,"source":"wb"},{"id":"cat-step-grey-summer","brand":"Cat Step","name":"Наполнитель комкующийся бентонитовый Grey Summer","type":"bentonite","clumping":true,"price":1,"sizes":["4 кг","8 кг"],"kittenOk":true,"source":"wb"},{"id":"cat-step-grey-original","brand":"Cat Step","name":"Наполнитель комкующийся бентонитовый Grey Original","type":"bentonite","clumping":true,"price":1,"sizes":["4 кг","8 кг"],"kittenOk":true,"source":"wb"},{"id":"cat-step-carbon-power","brand":"Cat Step","name":"Наполнитель комкующийся бентонитовый Сarbon Power","type":"bentonite","clumping":true,"price":1,"sizes":["6 л","10 л"],"kittenOk":true,"source":"wb"},{"id":"cat-step-carbon-power-plus","brand":"Cat Step","name":"Наполнитель комкующийся бентонитовый Carbon Power Plus","type":"bentonite","clumping":true,"price":1,"sizes":["6 л"],"kittenOk":true,"source":"wb"},{"id":"cat-step-arctic-black-white","brand":"Cat Step","name":"Наполнитель силикагелевый Arctic Black&White","type":"silica","clumping":false,"price":3,"sizes":["3,8 л"],"kittenOk":false,"source":"wb"},{"id":"cat-step-arctic-breeze","brand":"Cat Step","name":"Наполнитель силикагелевый Arctic Breeze","type":"silica","clumping":false,"price":3,"sizes":["3,8 л","7,6 л"],"kittenOk":false,"source":"wb"},{"id":"cat-s-choice-kofe","brand":"Cat's choice","name":"Наполнитель для кошачьего туалета тофу с ароматом кофе","type":"tofu","clumping":true,"price":3,"sizes":["6 л"],"kittenOk":true,"source":"wb"},{"id":"cat-s-choice-persik","brand":"Cat's choice","name":"Наполнитель для кошачьего туалета тофу, персик","type":"tofu","clumping":true,"price":3,"sizes":["6 л"],"kittenOk":true,"source":"wb"},{"id":"cat-s-choice-lavanda","brand":"Cat's choice","name":"Наполнитель для кошачьего туалета тофу, лаванда","type":"tofu","clumping":true,"price":3,"sizes":["6 л"],"kittenOk":true,"source":"wb"},{"id":"cat-s-choice-zelennyy-chay","brand":"Cat's choice","name":"Наполнитель для кошачьего туалета тофу, зелённый чай","type":"tofu","clumping":true,"price":3,"sizes":["6 л"],"kittenOk":true,"source":"wb"},{"id":"cat-step-arctic-blue","brand":"Cat Step","name":"Наполнитель силикагелевый Arctic Blue","type":"silica","clumping":false,"price":3,"sizes":["26,6 л"],"kittenOk":false,"source":"wb"},{"id":"for-cats-s-lavandoy-silica","brand":"FOR CATS","name":"Наполнитель для туалета с лавандой","type":"silica","clumping":false,"price":3,"sizes":["4 л"],"kittenOk":false,"source":"wb"},{"id":"for-cats-s-zelenym-chaem","brand":"FOR CATS","name":"Наполнитель для туалета с зеленым чаем","type":"silica","clumping":false,"price":3,"sizes":["4 л"],"kittenOk":false,"source":"wb"},{"id":"for-cats-s-bez-zapakha","brand":"FOR CATS","name":"Наполнитель для туалета с без запаха","type":"silica","clumping":false,"price":3,"sizes":["4 л"],"kittenOk":false,"source":"wb"},{"id":"murkel-tofu-zelenyy-chay","brand":"murkel","name":"Наполнитель TOFU «Зелёный чай» для кошек","type":"tofu","clumping":true,"price":3,"sizes":["6 л","12 л"],"kittenOk":true,"source":"wb"},{"id":"murkel-tofu-neytralnyy","brand":"murkel","name":"Наполнитель TOFU «Нейтральный» для кошек","type":"tofu","clumping":true,"price":3,"sizes":["6 л","12 л"],"kittenOk":true,"source":"wb"},{"id":"murkel-neytralnyy-bentonite","brand":"murkel","name":"Наполнитель бентонитовый «Нейтральный»","type":"bentonite","clumping":true,"price":1,"sizes":["5 л","10 л","20 л"],"kittenOk":true,"source":"wb"},{"id":"murkel-aloe-vera-bentonite","brand":"murkel","name":"Наполнитель бентонитовый «Алоэ вера» для кошек","type":"bentonite","clumping":true,"price":1,"sizes":["5 л","10 л","20 л"],"kittenOk":true,"source":"wb"},{"id":"murkel-lavanda-bentonite","brand":"murkel","name":"Наполнитель бентонитовый «Лаванда» для кошек","type":"bentonite","clumping":true,"price":1,"sizes":["5 л","10 л","20 л"],"kittenOk":true,"source":"wb"},{"id":"murkel-tofu-lavanda","brand":"murkel","name":"Наполнитель TOFU «Лаванда» для кошек","type":"tofu","clumping":true,"price":3,"sizes":["6 л","12 л"],"kittenOk":true,"source":"wb"},{"id":"murkel-tofu-persik","brand":"murkel","name":"Наполнитель TOFU «Персик» для кошек","type":"tofu","clumping":true,"price":3,"sizes":["6 л","12 л"],"kittenOk":true,"source":"wb"},{"id":"for-cats-s-aloe-vera","brand":"FOR CATS","name":"Наполнитель для туалета с алоэ вера","type":"silica","clumping":false,"price":3,"sizes":["4 л"],"kittenOk":false,"source":"wb"},{"id":"murkel-klubnika","brand":"murkel","name":"Наполнитель бентонитовый «Клубника» для кошек","type":"bentonite","clumping":true,"price":1,"sizes":["5 л"],"kittenOk":true,"source":"wb"},{"id":"cat-litter-lavanda","brand":"CAT LITTER (Borui)","name":"Наполнитель комкующийся бентонитовый (Лаванда)","type":"bentonite","clumping":true,"price":1,"sizes":["5 л","10 л"],"kittenOk":true,"source":"wb"},{"id":"cat-litter-yabloko","brand":"CAT LITTER (Borui)","name":"Наполнитель комкующийся бентонитовый (Яблоко)","type":"bentonite","clumping":true,"price":1,"sizes":["5 л","10 л"],"kittenOk":true,"source":"wb"},{"id":"cat-litter-limon","brand":"CAT LITTER (Borui)","name":"Наполнитель комкующийся бентонитовый (Лимон)","type":"bentonite","clumping":true,"price":1,"sizes":["5 л"],"kittenOk":true,"source":"wb"},{"id":"elegant-cat-zvezdnyy-pesok-bez-zapakha","brand":"Elegant Cat","name":"Наполнитель \"Звездный песок\", без запаха","type":"silica","clumping":false,"price":3,"sizes":["7,6 л"],"kittenOk":true,"source":"wb"},{"id":"for-cats-tofu-natural-bez-zapakha","brand":"FOR CATS","name":"Наполнитель Tofu Natural без запаха","type":"tofu","clumping":true,"price":3,"sizes":["6 л"],"kittenOk":true,"source":"wb"},{"id":"for-cats-tofu-natural-zelenogo-chaya","brand":"FOR CATS","name":"Наполнитель Tofu Natural с ароматом зеленого чая","type":"tofu","clumping":true,"price":3,"sizes":["6 л"],"kittenOk":true,"source":"wb"},{"id":"for-cats-tofu-natural-lavandy","brand":"FOR CATS","name":"Наполнитель Tofu Natural с ароматом лаванды","type":"tofu","clumping":true,"price":3,"sizes":["6 л"],"kittenOk":true,"source":"wb"},{"id":"cat-step-tofu-lavender","brand":"Cat Step","name":"Наполнитель комкующийся растительный Tofu Lavender","type":"tofu","clumping":true,"price":3,"sizes":["6 л","12 л"],"kittenOk":true,"source":"wb"},{"id":"for-cats-tofu-lavender-lavandy","brand":"FOR CATS","name":"Наполнитель Tofu Lavender с ароматом лаванды","type":"tofu","clumping":true,"price":3,"sizes":["6 л"],"kittenOk":true,"source":"wb"},{"id":"for-cats-tofu-lavender-s-zelenogo-chaya","brand":"FOR CATS","name":"Наполнитель Tofu Lavender с зеленого чая","type":"tofu","clumping":true,"price":3,"sizes":["6 л"],"kittenOk":true,"source":"wb"},{"id":"ro-cat-bez-zapakha","brand":"RO-CAT","name":"Наполнитель комкующийся для туалета кошек без запаха","type":"bentonite","clumping":true,"price":1,"sizes":["5 л","10 л"],"kittenOk":true,"source":"wb"},{"id":"ro-cat-detskoy-prisypki","brand":"RO-CAT","name":"Наполнитель комкующийся с ароматом детской присыпки","type":"bentonite","clumping":true,"price":1,"sizes":["5 л","10 л"],"kittenOk":true,"source":"wb"},{"id":"ro-cat-apelsina","brand":"RO-CAT","name":"Бентонитовый наполнитель с ароматом апельсина","type":"bentonite","clumping":true,"price":1,"sizes":["5 л","10 л"],"kittenOk":true,"source":"wb"},{"id":"ro-cat-marselskoe-mylo","brand":"RO-CAT","name":"Бентонитовый наполнитель с ароматом Марсельское мыло","type":"bentonite","clumping":true,"price":1,"sizes":["5 л","10 л"],"kittenOk":true,"source":"wb"},{"id":"murkel-neytralnyy-silica","brand":"murkel","name":"Наполнитель силикагелевый «Нейтральный»","type":"silica","clumping":false,"price":3,"sizes":["4 л"],"kittenOk":false,"source":"wb"},{"id":"murkel-aloe-vera-silica","brand":"murkel","name":"Наполнитель силикагелевый «Алоэ вера»","type":"silica","clumping":false,"price":3,"sizes":["4 л"],"kittenOk":false,"source":"wb"},{"id":"murkel-lavanda-silica","brand":"murkel","name":"Наполнитель силикагелевый «Лаванда» для кошек","type":"silica","clumping":false,"price":3,"sizes":["4 л"],"kittenOk":false,"source":"wb"},{"id":"murkel-skoshennaya-trava","brand":"murkel","name":"Наполнитель силикагелевый «Скошенная трава»","type":"silica","clumping":false,"price":3,"sizes":["4 л"],"kittenOk":false,"source":"wb"},{"id":"murkel-kofe","brand":"murkel","name":"Наполнитель бентонитовый «Кофе» для кошек","type":"bentonite","clumping":true,"price":1,"sizes":["10 л","20 л"],"kittenOk":true,"source":"wb"},{"id":"murkel-ugol","brand":"murkel","name":"Наполнитель бентонитовый «Уголь» для кошек","type":"bentonite","clumping":true,"price":1,"sizes":["5 л","10 л","20 л"],"kittenOk":true,"source":"wb"},{"id":"ro-cat-lavandy","brand":"RO-CAT","name":"Наполнитель комкующийся с ароматом лаванды","type":"bentonite","clumping":true,"price":1,"sizes":["5 л","10 л"],"kittenOk":true,"source":"wb"},{"id":"murkel-limon","brand":"murkel","name":"Наполнитель бентонитовый «Лимон» для кошек","type":"bentonite","clumping":true,"price":1,"sizes":["5 л"],"kittenOk":true,"source":"wb"},{"id":"murkel-roza","brand":"murkel","name":"Наполнитель бентонитовый «Роза» для кошек","type":"bentonite","clumping":true,"price":1,"sizes":["10 л"],"kittenOk":true,"source":"wb"},{"id":"murkel-yabloko","brand":"murkel","name":"Наполнитель бентонитовый «Яблоко» для кошек","type":"bentonite","clumping":true,"price":1,"sizes":["5 л"],"kittenOk":true,"source":"wb"},{"id":"cat-step-s-aktivirovannym-uglem","brand":"Cat Step","name":"Tofu Carbon с активированным углём","type":"tofu","clumping":true,"price":3,"sizes":["6 л","12 л"],"kittenOk":true,"source":"wb"},{"id":"cat-step-kofe","brand":"Cat Step","name":"Tofu Latte, аромат кофе","type":"tofu","clumping":true,"price":3,"sizes":["6 л"],"kittenOk":true,"source":"wb"},{"id":"benek","brand":"Benek","name":"Наполнитель для кошачьего туалета бентонитовый","type":"bentonite","clumping":true,"price":1,"sizes":["10 л"],"kittenOk":true,"source":"wb"},{"id":"murkel-persika","brand":"murkel","name":"Наполнитель соевый с ароматом персика","type":"tofu","clumping":true,"price":3,"sizes":["12 л"],"kittenOk":true,"source":"wb"},{"id":"murkel","brand":"murkel","name":"Наполнитель для кошачьего туалета бентонитовый","type":"bentonite","clumping":true,"price":1,"sizes":["20 л"],"kittenOk":true,"source":"wb"},{"id":"cat-s-choice","brand":"Cat's choice","name":"Наполнитель для кошачьего туалета тофу","type":"tofu","clumping":true,"price":3,"sizes":["6 л"],"kittenOk":true,"source":"wb"},{"id":"benek-zelenyy-chay","brand":"Benek","name":"Наполнитель древесный комкующийся, зелёный чай","type":"wood","clumping":true,"price":2,"sizes":["7 л"],"kittenOk":true,"source":"wb"},{"id":"benek-naturalnyy","brand":"Benek","name":"Наполнитель древесный комкующийся натуральный","type":"wood","clumping":true,"price":2,"sizes":["7 л"],"kittenOk":true,"source":"wb"},{"id":"benek-taezhnyy-les","brand":"Benek","name":"Наполнитель древесный комкующийся, таёжный лес","type":"wood","clumping":true,"price":2,"sizes":["7 л"],"kittenOk":true,"source":"wb"},{"id":"benek-tsitrus","brand":"Benek","name":"Наполнитель древесный комкующийся, цитрус","type":"wood","clumping":true,"price":2,"sizes":["7 л"],"kittenOk":true,"source":"wb"},{"id":"sima-drevesnyy","brand":"Сима","name":"Древесный впитывающий","type":"wood","clumping":false,"price":1,"sizes":["3 кг","7 кг","15 кг"],"kittenOk":true,"source":"manual"}]}</script>
+<!-- LITTER:END -->
+<!-- SCRIPTS:START -->
+<script>
+// Общее для всех анкет: контакты магазина, кнопки чатов, копирование текста, шаги анкеты.
+// Классический скрипт: в браузере функции глобальные, в Node (сборка) берутся через require.
+// Контакты записаны только здесь: блок «без скриптов» на страницах сборка делает из nojsChat().
+
+const CHAT = {
+  tg: 'https://t.me/zoomag_by',
+  viber: 'viber://chat?number=%2B375298559903',
+  phoneText: '+375 29 855-99-03',
+  phoneTel: 'tel:+375298559903',
+};
+
+// Кнопки чатов и номер для страницы без JavaScript: те же кнопки и подписи, что у chatButtons(doc, null),
+// только без общей обёртки <div> — блок встаёт прямо в #nojs.
+function nojsChat() {
+  return [
+    '<div class="actions">',
+    `  <a class="btn btn-tg" href="${CHAT.tg}" target="_blank" rel="noopener">Написать в Telegram</a>`,
+    `  <a class="btn btn-viber" href="${CHAT.viber}">Написать в Viber</a>`,
+    '</div>',
+    `<p class="muted phone">Viber и телефон: <a href="${CHAT.phoneTel}">${CHAT.phoneText}</a></p>`,
+  ].join('\n');
+}
+
+// Кнопки Telegram и Viber и номер текстом. С текстом подборки клик по кнопке сперва копирует его (onSend).
+function chatButtons(doc, text, onSend) {
+  const wrap = doc.createElement('div');
+  wrap.className = 'actions';
+  const mk = (cls, href, label) => {
+    const a = doc.createElement('a');
+    a.className = 'btn ' + cls;
+    a.href = href;
+    a.textContent = label;
+    if (href.startsWith('http')) { a.target = '_blank'; a.rel = 'noopener'; }
+    if (text && onSend) a.addEventListener('click', () => onSend(text));
+    wrap.appendChild(a);
+  };
+  mk('btn-tg', CHAT.tg, text ? 'Отправить в Telegram' : 'Написать в Telegram');
+  mk('btn-viber', CHAT.viber, text ? 'Отправить в Viber' : 'Написать в Viber');
+  // Номер текстом: на компьютере без Viber ссылка viber:// ничего не откроет.
+  const phone = doc.createElement('p');
+  phone.className = 'muted phone';
+  phone.append(doc.createTextNode('Viber и телефон: '));
+  const tel = doc.createElement('a');
+  tel.href = CHAT.phoneTel;
+  tel.textContent = CHAT.phoneText;
+  phone.appendChild(tel);
+  const box = doc.createElement('div');
+  box.append(wrap, phone);
+  return box;
+}
+
+// Блок «отправить продавцу»: кнопки чатов, подсказка о копировании и поле с текстом для ручного выделения.
+// Возвращает узлы по порядку; перед ними страница ставит свой заголовок, после — свои примечания.
+function sendBlock(doc, win, text) {
+  const ta = doc.createElement('textarea');
+  ta.id = 'message';
+  ta.readOnly = true;
+  ta.rows = 6;
+  ta.value = text;
+  const hint = doc.createElement('p');
+  hint.className = 'hint';
+  hint.id = 'copy-hint';
+  hint.hidden = true;
+  hint.setAttribute('role', 'status');
+  const label = doc.createElement('label');
+  label.className = 'msg-label';
+  label.textContent = 'Текст сообщения';
+  label.htmlFor = 'message';
+
+  // Текст в буфер: сначала синхронно через выделение (работает и с диска), потом Clipboard API.
+  const say = (copied) => {
+    hint.hidden = false;
+    hint.textContent = copied
+      ? 'Текст подборки скопирован. Вставьте его в чат и отправьте.'
+      : 'Скопируйте текст ниже и вставьте его в чат.';
+  };
+  function copy(t) {
+    ta.value = t;
+    ta.select();
+    let ok = false;
+    try { ok = doc.execCommand('copy'); } catch (e) { ok = false; }
+    say(ok);
+    if (!ok && win.navigator.clipboard) win.navigator.clipboard.writeText(t).then(() => say(true), () => say(false));
+  }
+  return [chatButtons(doc, text, copy), hint, label, ta];
+}
+
+// Анкета по шагам на адресах #step-<имя>, подборка на #result.
+// opts: form, progress, back — элементы; answers() — ответы из формы; steps(a) — имена шагов для ответов;
+//       answered[имя](a) — ответ на шаге есть; errors[имя] — текст ошибки (по умолчанию «Выберите вариант»);
+//       stopAfter(имя, a) — после шага сразу к подборке; canShowResult(a) — можно показать подборку,
+//       хотя не все шаги отвечены (стоп-ответы); showResult() — нарисовать подборку; onShowStep() — шаг показан.
+function initWizard(doc, win, opts) {
+  const { form, progress, back, answers, steps, answered } = opts;
+  const errors = opts.errors || {};
+  const stopAfter = opts.stopAfter || (() => false);
+  const canShowResult = opts.canShowResult || (() => false);
+  const stepOf = (h) => (h.match(/^#step-(\w+)$/) || [])[1];
+  const fieldset = (name) => form.querySelector(`fieldset[data-step="${name}"]`);
+  const first = () => steps(answers())[0];
+
+  function go(hash) { if (win.location.hash === hash) render(); else win.location.hash = hash; }
+  const restart = () => go(`#step-${first()}`);
+
+  function showStep(name) {
+    const list = steps(answers());
+    const i = list.indexOf(name);
+    form.querySelectorAll('fieldset[data-step]').forEach((f) => { f.hidden = f.dataset.step !== name; });
+    form.hidden = false;
+    progress.hidden = false;
+    progress.textContent = `Шаг ${i + 1} из ${list.length}`;
+    back.hidden = i === 0;
+    const fs = fieldset(name);
+    const err = fs.querySelector('.error');
+    if (err) err.textContent = '';
+    if (opts.onShowStep) opts.onShowStep(name);
+    fs.querySelector('h2').focus();
+  }
+
+  function next() {
+    const a = answers();
+    const list = steps(a);
+    const name = stepOf(win.location.hash) || list[0];
+    if (!answered[name](a)) {
+      const err = fieldset(name).querySelector('.error');
+      if (err) err.textContent = errors[name] || 'Выберите вариант';
+      return;
+    }
+    if (stopAfter(name, a)) return go('#result');
+    const i = list.indexOf(name);
+    go(i === list.length - 1 ? '#result' : `#step-${list[i + 1]}`);
+  }
+
+  function render() {
+    const h = win.location.hash;
+    const a = answers();
+    const list = steps(a);
+    if (h === '#result') {
+      // Подборку показываем, только когда на все шаги ответили (или сработал стоп-ответ).
+      if (list.some((s) => !answered[s](a)) && !canShowResult(a)) return win.location.replace(`#step-${list[0]}`);
+      form.hidden = true;
+      progress.hidden = true;
+      return opts.showResult();
+    }
+    const name = stepOf(h);
+    // Открыли на середине без ответов (обновление страницы, ссылка) — с первого шага.
+    if (!name || !list.includes(name) || list.slice(0, list.indexOf(name)).some((s) => !answered[s](a))) {
+      if (h !== `#step-${list[0]}`) return win.location.replace(`#step-${list[0]}`);
+    }
+    showStep(name && list.includes(name) ? name : list[0]);
+  }
+
+  // Ответ снимает ошибку на своём шаге.
+  form.addEventListener('change', (e) => {
+    const fs = e.target.closest('fieldset');
+    const err = fs && fs.querySelector('.error');
+    if (err) err.textContent = '';
+  });
+  form.addEventListener('submit', (e) => { e.preventDefault(); next(); });
+  back.addEventListener('click', () => win.history.back());
+  win.addEventListener('hashchange', render);
+
+  return {
+    restart,
+    // Запуск: форма с чистого листа, блок «без скриптов» прячется, анкета показывается.
+    start(app, nojs) {
+      app.hidden = false;
+      nojs.hidden = true;
+      form.reset();
+      render();
+    },
+  };
+}
+
+if (typeof module !== 'undefined') module.exports = { CHAT, nojsChat, chatButtons, sendBlock, initWizard };
+</script>
+<script>
+// Подбор наполнителя: чистые функции без работы со страницей, как picker.js у корма.
+// Единственная точка входа для проверки и повторного использования — pick(answers, data).
+//
+// answers: { pet: 'kitten'|'adult', current: 'unknown'|'none'|<тип из data.types> }
+//          (вид, основа, смыв и бюджет добавятся в #18; «устраивает или сменить» и причины — в #19)
+// data:    содержимое data/litter.json — { types: { <тип>: { label, natural, flushable } }, items: [...] }
+
+const LITTER_MAX = 3;
+const PET_LABEL = { kitten: 'котёнок', adult: 'взрослая кошка' };
+const CURRENT_LABEL = { unknown: 'сейчас: не знаю', none: 'лотка ещё нет' };
+const PRICE_LABEL = { 1: 'дешевле', 2: 'средне', 3: 'дороже' };
+
+// 2–3 товара так, чтобы выбор был настоящим: сначала по одному каждого типа, потом другие марки того же типа.
+// Если марок не хватает (кукуруза у нас только Benek), добираем другими линейками.
+function diverse(list) {
+  const out = [];
+  const take = (ok) => { for (const it of list) { if (out.length >= LITTER_MAX) return; if (!out.includes(it) && ok(it)) out.push(it); } };
+  take((it) => !out.some((o) => o.type === it.type));
+  take((it) => !out.some((o) => o.type === it.type && o.brand === it.brand));
+  take(() => true);
+  return out;
+}
+
+const knownType = (a, data) => (data.types[a.current] ? a.current : null);
+
+function pick(answers, data) {
+  const a = answers;
+  const known = knownType(a, data);
+  const typeOrder = Object.keys(data.types);
+  let list = data.items.slice();
+  // Котёнку силикагель не предлагаем, кроме разрешённого владельцем.
+  if (a.pet === 'kitten') list = list.filter((it) => it.kittenOk);
+  // Человек знает свой наполнитель — показываем этот вид у разных производителей (решение владельца 03.12.2026).
+  if (known) list = list.filter((it) => it.type === known);
+  // Порядок: типы — как в таблице типов владельца, внутри типа — как в каталоге.
+  list.sort((x, y) => typeOrder.indexOf(x.type) - typeOrder.indexOf(y.type));
+
+  const items = diverse(list).map((it) => ({
+    id: it.id,
+    brand: it.brand,
+    name: it.name,
+    type: it.type,
+    typeLabel: data.types[it.type].label,
+    clumping: it.clumping,
+    sizes: it.sizes,
+    price: it.price,
+    priceLabel: PRICE_LABEL[it.price],
+  }));
+  const types = [...new Set(items.map((it) => it.typeLabel))];
+  const brands = [...new Set(items.map((it) => it.brand))];
+
+  const why = [];
+  if (known && a.pet === 'kitten' && known === 'silica') {
+    why.push('Котёнку из силикагеля подходит только мелкий «Звёздный песок».');
+  } else if (known) {
+    const label = data.types[known].label;
+    why.push(brands.length > 1
+      ? `Вы берёте ${label} — показываем его у разных производителей.`
+      : `${label[0].toUpperCase() + label.slice(1)} у нас только от ${brands[0]} — показываем разные линейки.`);
+  } else {
+    why.push(a.current === 'none' ? 'Лотка ещё нет — показываем разные виды, чтобы было из чего выбрать.' : 'Нынешний наполнитель неизвестен — показываем разные виды.');
+    if (a.pet === 'kitten') why.push('Котёнку не предлагаем силикагель, кроме мелкого «Звёздного песка».');
+  }
+
+  return {
+    items,
+    types,
+    why: why.join(' '),
+    summary: summary(a, data),
+    empty: items.length ? null : 'По таким ответам готового варианта нет — напишите нам, подберём вручную.',
+  };
+}
+
+// Ответы одной строкой: для карточки над подборкой и для продавца.
+function summary(a, data) {
+  const known = knownType(a, data);
+  return [PET_LABEL[a.pet], known ? `сейчас: ${data.types[known].label}` : CURRENT_LABEL[a.current]].filter(Boolean).join('; ');
+}
+
+const sizesText = (sizes) => sizes.length ? sizes.join(' / ') : 'фасовку уточнит продавец';
+
+function message(a, result) {
+  const lines = ['Здравствуйте! Подбор наполнителя на сайте:', result.summary + '.'];
+  if (result.items.length) {
+    lines.push('Варианты: ' + result.items.map((it, i) => `${i + 1}) ${it.brand} ${it.name} (${it.typeLabel}, ${sizesText(it.sizes)})`).join('; '));
+    lines.push('Подскажите цену.');
+  } else {
+    lines.push('Готового варианта не нашлось, подберите, пожалуйста.');
+  }
+  return lines.join('\n');
+}
+
+if (typeof module !== 'undefined') module.exports = { pick, summary, message, sizesText };
+</script>
+<script>
+// Страница подбора наполнителя: вопросы анкеты, подборка, отправка продавцу.
+// Классический скрипт: pick, message, sizesText — из litter-picker.js, шаги и кнопки чатов — из wizard.js.
+// Ответы живут только в форме на странице: после обновления анкета начинается заново.
+
+function initLitterApp(doc, win, data) {
+  const app = doc.getElementById('app');
+  const form = doc.getElementById('quiz');
+  const result = doc.getElementById('result');
+  const live = doc.getElementById('live');
+  const $ = (sel, el = doc) => el.querySelector(sel);
+  const radio = (name) => { const r = $(`input[name="${name}"]:checked`, form); return r ? r.value : null; };
+  const el = (tag, cls, text) => { const e = doc.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+  // «Ещё нет лотка» — только для котёнка: у взрослой кошки лоток уже есть (решение владельца 03.12.2026).
+  const noneAllowed = (pet) => pet !== 'adult';
+  function answers() {
+    const pet = radio('pet');
+    const current = radio('current');
+    return { pet, current: current === 'none' && !noneAllowed(pet) ? null : current };
+  }
+  const steps = () => ['pet', 'current'];
+  const answered = { pet: (a) => !!a.pet, current: (a) => !!a.current };
+
+  function showResult() {
+    const a = answers();
+    const res = pick(a, data);
+    result.hidden = false;
+    result.textContent = '';
+
+    const h = el('h2', null, res.items.length ? `Вам подойдёт: ${res.types.join(', ')}` : 'Подберём вместе');
+    h.tabIndex = -1;
+    const sum = el('div', 'card summary');
+    sum.append(el('p', null, res.summary));
+    const edit = el('button', 'link-btn', 'Изменить');
+    edit.type = 'button';
+    edit.addEventListener('click', () => wizard.restart());
+    sum.append(edit);
+    result.append(h, sum);
+
+    if (res.items.length) {
+      result.append(el('p', 'note', res.why));
+      const ol = el('ol', 'picks');
+      for (const it of res.items) {
+        const li = el('li', 'card pick');
+        li.append(el('h3', null, `${it.brand} — ${it.name}`));
+        li.append(el('p', 'meta', [it.typeLabel, it.clumping ? 'комкующийся' : 'впитывающий', sizesText(it.sizes)].join(' · ')));
+        const price = el('p', 'price');
+        const signs = el('span', null, '₽'.repeat(it.price));
+        signs.setAttribute('aria-hidden', 'true');
+        price.append(signs, el('span', 'visually-hidden', `Цена: ${it.priceLabel}`));
+        li.append(price);
+        ol.append(li);
+      }
+      result.append(ol);
+    } else {
+      result.append(el('p', 'note', res.empty));
+    }
+
+    result.append(el('h3', null, res.items.length ? 'Отправить подборку продавцу' : 'Написать нам'));
+    result.append(...sendBlock(doc, win, message(a, res)), el('p', 'muted', 'Цену и наличие подтвердит продавец в чате.'), backToStart());
+    h.focus();
+    live.textContent = res.items.length ? `Подобрано наполнителей: ${res.items.length}` : res.empty;
+  }
+
+  function backToStart() {
+    const b = el('button', 'link-btn', 'Пройти анкету заново');
+    b.type = 'button';
+    b.addEventListener('click', () => { form.reset(); wizard.restart(); });
+    return b;
+  }
+
+  const wizard = initWizard(doc, win, {
+    form,
+    progress: doc.getElementById('progress'),
+    back: $('#back'),
+    answers,
+    steps,
+    answered,
+    showResult,
+    onShowStep: (name) => {
+      result.hidden = true;
+      if (name === 'current') {
+        const none = $('#opt-none', form);
+        none.hidden = !noneAllowed(radio('pet'));
+        if (none.hidden) $('input', none).checked = false;
+      }
+    },
+  });
+  wizard.start(app, doc.getElementById('nojs'));
+}
+
+if (typeof document !== 'undefined') {
+  initLitterApp(document, window, JSON.parse(document.getElementById('litter-data').textContent));
+}
+</script>
+<!-- SCRIPTS:END -->
+</body>
+</html>

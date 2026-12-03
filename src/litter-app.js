@@ -1,0 +1,94 @@
+// Страница подбора наполнителя: вопросы анкеты, подборка, отправка продавцу.
+// Классический скрипт: pick, message, sizesText — из litter-picker.js, шаги и кнопки чатов — из wizard.js.
+// Ответы живут только в форме на странице: после обновления анкета начинается заново.
+
+function initLitterApp(doc, win, data) {
+  const app = doc.getElementById('app');
+  const form = doc.getElementById('quiz');
+  const result = doc.getElementById('result');
+  const live = doc.getElementById('live');
+  const $ = (sel, el = doc) => el.querySelector(sel);
+  const radio = (name) => { const r = $(`input[name="${name}"]:checked`, form); return r ? r.value : null; };
+  const el = (tag, cls, text) => { const e = doc.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+  // «Ещё нет лотка» — только для котёнка: у взрослой кошки лоток уже есть (решение владельца 03.12.2026).
+  const noneAllowed = (pet) => pet !== 'adult';
+  function answers() {
+    const pet = radio('pet');
+    const current = radio('current');
+    return { pet, current: current === 'none' && !noneAllowed(pet) ? null : current };
+  }
+  const steps = () => ['pet', 'current'];
+  const answered = { pet: (a) => !!a.pet, current: (a) => !!a.current };
+
+  function showResult() {
+    const a = answers();
+    const res = pick(a, data);
+    result.hidden = false;
+    result.textContent = '';
+
+    const h = el('h2', null, res.items.length ? `Вам подойдёт: ${res.types.join(', ')}` : 'Подберём вместе');
+    h.tabIndex = -1;
+    const sum = el('div', 'card summary');
+    sum.append(el('p', null, res.summary));
+    const edit = el('button', 'link-btn', 'Изменить');
+    edit.type = 'button';
+    edit.addEventListener('click', () => wizard.restart());
+    sum.append(edit);
+    result.append(h, sum);
+
+    if (res.items.length) {
+      result.append(el('p', 'note', res.why));
+      const ol = el('ol', 'picks');
+      for (const it of res.items) {
+        const li = el('li', 'card pick');
+        li.append(el('h3', null, `${it.brand} — ${it.name}`));
+        li.append(el('p', 'meta', [it.typeLabel, it.clumping ? 'комкующийся' : 'впитывающий', sizesText(it.sizes)].join(' · ')));
+        const price = el('p', 'price');
+        const signs = el('span', null, '₽'.repeat(it.price));
+        signs.setAttribute('aria-hidden', 'true');
+        price.append(signs, el('span', 'visually-hidden', `Цена: ${it.priceLabel}`));
+        li.append(price);
+        ol.append(li);
+      }
+      result.append(ol);
+    } else {
+      result.append(el('p', 'note', res.empty));
+    }
+
+    result.append(el('h3', null, res.items.length ? 'Отправить подборку продавцу' : 'Написать нам'));
+    result.append(...sendBlock(doc, win, message(a, res)), el('p', 'muted', 'Цену и наличие подтвердит продавец в чате.'), backToStart());
+    h.focus();
+    live.textContent = res.items.length ? `Подобрано наполнителей: ${res.items.length}` : res.empty;
+  }
+
+  function backToStart() {
+    const b = el('button', 'link-btn', 'Пройти анкету заново');
+    b.type = 'button';
+    b.addEventListener('click', () => { form.reset(); wizard.restart(); });
+    return b;
+  }
+
+  const wizard = initWizard(doc, win, {
+    form,
+    progress: doc.getElementById('progress'),
+    back: $('#back'),
+    answers,
+    steps,
+    answered,
+    showResult,
+    onShowStep: (name) => {
+      result.hidden = true;
+      if (name === 'current') {
+        const none = $('#opt-none', form);
+        none.hidden = !noneAllowed(radio('pet'));
+        if (none.hidden) $('input', none).checked = false;
+      }
+    },
+  });
+  wizard.start(app, doc.getElementById('nojs'));
+}
+
+if (typeof document !== 'undefined') {
+  initLitterApp(document, window, JSON.parse(document.getElementById('litter-data').textContent));
+}

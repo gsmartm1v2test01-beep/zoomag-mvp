@@ -109,6 +109,117 @@ check('контакты магазина записаны только в общ
   }
 });
 
+// --- 4. Каталог наполнителей (#17): собранный data/litter.json ---
+const litter = existsSync(join(root, 'data/litter.json')) ? readJson('data/litter.json') : { types: {}, items: [] };
+check('наполнители: у каждого товара тип из пяти допустимых, фасовки и цена', () => {
+  assert(litter.items.length > 0, 'каталог наполнителей пуст: node tools/build-litter.mjs <xlsx>');
+  for (const i of litter.items) {
+    assert(['bentonite', 'tofu', 'corn', 'wood', 'silica'].includes(i.type), `${i.id}: тип ${i.type}`);
+    assert(i.sizes.length > 0, `${i.id}: нет фасовок`);
+    assert([1, 2, 3].includes(i.price), `${i.id}: цена ${i.price}`);
+  }
+  assert(new Set(litter.items.map((i) => i.id)).size === litter.items.length, 'id повторяются');
+});
+check('наполнители: нет исключённых марок, бумажного, для грызунов и нейтрализаторов', () => {
+  for (const i of litter.items) {
+    assert(!/pi-pi|almo|felin|vitapol|sunflower|^borui$/i.test(i.brand), `${i.id}: марку ${i.brand} не берём`);
+    assert(!/бумажн|грызун|нейтрализатор/i.test(i.name), `${i.id}: ${i.name}`);
+  }
+});
+check('наполнители: Сима на месте — древесный, впитывающий, ₽, 3, 7 и 15 кг', () => {
+  const s = litter.items.find((i) => i.brand === 'Сима');
+  assert(s, 'Симы нет');
+  assert(s.type === 'wood' && s.clumping === false && s.price === 1, `Сима: ${JSON.stringify(s)}`);
+  assert(['3 кг', '7 кг', '15 кг'].every((x) => s.sizes.includes(x)), `Сима: фасовки ${s.sizes}`);
+});
+check('наполнители: древесный Benek (Super Pinio) — wood, комкующийся, ₽₽', () => {
+  const p = litter.items.filter((i) => i.brand === 'Benek' && i.type === 'wood');
+  assert(p.length > 0, 'нет древесного Benek');
+  for (const i of p) assert(i.clumping === true && i.price === 2, `${i.id}: ${JSON.stringify(i)}`);
+});
+check('наполнители: силикагель котятам только «Звёздный песок»', () => {
+  const ok = litter.items.filter((i) => i.type === 'silica' && i.kittenOk);
+  assert(ok.length === 1 && ok[0].brand === 'Elegant Cat' && /Звезд|Звёзд/.test(ok[0].name), `разрешены котятам: ${ok.map((i) => i.id)}`);
+  assert(litter.items.filter((i) => i.type !== 'silica').every((i) => i.kittenOk), 'несиликагель должен быть разрешён котятам');
+});
+check('наполнители: фасовки одной линейки объединены', () => {
+  const tofu = litter.items.find((i) => i.brand === 'Cat Step' && /Tofu Original/.test(i.name));
+  assert(tofu && tofu.sizes.join(' / ') === '6 л / 12 л', `Cat Step Tofu Original: ${tofu && tofu.sizes}`);
+  const mb = litter.items.find((i) => i.brand === 'murkel' && /бентонитовый «Нейтральный»/.test(i.name));
+  assert(mb && mb.sizes.join(' / ') === '5 л / 10 л / 20 л', `murkel бентонит «Нейтральный»: ${mb && mb.sizes}`);
+});
+check('наполнители: впитывающий бентонит FOR CATS — впитывающий', () => {
+  const f = litter.items.find((i) => i.brand === 'FOR CATS' && i.type === 'bentonite' && /впитывающ/i.test(i.name));
+  assert(f && f.clumping === false, `FOR CATS впитывающий: ${JSON.stringify(f)}`);
+});
+
+// --- 5. Подбор наполнителя (#17): «ответы анкеты → подборка» через src/litter-picker.js на настоящем каталоге ---
+const LP = existsSync(join(root, 'src/litter-picker.js')) ? require('../src/litter-picker.js') : {};
+const PETS = ['kitten', 'adult'], CURRENT = ['unknown', 'none'];
+const onlyType = (t) => ({ ...litter, items: litter.items.filter((i) => i.type === t) });
+check('подбор наполнителя: 2–3 товара разных типов или марок на любых ответах', () => {
+  for (const pet of PETS) for (const current of CURRENT) {
+    const r = LP.pick({ pet, current }, litter);
+    assert(r.items.length >= 2 && r.items.length <= 3, `${pet}/${current}: ${r.items.length} товаров`);
+    r.items.forEach((a, i) => r.items.slice(i + 1).forEach((b) => assert(a.type !== b.type || a.brand !== b.brand, `${pet}/${current}: ${a.id} и ${b.id} одного типа и марки`)));
+  }
+});
+// Владелец 03.12.2026: человек знает свой наполнитель — показываем этот вид у разных производителей.
+check('подбор наполнителя: знаю свой вид — только он, у разных производителей', () => {
+  for (const t of ['bentonite', 'tofu', 'corn', 'wood', 'silica']) {
+    const r = LP.pick({ pet: 'adult', current: t }, litter);
+    assert(r.items.length >= 2 && r.items.length <= 3, `${t}: ${r.items.length} товаров`);
+    assert(r.items.every((i) => i.type === t), `${t}: ${r.items.map((i) => i.id)}`);
+    const brands = new Set(litter.items.filter((i) => i.type === t).map((i) => i.brand)).size;
+    assert(new Set(r.items.map((i) => i.brand)).size === Math.min(brands, r.items.length), `${t}: марки ${r.items.map((i) => i.brand)}`);
+    assert(new Set(r.items.map((i) => i.id)).size === r.items.length, `${t}: повтор товара`);
+  }
+  const wood = LP.pick({ pet: 'adult', current: 'wood' }, litter).items.map((i) => i.brand);
+  assert(wood.includes('Сима') && wood.includes('Benek'), `древесный — и Сима, и Benek: ${wood}`);
+  assert(/сейчас: бентонит/.test(LP.summary({ pet: 'adult', current: 'bentonite' }, litter)), 'в ответах нет «сейчас: бентонит»');
+});
+check('подбор наполнителя: котёнку, который знает силикагель, — только «Звёздный песок»', () => {
+  const r = LP.pick({ pet: 'kitten', current: 'silica' }, litter);
+  assert(r.items.length === 1 && r.items[0].brand === 'Elegant Cat', `котёнок/силикагель: ${r.items.map((i) => i.id)}`);
+});
+check('подбор наполнителя: среди одного типа — разные марки', () => {
+  const r = LP.pick({ pet: 'adult', current: 'none' }, onlyType('silica'));
+  assert(r.items.length === 3, `силикагель взрослой кошке: ${r.items.length}`);
+  assert(new Set(r.items.map((i) => i.brand)).size === 3, `марки: ${r.items.map((i) => i.brand)}`);
+});
+check('подбор наполнителя: котёнку силикагель только «Звёздный песок»', () => {
+  for (const current of CURRENT) {
+    const all = LP.pick({ pet: 'kitten', current }, litter);
+    assert(all.items.every((i) => i.type !== 'silica' || i.brand === 'Elegant Cat'), `котёнок/${current}: ${all.items.map((i) => i.id)}`);
+    const silica = LP.pick({ pet: 'kitten', current }, onlyType('silica'));
+    assert(silica.items.length === 1 && silica.items[0].brand === 'Elegant Cat', `котёнок, только силикагель: ${silica.items.map((i) => i.id)}`);
+  }
+});
+check('подбор наполнителя: ничего не подошло — «подберём вручную», а не пустая страница', () => {
+  const data = { ...litter, items: litter.items.filter((i) => i.type === 'silica' && i.brand !== 'Elegant Cat') };
+  const r = LP.pick({ pet: 'kitten', current: 'none' }, data);
+  assert(r.items.length === 0 && r.empty && /подберём вручную/.test(r.empty), `пустая выдача: ${JSON.stringify(r)}`);
+});
+check('подбор наполнителя: «Вам подойдёт» — типы показанных товаров, есть «почему»', () => {
+  const r = LP.pick({ pet: 'adult', current: 'none' }, litter);
+  const labels = r.items.map((i) => litter.types[i.type].label);
+  assert(labels.every((l) => r.types.includes(l)) && r.types.length === new Set(labels).size, `типы: ${r.types} / ${labels}`);
+  assert(r.why && r.why.length > 10, `почему: ${r.why}`);
+});
+check('подбор наполнителя: текст для чата — ответы и все показанные товары', () => {
+  const a = { pet: 'kitten', current: 'none' };
+  const r = LP.pick(a, litter);
+  const m = LP.message(a, r);
+  assert(/котёнок/.test(m) && /лотка ещё нет/.test(m), `ответы: ${m}`);
+  for (const i of r.items) assert(m.includes(i.name), `нет ${i.name} в тексте`);
+  assert(!/₽|руб/.test(m), 'в тексте рубли');
+  const b = { pet: 'adult', current: 'unknown' };
+  const mb = LP.message(b, LP.pick(b, litter));
+  assert(/взрослая кошка/.test(mb) && /сейчас: не знаю/.test(mb), `взрослая / не знаю: ${mb}`);
+  const c = { pet: 'adult', current: 'tofu' };
+  assert(/сейчас: тофу/.test(LP.message(c, LP.pick(c, litter))), 'взрослая / тофу');
+});
+
 // --- 3. Нормы и калькулятор: копии в shared/ совпадают с лендингом ---
 const landing = process.env.ZOOMAG_LANDING ? resolve(process.env.ZOOMAG_LANDING) : defaultLanding;
 if (!existsSync(join(landing, 'data/norms.json'))) {
