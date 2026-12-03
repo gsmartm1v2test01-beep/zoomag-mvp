@@ -4,6 +4,8 @@
 
 const TG_URL = 'https://t.me/zoomag_by';
 const VIBER_URL = 'viber://chat?number=%2B375298559903';
+const PHONE_TEXT = '+375 29 855-99-03';
+const PHONE_TEL = 'tel:+375298559903';
 
 function initApp(doc, win, data) {
   const app = doc.getElementById('app');
@@ -107,7 +109,17 @@ function initApp(doc, win, data) {
     };
     mk('btn-tg', TG_URL, text ? 'Отправить в Telegram' : 'Написать в Telegram');
     mk('btn-viber', VIBER_URL, text ? 'Отправить в Viber' : 'Написать в Viber');
-    return wrap;
+    // Номер текстом: на компьютере без Viber ссылка viber:// ничего не откроет.
+    const phone = doc.createElement('p');
+    phone.className = 'muted phone';
+    phone.append(doc.createTextNode('Viber и телефон: '));
+    const tel = doc.createElement('a');
+    tel.href = PHONE_TEL;
+    tel.textContent = PHONE_TEXT;
+    phone.appendChild(tel);
+    const box = doc.createElement('div');
+    box.append(wrap, phone);
+    return box;
   }
 
   // Текст в буфер: сначала синхронно через выделение (работает и с диска), потом Clipboard API.

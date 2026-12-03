@@ -56,6 +56,14 @@ check('index.html собран из текущих исходников', () => 
   assert(builtNow() === render(), 'index.html устарел: node tools/build.mjs');
 });
 
+// Тикет #10: рядом с кнопками чатов — номер телефона текстом (на компьютере без Viber ссылка viber:// не откроется).
+check('номер телефона текстом рядом с кнопками чатов', () => {
+  const page = builtNow();
+  const nojs = page.slice(page.indexOf('<div id="nojs">'), page.indexOf('<div id="app"'));
+  assert(nojs.includes('+375 29 855-99-03'), 'в запасном блоке без скриптов нет номера');
+  assert(/function chatButtons[\s\S]*?PHONE_TEXT[\s\S]*?\n  \}/.test(page), 'chatButtons не выводит номер');
+});
+
 // --- 3. Нормы и калькулятор: копии в shared/ совпадают с лендингом ---
 const landing = process.env.ZOOMAG_LANDING ? resolve(process.env.ZOOMAG_LANDING) : defaultLanding;
 if (!existsSync(join(landing, 'data/norms.json'))) {
