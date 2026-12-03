@@ -1,0 +1,7 @@
+{
+ "note": "Корм норм → его карточки в таблице классов, когда название на WB другое. Значение — регулярное выражение по наименованию карточки той же марки. Добавлять только то, в чём уверен владелец.",
+ "aliases": {
+  "royal-canin-hair-skin-care": "Hair Skin Care",
+  "nature-s-protection-urinary-formula-s": "Urinary Formula S"
+ }
+}

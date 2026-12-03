@@ -1,4 +1,534 @@
 {
- "note": "Классы марок и линеек ТОЛЬКО со слов владельца. Пока пусто: ждём список (вопрос 1 в карточке #1). Формат записи: {\"brand\": \"Monge\", \"class\": \"superpremium\"} на всю марку или с \"nameMatch\": \"регулярное выражение по названию\" для линейки; можно добавить \"species\": \"cat\" или \"dog\". Классы: premium, superpremium, holistic.",
- "classes": []
+ "note": "Собирается tools/import-classes.mjs из таблицы владельца, руками не править. Нет корма здесь — нет его в каталоге.",
+ "source": "Корма WB по брендам и классам.xlsx",
+ "foods": {
+  "almo-nature-dlya-sobak-krupnyh-porod-s-yagnenkom": {
+   "class": "holistic",
+   "label": "Холистик",
+   "basis": "В названии и описании нет указания",
+   "wb": [
+    "Сухой корм для собак крупных пород с ягненком, 12 кг"
+   ]
+  },
+  "award-dlya-koshek-krupnyh-porod-iz-govyadiny": {
+   "class": "superpremium",
+   "label": "Суперпремиум",
+   "basis": "В названии и описании нет указания",
+   "wb": [
+    "Сухой корм для кошек крупных пород из говядины, 1.5кг.",
+    "Сухой корм для кошек крупных пород из говядины, 10кг.",
+    "Сухой корм для кошек крупных пород из говядины, 400гр."
+   ]
+  },
+  "award-dlya-koshek-hairball-indoor-iz-utki": {
+   "class": "superpremium",
+   "label": "Суперпремиум",
+   "basis": "В названии и описании нет указания",
+   "wb": [
+    "Сухой корм для кошек Hairball & Indoor из утки, 1.5кг.",
+    "Сухой корм для кошек Hairball & Indoor из утки, 10кг.",
+    "Сухой корм для кошек Hairball & Indoor из утки, 400гр."
+   ]
+  },
+  "award-dlya-koshek-sterilized-s-beloy-ryboy": {
+   "class": "superpremium",
+   "label": "Суперпремиум",
+   "basis": "В названии и описании нет указания",
+   "wb": [
+    "Сухой корм для кошек Sterilized с белой рыбой,1.5кг.",
+    "Сухой корм для кошек Sterilized с белой рыбой,10кг.",
+    "Сухой корм для кошек Sterilized с белой рыбой,400гр."
+   ]
+  },
+  "award-dlya-koshek-urinary-iz-kuritsy": {
+   "class": "superpremium",
+   "label": "Суперпремиум",
+   "basis": "В названии и описании нет указания",
+   "wb": [
+    "Сухой корм для кошек Urinary из курицы, 1.5кг.",
+    "Сухой корм для кошек Urinary из курицы, 10кг.",
+    "Сухой корм для кошек Urinary из курицы, 400гр."
+   ]
+  },
+  "award-adult-dlya-sobak-s-yagnenkom": {
+   "class": "superpremium",
+   "label": "Суперпремиум",
+   "basis": "В названии и описании нет указания",
+   "wb": [
+    "Cухой корм Adult для собак с Ягнёнком, 12кг.",
+    "Cухой корм Adult для собак с Ягнёнком, 2кг."
+   ]
+  },
+  "bon-appetit-gourmand-cat-s-lososem-kuritsey-i-risom": {
+   "class": "superpremium",
+   "label": "Суперпремиум",
+   "basis": "В названии и описании нет указания",
+   "wb": [
+    "Сухой корм Gourmand Cat с лососем, курицей и рисом 1.5кг.",
+    "Сухой корм Gourmand Cat с лососем, курицей и рисом 12кг.",
+    "Сухой корм Gourmand Cat с лососем, курицей и рисом 400гр."
+   ]
+  },
+  "bon-appetit-sterilized-cat-s-lososem-kuritsey-i-risom": {
+   "class": "superpremium",
+   "label": "Суперпремиум",
+   "basis": "В названии и описании нет указания",
+   "wb": [
+    "Сухой корм Sterilized Cat с лососем, курицей и рисом 12кг.",
+    "Сухой корм Sterilized Cat с лососем, курицей и рисом 2кг."
+   ]
+  },
+  "bon-appetit-urinary-cat-s-lososem-kuritsey-i-risom": {
+   "class": "superpremium",
+   "label": "Суперпремиум",
+   "basis": "В названии и описании нет указания",
+   "wb": [
+    "Сухой корм Urinary Cat с лососем, курицей и рисом 1.5кг.",
+    "Сухой корм Urinary Cat с лососем, курицей и рисом 12кг.",
+    "Сухой корм Urinary Cat с лососем, курицей и рисом 400гр."
+   ]
+  },
+  "brit-care-cat-anti-hairbal-s-beloy-ryboy": {
+   "class": "superpremium",
+   "label": "Суперпремиум",
+   "basis": "Явное указание · описание",
+   "wb": [
+    "Сухой корм Cat Anti-Hairbal с белой рыбой, 1,5кг.",
+    "Сухой корм Cat Anti-Hairbal с белой рыбой, 400гр.",
+    "Сухой корм Cat Anti-Hairbal с белой рыбой, 7кг."
+   ]
+  },
+  "brit-care-cat-delicitus-s-indeykoy-i-utkoy": {
+   "class": "superpremium",
+   "label": "Суперпремиум",
+   "basis": "В названии и описании нет указания",
+   "wb": [
+    "Сухой корм Cat Delicitus с индейкой и уткой, 1,5кг.",
+    "Сухой корм Cat Delicitus с индейкой и уткой, 400гр."
+   ]
+  },
+  "brit-care-cat-indoor-stool-s-indeykoy-i-lososem": {
+   "class": "superpremium",
+   "label": "Суперпремиум",
+   "basis": "В названии и описании нет указания",
+   "wb": [
+    "Сухой корм Cat Indoor stool с индейкой и лососем, 1,5кг."
+   ]
+  },
+  "brit-care-cat-sensitive-s-indeykoy-i-yagnenkom": {
+   "class": "superpremium",
+   "label": "Суперпремиум",
+   "basis": "Явное указание · описание",
+   "wb": [
+    "Сухой корм Cat Sensitive с индейкой и ягнёнком, 1.5кг.",
+    "Сухой корм Cat Sensitive с индейкой и ягнёнком, 400гр.",
+    "Сухой корм Cat Sensitive с индейкой и ягнёнком, 7кг."
+   ]
+  },
+  "brit-care-cat-sterilised-s-morskoy-ryboy-i-indeykoy": {
+   "class": "superpremium",
+   "label": "Суперпремиум",
+   "basis": "Явное указание · описание",
+   "wb": [
+    "Сухой корм Cat Sterilised с морской рыбой и индейкой, 1.5кг.",
+    "Сухой корм Cat Sterilised с морской рыбой и индейкой, 400гр."
+   ]
+  },
+  "brit-care-cat-sterilised-metabolic-s-indeykoy": {
+   "class": "superpremium",
+   "label": "Суперпремиум",
+   "basis": "Явное указание · описание",
+   "wb": [
+    "Сухой корм Cat Sterilised Metabolic с индейкой, 1.5кг.",
+    "Сухой корм Cat Sterilised Metabolic с индейкой, 400гр.",
+    "Сухой корм Cat Sterilised Metabolic с индейкой, 7кг."
+   ]
+  },
+  "brit-care-cat-sterilised-urinary-s-indeykoy-i-utkoy": {
+   "class": "superpremium",
+   "label": "Суперпремиум",
+   "basis": "В названии и описании нет указания",
+   "wb": [
+    "Сухой корм Cat Sterilised Urinary с индейкой и уткой, 1.5кг.",
+    "Сухой корм Cat Sterilised Urinary с индейкой и уткой, 400гр.",
+    "Сухой корм Cat Sterilised Urinary с индейкой и уткой, 7кг."
+   ]
+  },
+  "brit-premium-dlya-koshek-adult-chicken-s-kuritsey": {
+   "class": "premium",
+   "label": "Премиум",
+   "basis": "Явное указание · описание",
+   "wb": [
+    "Сухой корм для кошек Adult Chicken с курицей, 2кг.",
+    "Сухой корм для кошек Adult Chicken с курицей, 400гр.",
+    "Сухой корм для кошек Adult Chicken с курицей, 8кг."
+   ]
+  },
+  "brit-premium-dlya-koshek-adult-salmon-s-lososem": {
+   "class": "premium",
+   "label": "Премиум",
+   "basis": "Явное указание · описание",
+   "wb": [
+    "Сухой корм для кошек Adult Salmon с лососем, 2кг.",
+    "Сухой корм для кошек Adult Salmon с лососем, 400гр.",
+    "Сухой корм для кошек Adult Salmon с лососем, 8кг."
+   ]
+  },
+  "brit-premium-dlya-koshek-sensitive-s-yagnenkom-i-indeykoy": {
+   "class": "premium",
+   "label": "Премиум",
+   "basis": "Явное указание · описание",
+   "wb": [
+    "Сухой корм для кошек Sensitive с ягненком и индейкой, 2кг.",
+    "Сухой корм для кошек Sensitive с ягненком и индейкой, 400гр."
+   ]
+  },
+  "brit-premium-dlya-sterilizovannyh-koshek-s-kuritsey": {
+   "class": "premium",
+   "label": "Премиум",
+   "basis": "Явное указание · описание",
+   "wb": [
+    "Сухой корм для стерилизованных кошек с курицей, 2кг.",
+    "Сухой корм для стерилизованных кошек с курицей, 400гр.",
+    "Сухой корм для стерилизованных кошек с курицей, 8кг."
+   ]
+  },
+  "brit-premium-s-indeykoy-yagnenkom-dlya-sobak-melkih-porod": {
+   "class": "premium",
+   "label": "Премиум",
+   "basis": "Явное указание · описание",
+   "wb": [
+    "Сухой корм с индейкой, ягнёнком для собак мелких пород, 3 кг"
+   ]
+  },
+  "brit-premium-cat-sterilised-duck-chicken-s-utkoy": {
+   "class": "premium",
+   "label": "Премиум",
+   "basis": "Бренд и описание расходятся",
+   "wb": [
+    "Сухой корм Cat Sterilised Duck&Chicken с уткой, 2кг.",
+    "Сухой корм Cat Sterilised Duck&Chicken с уткой, 8кг."
+   ]
+  },
+  "brit-premium-cat-sterilized-s-lososem-i-kuritsey": {
+   "class": "premium",
+   "label": "Премиум",
+   "basis": "Бренд и описание расходятся",
+   "wb": [
+    "Сухой корм Cat Sterilized с лососем и курицей, 2кг.",
+    "Сухой корм Cat Sterilized с лососем и курицей, 400гр.",
+    "Сухой корм Cat Sterilized с лососем и курицей, 8кг."
+   ]
+  },
+  "gemon-dlya-sterilizovannyh-koshek-s-govyadinoy": {
+   "class": "premium",
+   "label": "Премиум",
+   "basis": "В названии и описании нет указания",
+   "wb": [
+    "Сухой корм для стерилизованных кошек с говядиной, 2 кг"
+   ]
+  },
+  "gosbi-exclusive-dlya-koshek-s-kuritsey-i-lososya": {
+   "class": "superpremium",
+   "label": "супер-премиум",
+   "basis": "Явное указание · описание",
+   "wb": [
+    "Сухой корм для кошек с курицей и лосося, 400 гр.",
+    "Сухой корм для кошек с курицей и лосося, 6 кг."
+   ]
+  },
+  "gosbi-exclusive-dlya-sobak-melkih-porod-s-yagnenkom": {
+   "class": "superpremium",
+   "label": "супер-премиум",
+   "basis": "Явное указание · описание",
+   "wb": [
+    "Сухой корм для собак мелких пород с ягнёнком, 7 кг."
+   ]
+  },
+  "gosbi-exclusive-dlya-sobak-srednih-porod-s-yagnenkom": {
+   "class": "superpremium",
+   "label": "супер-премиум",
+   "basis": "Явное указание · описание",
+   "wb": [
+    "Сухой корм для собак средних пород с ягнёнком, 12 кг."
+   ]
+  },
+  "monge-bwild-grain-free-sterilised-cat-s-tuntsom": {
+   "class": "superpremium",
+   "label": "Суперпремиум",
+   "basis": "В названии и описании нет указания",
+   "wb": [
+    "Сухой корм BWILD Grain Free Sterilised Cat с тунцом, 1.5кг."
+   ]
+  },
+  "monge-cat-bwild-grain-free-s-lososem": {
+   "class": "holistic",
+   "label": "Холистик",
+   "basis": "Явное указание · описание",
+   "wb": [
+    "Сухой корм Cat Bwild Grain Free с лососем, 1.5кг."
+   ]
+  },
+  "monge-cat-bwild-low-grain-s-zaytsem": {
+   "class": "superpremium",
+   "label": "Суперпремиум",
+   "basis": "В названии и описании нет указания",
+   "wb": [
+    "Сухой корм Cat BWild LOW GRAIN с зайцем, 1.5кг."
+   ]
+  },
+  "monge-cat-pfb-daily-line-sensitive-s-kuritsey": {
+   "class": "superpremium",
+   "label": "Суперпремиум",
+   "basis": "Явное указание · описание",
+   "wb": [
+    "Сухой корм Cat PFB Daily Line Sensitive с курицей 10кг."
+   ]
+  },
+  "monge-dog-monoprotein-mini-s-lososem": {
+   "class": "superpremium",
+   "label": "Суперпремиум",
+   "basis": "В названии и описании нет указания",
+   "wb": [
+    "Сухой корм Dog Monoprotein Mini с лососем, 2.5кг.",
+    "Сухой корм Dog Monoprotein Mini с лососем, 7.5кг.",
+    "Сухой корм Dog Monoprotein Mini с лососем, 800гр."
+   ]
+  },
+  "nature-s-protection-sterilised-cat-s-ptitsey": {
+   "class": "superpremium",
+   "label": "Не указан",
+   "basis": "со слов владельца",
+   "wb": [
+    "Сухой корм Sterilised Cat с птицей, 7кг."
+   ]
+  },
+  "nature-s-protection-urinary-formula-s": {
+   "class": "superpremium",
+   "label": "Суперпремиум",
+   "basis": "Явное указание · описание",
+   "wb": [
+    "Сухой корм Urinary Formula S с мясом птицы, 2 кг.",
+    "Сухой корм Urinary Formula S с мясом птицы, 400 гр."
+   ]
+  },
+  "oaks-farm-dlya-vzroslyh-koshek-s-beloy-ryboy": {
+   "class": "superpremium",
+   "label": "Суперпремиум",
+   "basis": "В названии и описании нет указания",
+   "wb": [
+    "Сухой корм для взрослых кошек с белой рыбой, 2 кг",
+    "Сухой корм для взрослых кошек с белой рыбой, 400 г",
+    "Сухой корм для взрослых кошек с белой рыбой, 6 кг"
+   ]
+  },
+  "oaks-farm-dlya-vzroslyh-koshek-s-lososem": {
+   "class": "superpremium",
+   "label": "Суперпремиум",
+   "basis": "В названии и описании нет указания",
+   "wb": [
+    "Сухой корм для взрослых кошек с лососем, 400 г"
+   ]
+  },
+  "oaks-farm-dlya-vzroslyh-koshek-s-seldyu": {
+   "class": "superpremium",
+   "label": "Суперпремиум",
+   "basis": "В названии и описании нет указания",
+   "wb": [
+    "Сухой корм для взрослых кошек с сельдью, 400 г"
+   ]
+  },
+  "oaks-farm-dlya-vzroslyh-sobak-melkih-porod-s-yagnenkom": {
+   "class": "superpremium",
+   "label": "Суперпремиум",
+   "basis": "В названии и описании нет указания",
+   "wb": [
+    "Сухой корм для взрослых собак мелких пород с ягненком, 2 кг."
+   ]
+  },
+  "oaks-farm-dlya-koshek-s-lososem-i-krilem": {
+   "class": "superpremium",
+   "label": "Суперпремиум",
+   "basis": "В названии и описании нет указания",
+   "wb": [
+    "Сухой корм для кошек с лососем и крилем, 400 гр."
+   ]
+  },
+  "oaks-farm-dlya-sobak-melkih-porod-s-beloy-ryboy": {
+   "class": "superpremium",
+   "label": "Суперпремиум",
+   "basis": "В названии и описании нет указания",
+   "wb": [
+    "Сухой корм для собак мелких пород с белой рыбой, 2 кг.",
+    "Сухой корм для собак мелких пород с белой рыбой, 6.5 кг."
+   ]
+  },
+  "oaks-farm-s-yagnenkom-dlya-sterilizovannyh-koshek": {
+   "class": "superpremium",
+   "label": "Суперпремиум",
+   "basis": "Явное указание · описание | В названии и описании нет указания",
+   "wb": [
+    "Сухой корм с ягненком для стерилизованных кошек, 6 кг",
+    "Сухой корм с ягненком для стерилизованных кошек, 2 кг",
+    "Сухой корм с ягненком для стерилизованных кошек, 400 гр"
+   ]
+  },
+  "primordial-dlya-vzroslyh-sobak-s-sardinami-i-gusem": {
+   "class": "holistic",
+   "label": "Холистик",
+   "basis": "Явное указание · описание",
+   "wb": [
+    "Сухой корм для взрослых собак с сардинами и гусем, 6кг"
+   ]
+  },
+  "primordial-dlya-sobak-dog-adult-s-utkoy-i-forelyu": {
+   "class": "holistic",
+   "label": "Холистик",
+   "basis": "Явное указание · описание",
+   "wb": [
+    "Сухой корм для собак Dog Adult с уткой и форелью, 20кг"
+   ]
+  },
+  "primordial-dlya-sobak-dog-adult-mini-s-sardinami-i-gusem": {
+   "class": "holistic",
+   "label": "Холистик",
+   "basis": "Явное указание · описание",
+   "wb": [
+    "Сухой корм для собак Dog Adult Mini с сардинами и гусём, 2кг"
+   ]
+  },
+  "primordial-dlya-sobak-dog-adult-mini-kaban-i-yagnenok": {
+   "class": "holistic",
+   "label": "Холистик",
+   "basis": "Явное указание · описание",
+   "wb": [
+    "Сухой корм для собак Dog Adult Mini, кабан и ягнёнок, 2кг"
+   ]
+  },
+  "primordial-dlya-sobak-dog-mini-adult-perepelka-i-utka": {
+   "class": "holistic",
+   "label": "Холистик",
+   "basis": "Явное указание · описание",
+   "wb": [
+    "Сухой корм для собак Dog Mini Adult, перепёлка и утка, 6кг"
+   ]
+  },
+  "primordial-dog-adult-s-kabanom-i-yagnenkom": {
+   "class": "holistic",
+   "label": "Холистик",
+   "basis": "Явное указание · описание",
+   "wb": [
+    "Сухой корм Dog Adult с кабаном и ягнёнком, 12кг"
+   ]
+  },
+  "probalance-cat-light-s-indeykoy": {
+   "class": "premium",
+   "label": "Премиум",
+   "basis": "Явное указание · описание",
+   "wb": [
+    "Сухой корм Cat Light с индейкой, 1.8кг.",
+    "Сухой корм Cat Light с индейкой, 10кг."
+   ]
+  },
+  "royal-canin-dlya-koshek-ageing-12": {
+   "class": "premium",
+   "label": "Премиум",
+   "basis": "В названии и описании нет указания",
+   "wb": [
+    "Сухой корм для кошек Ageing 12+, 400гр."
+   ]
+  },
+  "royal-canin-dlya-koshek-sensible": {
+   "class": "premium",
+   "label": "Премиум",
+   "basis": "В названии и описании нет указания",
+   "wb": [
+    "Сухой корм для кошек Sensible, 2кг.",
+    "Сухой корм для кошек Sensible, 400гр."
+   ]
+  },
+  "royal-canin-hair-skin-care": {
+   "class": "premium",
+   "label": "Премиум",
+   "basis": "В названии и описании нет указания",
+   "wb": [
+    "Сухой корм для кошек Hair Skin Care, 400гр."
+   ]
+  },
+  "royal-canin-mini-adult-dlya-melkih-porod": {
+   "class": "premium",
+   "label": "Премиум",
+   "basis": "Явное указание · описание",
+   "wb": [
+    "Сухой корм Mini Adult для мелких пород, 800гр.",
+    "Сухой корм Mini Adult для мелких пород, 8кг."
+   ]
+  },
+  "monge-natural-superpremium-sterilised-monoprotein-s-govyadinoy": {
+   "class": "superpremium",
+   "label": "",
+   "basis": "со слов владельца",
+   "wb": []
+  },
+  "monge-natural-superpremium-all-breeds-adult-monoprotein-s-yagnenkom-risom-i-kartofelem": {
+   "class": "superpremium",
+   "label": "",
+   "basis": "со слов владельца",
+   "wb": []
+  },
+  "monge-natural-superpremium-adult-monoprotein-s-krolikom": {
+   "class": "superpremium",
+   "label": "",
+   "basis": "со слов владельца",
+   "wb": []
+  },
+  "monge-natural-superpremium-adult-monoprotein-s-lososem": {
+   "class": "superpremium",
+   "label": "",
+   "basis": "со слов владельца",
+   "wb": []
+  },
+  "monge-natural-superpremium-sterilised-monoprotein-s-utkoy": {
+   "class": "superpremium",
+   "label": "",
+   "basis": "со слов владельца",
+   "wb": []
+  },
+  "monge-natural-superpremium-sterilised-s-kuritsey": {
+   "class": "superpremium",
+   "label": "",
+   "basis": "со слов владельца",
+   "wb": []
+  },
+  "monge-natural-superpremium-hairball-s-kuritsey": {
+   "class": "superpremium",
+   "label": "",
+   "basis": "со слов владельца",
+   "wb": []
+  },
+  "monge-natural-superpremium-urinary-s-kuritsey": {
+   "class": "superpremium",
+   "label": "",
+   "basis": "со слов владельца",
+   "wb": []
+  },
+  "monge-natural-superpremium-adult-light-s-indeykoy": {
+   "class": "superpremium",
+   "label": "",
+   "basis": "со слов владельца",
+   "wb": []
+  },
+  "almo-nature-life-maintenance-s-govyadinoy": {
+   "class": "holistic",
+   "label": "",
+   "basis": "со слов владельца",
+   "wb": []
+  },
+  "almo-nature-life-maintenance-s-yagnenkom": {
+   "class": "holistic",
+   "label": "",
+   "basis": "со слов владельца",
+   "wb": []
+  }
+ }
 }

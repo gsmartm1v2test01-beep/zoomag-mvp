@@ -4,7 +4,9 @@
 // Каталог расширяет записи shared/norms.json по тому же id. Однозначное заполняется само,
 // неоднозначное попадает в CSV сверки, а в каталог идёт безопасное значение:
 // класс не задан (корм не проходит фильтр по классу), состав не разобран (корм не видят аллергики).
-// Класс — только из data/owner/classes.json. Правки владельца — data/owner/catalog-overrides.json.
+// Класс и сам допуск в каталог — из data/owner/classes.json (tools/import-classes.mjs из таблицы владельца):
+// корма, которого нет в таблице, в каталоге нет. Правки владельца — data/owner/catalog-overrides.json.
+// Состав с фото упаковки (data/owner/compositions.json) важнее описания на WB.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -68,8 +70,9 @@ export const ALLERGEN = {
   grains: /пшени|пшен[оа]|кукуруз|маис|(^|[^а-яё])рис|ячмен|(^|[^а-яё])ов[её]с|(^|[^а-яё])овс|ржан|(^|[^а-яё])рож[ья]|(^|[^а-яё])рж[иа]|сорго|(^|[^а-яё])прос[оа]|полб|отруб|злак|зерн|глютен|wheat|corn|maize|rice|barley|oat|rye|sorghum|millet|bran/i,
 };
 // Компоненты, по которым нельзя понять животное («животные белки», «гидролизат», «ароматизатор»),
+// печень или альбумин крови без животного, «мясной соус», коллаген, мясо «в том числе …»
 // и незаконченный список («… и др.»): такой состав считается неразобранным.
-const AMBIGUOUS = /животн|субпродукт|мясн[а-яё]*\s+мук|мясо\s+и|гидролизат(?!\s+(кур|рыб|лосос|говя|утк|индейк|ягн|свин|птиц))|гидролизованн[а-яё]*\s+(бел[ок]|протеин)|ароматиз|вкусов[а-яё]*\s+добавк|дайджест|digest|animal|meat\s+meal|(^|[^а-яё])и\s+(др|т\.?\s*д|прочее)([^а-яё]|$)/i;
+const AMBIGUOUS = /животн|субпродукт|мясн[а-яё]*\s+мук|мясо\s+и|гидролизат(?!\s+(кур|рыб|лосос|говя|утк|индейк|ягн|свин|птиц))|гидролизованн[а-яё]*\s+(бел[ок]|протеин)|ароматиз|вкусов[а-яё]*\s+добавк|дайджест|digest|animal|meat\s+meal|(^|[^а-яё])и\s+(др|т\.?\s*д|прочее)([^а-яё]|$)|(?<![а-яё])(?<!(курин|говяж|индюш|утин|ягнят|ягнёнк|свин|кролич|рыбн|телячь|олен)[а-яё]*\s+)печен[ьи](?!\s+(курин|говяж|индюш|утин|ягнят|ягнёнк|свин|кролич|рыбн|телячь|олен|кур|индейк|утк|говядин))|альбумин|белок\s+крови|мясн[а-яё]*\s+соус|коллаген|\(в\s+том\s+числе/i;
 const GRAIN_FREE = /без\s*зерн|беззернов|grain[\s-]*free/i;
 const COMP_START = /(\S+\s+)?состав\s*[:—–-]\s*/gi;
 // Конец состава — только заголовок следующего раздела: «Аналитический …» где угодно, остальные — после точки.
@@ -102,13 +105,6 @@ export function lineOf(f) {
   return slug(`${f.brand}-${f.species}-${base}`);
 }
 
-// Класс: сначала правило владельца с nameMatch, потом правило на всю марку.
-function classOf(f, classes) {
-  const own = classes.filter((c) => brandKey(c.brand) === brandKey(f.brand) && f.species === (c.species ?? f.species));
-  const hit = own.find((c) => c.nameMatch && new RegExp(c.nameMatch, 'i').test(f.name)) || own.find((c) => !c.nameMatch);
-  return hit ? hit.class : null;
-}
-
 const CLASSES = ['premium', 'superpremium', 'holistic'];
 
 // Запись после правок владельца: опечатка в правке должна ронять сборку, а не тихо ломать подбор.
@@ -139,6 +135,8 @@ export function buildCatalog(rows, norms, owner) {
 
   const foods = [], review = [];
   for (const f of norms.foods) {
+    const own = owner.classes[f.id];
+    if (!own) { review.push({ f, entry: null, comp: '', status: 'нет в таблице классов владельца: не в каталоге' }); continue; }
     const issues = [];
     const src = {};
     const rowsOf = wb.get(f.id) || [];
@@ -163,9 +161,10 @@ export function buildCatalog(rows, norms, owner) {
     // состав: из всех строк WB этого корма; разобран, только если найден у всех и без неясных компонентов
     let compositionParsed = false;
     const allergens = { chicken: false, beef: false, fish: false, grains: false };
-    const comps = rowsOf.map((r) => compositionOf(r.desc));
+    const photo = owner.compositions[f.id];
+    const comps = photo ? [{ text: photo.text, complete: true }] : rowsOf.map((r) => compositionOf(r.desc));
     const grainFreeClaim = GRAIN_FREE.test(nameText) || rowsOf.some((r) => GRAIN_FREE.test(r.desc));
-    if (!rowsOf.length) issues.push('нет строки в выгрузке WB: состав неизвестен');
+    if (!photo && !rowsOf.length) issues.push('нет строки в выгрузке WB: состав неизвестен');
     else if (comps.some((c) => !c)) issues.push('в описании WB нет состава');
     else if (comps.some((c) => !c.complete)) issues.push('не найден конец состава в описании');
     else if (comps.some((c) => AMBIGUOUS.test(c.text))) issues.push('в составе компонент без указания животного: ' + comps.map((c) => (c.text.match(AMBIGUOUS) || [''])[0]).filter(Boolean)[0]);
@@ -174,12 +173,12 @@ export function buildCatalog(rows, norms, owner) {
     const fromName = allergensOf(nameText);
     for (const k in fromName) allergens[k] ||= fromName[k];
     if (grainFreeClaim && allergens.grains) issues.push('заявлено «без зерна», но в составе есть злаки: считаем со злаками');
-    src.allergens = compositionParsed ? 'состав из описания WB' : 'не разобран';
+    src.allergens = !compositionParsed ? 'не разобран' : photo ? `состав с фото упаковки (${photo.photo})` : 'состав из описания WB';
 
-    const cls = classOf(f, owner.classes);
-    if (cls && !CLASSES.includes(cls)) throw new Error(`classes.json: неизвестный класс «${cls}» для ${f.brand}`);
-    if (!cls) issues.push('класс не задан владельцем');
-    src.class = cls ? 'владелец' : 'не задан';
+    const cls = own.class;
+    if (cls && !CLASSES.includes(cls)) throw new Error(`classes.json: неизвестный класс «${cls}» для ${f.id}`);
+    if (!cls) issues.push(`класс в таблице владельца: «${own.label}»`);
+    src.class = cls ? `таблица владельца: ${own.basis}` : 'не задан';
 
     const entry = {
       id: f.id, line: lineOf(f), type: 'dry', class: cls, age, purpose, protein,
@@ -202,9 +201,10 @@ export function buildCatalog(rows, norms, owner) {
 function main(xlsxPath) {
   const norms = readJson('shared/norms.json');
   const owner = {
-    classes: readJson('data/owner/classes.json').classes,
+    classes: readJson('data/owner/classes.json').foods,
     outOfStock: readJson('data/owner/out-of-stock.json').ids,
     overrides: readJson('data/owner/catalog-overrides.json').foods,
+    compositions: readJson('data/owner/compositions.json').foods,
   };
   const rows = readSheet(xlsxPath, 'Товары').slice(4).filter((r) => String(r[4] ?? '').trim() === 'Корм сухой');
   const { foods, review } = buildCatalog(rows, norms, owner);
@@ -216,7 +216,7 @@ function main(xlsxPath) {
   const q = (s) => '"' + String(s ?? '').replace(/"/g, '""').replace(/\s+/g, ' ') + '"';
   const sp = { cat: 'кошка', dog: 'собака' };
   const csv = ['id;бренд;название;вид;класс;линейка;назначение;белок;аллергены;состав разобран;статус;состав'].concat(review.map(({ f, entry: e, comp, status }) =>
-    [f.id, f.brand, f.name, sp[f.species], e.class ?? '', e.line, e.purpose.join(','), e.protein.join(','),
+    !e ? [f.id, f.brand, f.name, sp[f.species], '', '', '', '', '', '', status, ''].map(q).join(';') : [f.id, f.brand, f.name, sp[f.species], e.class ?? '', e.line, e.purpose.join(','), e.protein.join(','),
       Object.keys(e.allergens).filter((k) => e.allergens[k]).join(','), e.compositionParsed ? 'да' : 'нет', status, comp.slice(0, 400)].map(q).join(';')));
   mkdirSync(join(root, 'docs/catalog'), { recursive: true });
   writeFileSync(join(root, 'docs/catalog/catalog-review.csv'), '﻿' + csv.join('\r\n') + '\r\n', 'utf8');
@@ -224,7 +224,7 @@ function main(xlsxPath) {
   const n = (p) => foods.filter(p).length;
   console.log(`Каталог: ${foods.length} кормов (кошки ${n((x) => norms.foods.find((f) => f.id === x.id).species === 'cat')}, собаки ${n((x) => norms.foods.find((f) => f.id === x.id).species === 'dog')})`);
   console.log(`Класс задан: ${n((x) => x.class)}; состав разобран: ${n((x) => x.compositionParsed)}; нет в наличии: ${n((x) => !x.inStock)}`);
-  console.log(`Спорных строк в сверке: ${review.filter((r) => r.status !== 'ok').length}`);
+  console.log(`Нет в таблице классов (не в каталоге): ${review.filter((r) => !r.entry).length}; спорных: ${review.filter((r) => r.entry && r.status !== 'ok').length}`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

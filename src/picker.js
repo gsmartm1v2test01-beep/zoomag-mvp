@@ -47,14 +47,17 @@ function foodMatches(part, food) {
   return Object.entries(part).every(([field, values]) => overlaps(food[field], values));
 }
 
-// Строка таблицы нормы: при склонности к полноте — для полных или малоактивных, иначе обычная.
-// Одна строка — она и есть. Выбрать нельзя — null («норму уточним в чате»).
+// Строка таблицы нормы: при склонности к полноте — для полных или малоактивных, иначе обычная;
+// если таблица по образу жизни — «живёт в доме». Одна строка — она и есть. Выбрать нельзя — null («норму уточним в чате»).
 function pickVariant(normFood, features) {
   const vs = normFood.variants;
   if (vs.length === 1) return vs[0];
   const re = features.includes('weight') ? /полнот|избыточ|малоактив|низк/i : /нормальн|обычн/i;
   const hit = vs.filter((v) => re.test(v.label));
-  return hit.length === 1 ? hit[0] : null;
+  if (hit.length === 1) return hit[0];
+  // Таблица по образу жизни (Monge для собак): анкета его не спрашивает — берём «живёт в доме», самую скромную порцию.
+  const home = vs.filter((v) => /в доме/i.test(v.label));
+  return !hit.length && home.length === 1 ? home[0] : null;
 }
 
 function normOf(normFood, a) {
