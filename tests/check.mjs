@@ -1,11 +1,11 @@
 // Проверка MVP на Node без зависимостей: node tests/check.mjs
 // Проверяет только итог: «ответы анкеты → подборка» через src/picker.js и совпадение shared/ с лендингом.
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { FILES, defaultLanding } from '../tools/sync-from-landing.mjs';
-import { render, builtNow } from '../tools/build.mjs';
+import { PAGES, render, builtNow } from '../tools/build.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
@@ -78,16 +78,35 @@ check('аллергены: в подборке аллергика нет кор�
 }
 
 // --- 2. Страница собрана из текущих данных и скриптов ---
-check('index.html собран из текущих исходников', () => {
-  assert(builtNow() === render(), 'index.html устарел: node tools/build.mjs');
-});
+for (const page of Object.keys(PAGES)) {
+  check(`${page} собран из текущих исходников`, () => {
+    assert(builtNow(page) === render(page), `${page} устарел: node tools/build.mjs`);
+  });
+}
 
 // Тикет #10: рядом с кнопками чатов — номер телефона текстом (на компьютере без Viber ссылка viber:// не откроется).
-check('номер телефона текстом рядом с кнопками чатов', () => {
-  const page = builtNow();
-  const nojs = page.slice(page.indexOf('<div id="nojs">'), page.indexOf('<div id="app"'));
-  assert(nojs.includes('+375 29 855-99-03'), 'в запасном блоке без скриптов нет номера');
-  assert(/function chatButtons[\s\S]*?PHONE_TEXT[\s\S]*?\n  \}/.test(page), 'chatButtons не выводит номер');
+for (const name of Object.keys(PAGES)) {
+  check(`${name}: номер телефона текстом рядом с кнопками чатов`, () => {
+    const page = builtNow(name);
+    const nojs = page.slice(page.indexOf('<div id="nojs">'), page.indexOf('<div id="app"'));
+    assert(nojs.includes('+375 29 855-99-03'), 'в запасном блоке без скриптов нет номера');
+    assert(nojs.includes('https://t.me/zoomag_by') && nojs.includes('viber://'), 'в запасном блоке без скриптов нет кнопок чатов');
+    assert(/function chatButtons[\s\S]*?CHAT\.phoneText[\s\S]*?\n\}/.test(page), 'chatButtons не выводит номер');
+  });
+}
+
+// Тикет #16: ссылки чатов и номер записаны в одном месте — в src/wizard.js. Страницы получают их сборкой.
+check('контакты магазина записаны только в общем модуле', () => {
+  const CONTACTS = ['t.me/zoomag_by', '375298559903', '855-99-03'];
+  const generated = /<!-- (\w[\w-]*):START -->[\s\S]*?<!-- \1:END -->|\/\* (\w[\w-]*):START \*\/[\s\S]*?\/\* \2:END \*\//g;
+  const sources = [
+    ...readdirSync(join(root, 'src'), { withFileTypes: true }).filter((d) => d.isFile()).map((d) => `src/${d.name}`).filter((f) => f !== 'src/wizard.js'),
+    ...Object.keys(PAGES),
+  ];
+  for (const f of sources) {
+    const text = readFileSync(join(root, f), 'utf8').replace(generated, '');
+    for (const c of CONTACTS) assert(!text.includes(c), `${f}: контакт «${c}» записан вне src/wizard.js`);
+  }
 });
 
 // --- 3. Нормы и калькулятор: копии в shared/ совпадают с лендингом ---
