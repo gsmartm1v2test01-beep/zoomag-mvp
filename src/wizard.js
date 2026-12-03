@@ -1,4 +1,5 @@
-// Общее для всех анкет: контакты магазина, кнопки чатов, копирование текста, шаги анкеты.
+// Общее для всех анкет: контакты магазина, кнопки чатов, копирование текста, шаги анкеты,
+// ссылка на соседний подбор под подборкой.
 // Классический скрипт: в браузере функции глобальные, в Node (сборка) берутся через require.
 // Контакты записаны только здесь: блок «без скриптов» на страницах сборка делает из nojsChat().
 
@@ -83,6 +84,19 @@ function sendBlock(doc, win, text) {
     if (!ok && win.navigator.clipboard) win.navigator.clipboard.writeText(t).then(() => say(true), () => say(false));
   }
   return [chatButtons(doc, text, copy), hint, label, ta];
+}
+
+// Строка под подборкой — ссылка на соседний подбор: «Ещё нужен наполнитель? Подобрать →».
+// Ссылка — вся строка, а не только «Подобрать →»: экранный диктор в списке ссылок читает её без соседнего текста.
+// Адрес относительный — страница рядом, так ссылка работает и с диска, и на GitHub Pages.
+function crossLink(doc, href, text) {
+  const p = doc.createElement('p');
+  p.className = 'cross';
+  const a = doc.createElement('a');
+  a.href = href;
+  a.textContent = text;
+  p.append(a);
+  return p;
 }
 
 // Анкета по шагам на адресах #step-<имя>, подборка на #result.
@@ -175,4 +189,4 @@ function initWizard(doc, win, opts) {
   };
 }
 
-if (typeof module !== 'undefined') module.exports = { CHAT, nojsChat, chatButtons, sendBlock, initWizard };
+if (typeof module !== 'undefined') module.exports = { CHAT, nojsChat, chatButtons, sendBlock, crossLink, initWizard };

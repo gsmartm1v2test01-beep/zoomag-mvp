@@ -95,6 +95,29 @@ for (const name of Object.keys(PAGES)) {
   });
 }
 
+// Тикет #20: под подборкой — ссылка на соседний подбор. Относительная (работает с диска и на GitHub Pages),
+// только в показе подборки после кнопок чата, а не в разметке первого экрана и анкеты.
+const CROSS = { 'index.html': ['litter.html', 'Ещё нужен наполнитель? Подобрать →'], 'litter.html': ['index.html', 'Подобрать корм →'] };
+for (const [name, [href, text]] of Object.entries(CROSS)) {
+  check(`${name}: под подборкой ссылка на ${href}`, () => {
+    const page = builtNow(name);
+    const markup = page.slice(0, page.indexOf('<script>'));
+    assert(!markup.includes(`href="${href}"`), `ссылка на ${href} в разметке страницы, а не под подборкой`);
+    const show = page.slice(page.indexOf('function showResult'), page.indexOf('function backToStart'));
+    const calls = [...show.matchAll(new RegExp(`crossLink\\(doc,\\s*['"]${href.replace('.', '\\.')}['"]`, 'g'))];
+    assert(calls.length > 0, `в показе подборки нет ссылки на ${href}`);
+    assert(show.includes(text), `нет текста «${text}»`);
+    // Каждый вывод ссылки (сам crossLink или toLitter() у корма) — в том же result.append, что и кнопки чата, и после них.
+    const outs = show.split('result.append(').slice(1).map((s) => s.slice(0, s.indexOf(');\n'))).filter((s) => /crossLink\(|toLitter\(\)/.test(s));
+    assert(outs.length > 0, 'ссылка не выводится под подборкой');
+    for (const s of outs) {
+      const link = s.search(/crossLink\(|toLitter\(\)/);
+      const chat = s.search(/chatButtons\(|sendBlock\(/);
+      assert(chat >= 0 && chat < link, 'ссылка стоит не после кнопок чата');
+    }
+  });
+}
+
 // Тикет #16: ссылки чатов и номер записаны в одном месте — в src/wizard.js. Страницы получают их сборкой.
 check('контакты магазина записаны только в общем модуле', () => {
   const CONTACTS = ['t.me/zoomag_by', '375298559903', '855-99-03'];

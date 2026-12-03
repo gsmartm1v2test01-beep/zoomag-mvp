@@ -1,5 +1,5 @@
 // Страница подбора наполнителя: вопросы анкеты, подборка, отправка продавцу.
-// Классический скрипт: pick, message, sizesText — из litter-picker.js, шаги и кнопки чатов — из wizard.js.
+// Классический скрипт: pick, message, sizesText — из litter-picker.js, шаги, кнопки чатов и ссылка на подбор корма — из wizard.js.
 // Ответы живут только в форме на странице: после обновления анкета начинается заново.
 
 function initLitterApp(doc, win, data) {
@@ -102,7 +102,8 @@ function initLitterApp(doc, win, data) {
     }
 
     result.append(el('h3', null, res.items.length ? 'Отправить подборку продавцу' : 'Написать нам'));
-    result.append(...sendBlock(doc, win, message(a, res)), el('p', 'muted', 'Цену и наличие подтвердит продавец в чате.'), backToStart());
+    result.append(...sendBlock(doc, win, message(a, res)), el('p', 'muted', 'Цену и наличие подтвердит продавец в чате.'),
+      crossLink(doc, 'index.html', 'Подобрать корм →'), backToStart());
     h.focus();
     live.textContent = res.items.length ? `Подобрано наполнителей: ${res.items.length}` : res.empty;
   }

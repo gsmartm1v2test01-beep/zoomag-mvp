@@ -38,6 +38,8 @@ a { color: var(--accent); }
 .btn-viber { background: var(--viber); color: var(--on-viber); }
 .btn-back { background: transparent; color: var(--text); border: 2px solid var(--muted); }
 .btn:focus-visible, .link-btn:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+.cross { margin: 24px 0 8px; font-weight: 700; }
+.cross a { display: inline-block; padding: 12px 0; }
 .link-btn {
   min-height: 48px; padding: 8px 0; background: none; border: 0;
   color: var(--accent); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer;

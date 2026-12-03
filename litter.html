@@ -151,6 +151,8 @@ a { color: var(--accent); }
 .btn-viber { background: var(--viber); color: var(--on-viber); }
 .btn-back { background: transparent; color: var(--text); border: 2px solid var(--muted); }
 .btn:focus-visible, .link-btn:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+.cross { margin: 24px 0 8px; font-weight: 700; }
+.cross a { display: inline-block; padding: 12px 0; }
 .link-btn {
   min-height: 48px; padding: 8px 0; background: none; border: 0;
   color: var(--accent); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer;
@@ -321,7 +323,8 @@ textarea {
 <!-- LITTER:END -->
 <!-- SCRIPTS:START -->
 <script>
-// Общее для всех анкет: контакты магазина, кнопки чатов, копирование текста, шаги анкеты.
+// Общее для всех анкет: контакты магазина, кнопки чатов, копирование текста, шаги анкеты,
+// ссылка на соседний подбор под подборкой.
 // Классический скрипт: в браузере функции глобальные, в Node (сборка) берутся через require.
 // Контакты записаны только здесь: блок «без скриптов» на страницах сборка делает из nojsChat().
 
@@ -406,6 +409,19 @@ function sendBlock(doc, win, text) {
     if (!ok && win.navigator.clipboard) win.navigator.clipboard.writeText(t).then(() => say(true), () => say(false));
   }
   return [chatButtons(doc, text, copy), hint, label, ta];
+}
+
+// Строка под подборкой — ссылка на соседний подбор: «Ещё нужен наполнитель? Подобрать →».
+// Ссылка — вся строка, а не только «Подобрать →»: экранный диктор в списке ссылок читает её без соседнего текста.
+// Адрес относительный — страница рядом, так ссылка работает и с диска, и на GitHub Pages.
+function crossLink(doc, href, text) {
+  const p = doc.createElement('p');
+  p.className = 'cross';
+  const a = doc.createElement('a');
+  a.href = href;
+  a.textContent = text;
+  p.append(a);
+  return p;
 }
 
 // Анкета по шагам на адресах #step-<имя>, подборка на #result.
@@ -498,7 +514,7 @@ function initWizard(doc, win, opts) {
   };
 }
 
-if (typeof module !== 'undefined') module.exports = { CHAT, nojsChat, chatButtons, sendBlock, initWizard };
+if (typeof module !== 'undefined') module.exports = { CHAT, nojsChat, chatButtons, sendBlock, crossLink, initWizard };
 </script>
 <script>
 // Подбор наполнителя: чистые функции без работы со страницей, как picker.js у корма.
@@ -675,7 +691,7 @@ if (typeof module !== 'undefined') module.exports = { pick, summary, message, si
 </script>
 <script>
 // Страница подбора наполнителя: вопросы анкеты, подборка, отправка продавцу.
-// Классический скрипт: pick, message, sizesText — из litter-picker.js, шаги и кнопки чатов — из wizard.js.
+// Классический скрипт: pick, message, sizesText — из litter-picker.js, шаги, кнопки чатов и ссылка на подбор корма — из wizard.js.
 // Ответы живут только в форме на странице: после обновления анкета начинается заново.
 
 function initLitterApp(doc, win, data) {
@@ -778,7 +794,8 @@ function initLitterApp(doc, win, data) {
     }
 
     result.append(el('h3', null, res.items.length ? 'Отправить подборку продавцу' : 'Написать нам'));
-    result.append(...sendBlock(doc, win, message(a, res)), el('p', 'muted', 'Цену и наличие подтвердит продавец в чате.'), backToStart());
+    result.append(...sendBlock(doc, win, message(a, res)), el('p', 'muted', 'Цену и наличие подтвердит продавец в чате.'),
+      crossLink(doc, 'index.html', 'Подобрать корм →'), backToStart());
     h.focus();
     live.textContent = res.items.length ? `Подобрано наполнителей: ${res.items.length}` : res.empty;
   }

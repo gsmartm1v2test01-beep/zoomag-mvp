@@ -151,6 +151,8 @@ a { color: var(--accent); }
 .btn-viber { background: var(--viber); color: var(--on-viber); }
 .btn-back { background: transparent; color: var(--text); border: 2px solid var(--muted); }
 .btn:focus-visible, .link-btn:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+.cross { margin: 24px 0 8px; font-weight: 700; }
+.cross a { display: inline-block; padding: 12px 0; }
 .link-btn {
   min-height: 48px; padding: 8px 0; background: none; border: 0;
   color: var(--accent); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer;
@@ -321,7 +323,8 @@ textarea {
 <!-- RULES:END -->
 <!-- SCRIPTS:START -->
 <script>
-// Общее для всех анкет: контакты магазина, кнопки чатов, копирование текста, шаги анкеты.
+// Общее для всех анкет: контакты магазина, кнопки чатов, копирование текста, шаги анкеты,
+// ссылка на соседний подбор под подборкой.
 // Классический скрипт: в браузере функции глобальные, в Node (сборка) берутся через require.
 // Контакты записаны только здесь: блок «без скриптов» на страницах сборка делает из nojsChat().
 
@@ -406,6 +409,19 @@ function sendBlock(doc, win, text) {
     if (!ok && win.navigator.clipboard) win.navigator.clipboard.writeText(t).then(() => say(true), () => say(false));
   }
   return [chatButtons(doc, text, copy), hint, label, ta];
+}
+
+// Строка под подборкой — ссылка на соседний подбор: «Ещё нужен наполнитель? Подобрать →».
+// Ссылка — вся строка, а не только «Подобрать →»: экранный диктор в списке ссылок читает её без соседнего текста.
+// Адрес относительный — страница рядом, так ссылка работает и с диска, и на GitHub Pages.
+function crossLink(doc, href, text) {
+  const p = doc.createElement('p');
+  p.className = 'cross';
+  const a = doc.createElement('a');
+  a.href = href;
+  a.textContent = text;
+  p.append(a);
+  return p;
 }
 
 // Анкета по шагам на адресах #step-<имя>, подборка на #result.
@@ -498,7 +514,7 @@ function initWizard(doc, win, opts) {
   };
 }
 
-if (typeof module !== 'undefined') module.exports = { CHAT, nojsChat, chatButtons, sendBlock, initWizard };
+if (typeof module !== 'undefined') module.exports = { CHAT, nojsChat, chatButtons, sendBlock, crossLink, initWizard };
 </script>
 <script>
 // Калькулятор нормы корма. Классический скрипт: без export/import, только функции верхнего уровня.
@@ -858,7 +874,7 @@ if (typeof module !== 'undefined') module.exports = { pick, summary, message, do
 <script>
 // Страница подборщика корма: вопросы анкеты, подборка, отправка продавцу.
 // Классический скрипт: pick, summary, message — из picker.js, parseWeight — из calculator.js,
-// шаги анкеты и кнопки чатов — из wizard.js.
+// шаги анкеты, кнопки чатов и ссылка на подбор наполнителя — из wizard.js.
 // Ответы живут только в форме на странице: после обновления анкета начинается заново.
 
 function initApp(doc, win, data) {
@@ -925,11 +941,15 @@ function initApp(doc, win, data) {
     result.hidden = false;
     result.textContent = '';
     const who = a.species === 'dog' ? 'вашей собаки' : 'вашей кошки';
+    // Подбор наполнителя — для кошачьего лотка: собачнику ссылку не показываем.
+    const toLitter = () => (a.species === 'cat' ? [crossLink(doc, 'litter.html', 'Ещё нужен наполнитель? Подобрать →')] : []);
 
     if (res.kind === 'stop') {
       const h = el('h2', null, res.reason === 'young' ? 'Подберём в чате' : 'Сначала к ветеринару');
       h.tabIndex = -1;
-      result.append(h, el('p', null, res.text), chatButtons(doc, null), backToStart());
+      // До года корм подберём в чате, но лоток котёнку нужен уже сейчас — ссылку на наполнитель оставляем.
+      // При симптомах не отвлекаем: сначала ветеринар (решение владельца 03.12.2026).
+      result.append(h, el('p', null, res.text), chatButtons(doc, null), ...(res.reason === 'young' ? toLitter() : []), backToStart());
       h.focus();
       live.textContent = res.text;
       return;
@@ -976,7 +996,8 @@ function initApp(doc, win, data) {
     result.append(el('p', 'muted', data.rules.texts.wet));
 
     result.append(el('h3', null, 'Отправить подборку продавцу'));
-    result.append(...sendBlock(doc, win, message(a, res)), el('p', 'muted', data.rules.texts.stock), backToStart());
+    result.append(...sendBlock(doc, win, message(a, res)), el('p', 'muted', data.rules.texts.stock),
+      ...toLitter(), backToStart());
     h.focus();
     live.textContent = res.items.length ? `Подобрано кормов: ${res.items.length}` : res.fewData;
   }

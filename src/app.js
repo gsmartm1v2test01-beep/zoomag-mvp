@@ -1,6 +1,6 @@
 // Страница подборщика корма: вопросы анкеты, подборка, отправка продавцу.
 // Классический скрипт: pick, summary, message — из picker.js, parseWeight — из calculator.js,
-// шаги анкеты и кнопки чатов — из wizard.js.
+// шаги анкеты, кнопки чатов и ссылка на подбор наполнителя — из wizard.js.
 // Ответы живут только в форме на странице: после обновления анкета начинается заново.
 
 function initApp(doc, win, data) {
@@ -67,11 +67,15 @@ function initApp(doc, win, data) {
     result.hidden = false;
     result.textContent = '';
     const who = a.species === 'dog' ? 'вашей собаки' : 'вашей кошки';
+    // Подбор наполнителя — для кошачьего лотка: собачнику ссылку не показываем.
+    const toLitter = () => (a.species === 'cat' ? [crossLink(doc, 'litter.html', 'Ещё нужен наполнитель? Подобрать →')] : []);
 
     if (res.kind === 'stop') {
       const h = el('h2', null, res.reason === 'young' ? 'Подберём в чате' : 'Сначала к ветеринару');
       h.tabIndex = -1;
-      result.append(h, el('p', null, res.text), chatButtons(doc, null), backToStart());
+      // До года корм подберём в чате, но лоток котёнку нужен уже сейчас — ссылку на наполнитель оставляем.
+      // При симптомах не отвлекаем: сначала ветеринар (решение владельца 03.12.2026).
+      result.append(h, el('p', null, res.text), chatButtons(doc, null), ...(res.reason === 'young' ? toLitter() : []), backToStart());
       h.focus();
       live.textContent = res.text;
       return;
@@ -118,7 +122,8 @@ function initApp(doc, win, data) {
     result.append(el('p', 'muted', data.rules.texts.wet));
 
     result.append(el('h3', null, 'Отправить подборку продавцу'));
-    result.append(...sendBlock(doc, win, message(a, res)), el('p', 'muted', data.rules.texts.stock), backToStart());
+    result.append(...sendBlock(doc, win, message(a, res)), el('p', 'muted', data.rules.texts.stock),
+      ...toLitter(), backToStart());
     h.focus();
     live.textContent = res.items.length ? `Подобрано кормов: ${res.items.length}` : res.fewData;
   }
