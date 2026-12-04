@@ -64,6 +64,13 @@ check('аллергены: в подборке аллергика нет кор�
     const meat = ['мука из курицы, куриный жир', 'куриный жир, мясо цыплёнка', 'жир птицы, мука птицы', 'куриная печень, рыбий жир', 'chicken, chicken fat'];
     for (const t of meat) assert(allergensOf(t, true).chicken, `курица кроме жира не найдена в «${t}»`);
   });
+  // «Беззерновой» и «Coat» в названии не злаки (04.12.2026: Natura Wild Rocky Plain, Nature's Protection Red Coat).
+  check('злаки: «беззерновой», «grain free» и «Coat» не злаки, овёс и рис — злаки', () => {
+    for (const t of ['Беззерновой корм Rocky Plain Sterilaized Cat(Курица)', 'Red Coat с ягненком', 'Skin + Coat', 'Grain Free с уткой', 'корм без зерна'])
+      assert(!allergensOf(t).grains, `злаки найдены в «${t}»`);
+    for (const t of ['ягнёнок, овёс, рис', 'oatmeal, lamb', 'brown rice', 'беззерновой корм, но кукуруза'])
+      assert(allergensOf(t).grains, `злаки не найдены в «${t}»`);
+  });
 }
 
 // «Животный жир (куриный жир)» — животное названо; «животный жир» без скобок и «животный белок (печень)» — нет.
@@ -158,7 +165,9 @@ check('аллергены: в подборке аллергика нет кор�
     assert(/^Суперпремиум — больше мяса/.test(all3.explain[0]) && /^Холистик — ещё больше мяса/.test(all3.explain[1]), `порядок: ${all3.explain.join(' | ')}`);
     assert(all3.explain.join(' ').split('больше пребиотиков и витаминов').length === 2, 'про холистик должно быть один раз');
     assert(myth.test(all3.explain[2]), `в конце нет «дороже не значит лучше»: ${all3.explain[2]}`);
-    const hs = food({ species: 'cat', age: 'adult', weight: 3, sterilised: true, level: 'holistic' });
+    // Нужна анкета, где холистика один и добавляется суперпремиум. С 04.12.2026 стерилизованным кошкам
+    // холистиков два (Dibaq и Natura Wild Rocky Plain), поэтому берём аллергию на курицу.
+    const hs = food({ species: 'cat', age: 'adult', weight: 3, sterilised: false, features: ['allergy'], allergies: ['chicken'], level: 'holistic' });
     assert(hs.explain.length === 2 && /больше пребиотиков и витаминов/.test(hs.explain[0]) && myth.test(hs.explain[1]), `холистик+суперпремиум: ${hs.explain.join(' | ')}`);
     const one = food({ species: 'cat', age: 'adult', weight: 3, sterilised: true, level: 'premium' });
     assert(one.explain.length === 0, `один класс — без абзаца: ${one.explain.join(' | ')}`);

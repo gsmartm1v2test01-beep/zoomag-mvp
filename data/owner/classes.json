@@ -279,6 +279,14 @@
     "Сухой корм Wild для собак с олениной, 10кг."
    ]
   },
+  "dibaq-woodland-realm-s-kuritsey": {
+   "class": "holistic",
+   "label": "Холистик",
+   "basis": "Явное указание · название",
+   "wb": [
+    "Холистик корм Woodland Realm с курицей, 5кг."
+   ]
+  },
   "gemon-dlya-sterilizovannyh-koshek-s-govyadinoy": {
    "class": "premium",
    "label": "Премиум",
@@ -426,12 +434,97 @@
     "Сухой корм Dog Monoprotein Mini с лососем, 800гр."
    ]
   },
+  "natura-wild-bezzernovoy-korm-niagara-falls-cat-sensitive-fazan": {
+   "class": "holistic",
+   "label": "Холистик",
+   "basis": "В названии и описании нет указания",
+   "wb": [
+    "Беззерновой корм Niagara Falls Cat Sensitive(Фазан), 12кг.",
+    "Беззерновой корм Niagara Falls Cat Sensitive(Фазан), 2кг."
+   ]
+  },
+  "natura-wild-bezzernovoy-korm-rocky-plain-sterilaized-cat-kuritsa": {
+   "class": "holistic",
+   "label": "Холистик",
+   "basis": "В названии и описании нет указания",
+   "wb": [
+    "Беззерновой корм Rocky Plain Sterilaized Cat(Курица), 12кг.",
+    "Беззерновой корм Rocky Plain Sterilaized Cat(Курица), 2кг."
+   ]
+  },
+  "natura-wild-dlya-koshek-s-fazanom-niagara-falls": {
+   "class": "holistic",
+   "label": "Холистик",
+   "basis": "В названии и описании нет указания",
+   "wb": [
+    "Сухой корм для кошек с фазаном Niagara Falls, 6 кг"
+   ]
+  },
+  "natura-wild-korm-dlya-sterilizovannyh-koshek-s-kuritsey-rocky-plain": {
+   "class": "holistic",
+   "label": "Холистик",
+   "basis": "В названии и описании нет указания",
+   "wb": [
+    "Корм для стерилизованных кошек с курицей Rocky Plain, 6 кг"
+   ]
+  },
+  "natura-wild-small-dog-tiny-prairie-losos-tunets": {
+   "class": "holistic",
+   "label": "Холистик",
+   "basis": "В названии и описании нет указания",
+   "wb": [
+    "Сухой корм Small Dog Tiny Prairie (лосось, тунец), 12кг."
+   ]
+  },
+  "natura-wild-tiny-small-dog-s-lososem-tuntsom-i-indeykoy": {
+   "class": "holistic",
+   "label": "Холистик",
+   "basis": "В названии и описании нет указания",
+   "wb": [
+    "Сухой корм Tiny Small Dog с лососем, тунцом и индейкoй, 2кг."
+   ]
+  },
+  "natura-wild-yukon-lake-s-lososem-tuntsom-i-indeykoy": {
+   "class": "holistic",
+   "label": "Холистик",
+   "basis": "Явное указание · описание",
+   "wb": [
+    "Беззерновой корм с лососем, тунцом и индейкой, 12 кг.",
+    "Беззерновой корм с лососем, тунцом и индейкой, 12 кг.",
+    "Беззерновой корм с лососем, тунцом и индейкой, 2 кг."
+   ]
+  },
+  "nature-s-protection-adult-dog-mini-s-yagnenkom": {
+   "class": "superpremium",
+   "label": "Суперпремиум",
+   "basis": "Явное указание · описание",
+   "wb": [
+    "Сухой корм Adult Dog Mini с ягненком 500гр.",
+    "Сухой корм Adult Dog Mini с ягненком 7.5кг."
+   ]
+  },
+  "nature-s-protection-lifestyle-grain-free-s-beloy-ryboy": {
+   "class": "superpremium",
+   "label": "Суперпремиум",
+   "basis": "Явное указание · описание",
+   "wb": [
+    "Сухой корм Lifestyle с белой рыбой, 1.5 кг."
+   ]
+  },
   "nature-s-protection-mini-extra-dlya-melkih-porod-s-lososem": {
    "class": "superpremium",
    "label": "Суперпремиум",
    "basis": "Явное указание · описание",
    "wb": [
     "Сухой корм Mini Extra для мелких пород с лососем, 500 гр."
+   ]
+  },
+  "nature-s-protection-red-coat-s-yagnenkom-dlya-vseh-porod": {
+   "class": "superpremium",
+   "label": "Суперпремиум",
+   "basis": "Явное указание · описание",
+   "wb": [
+    "Сухой корм Red Coat с ягненком для всех пород, 10кг."
    ]
   },
   "nature-s-protection-sensitive-digestion-s-ptitsey": {
@@ -459,6 +552,22 @@
    "wb": [
     "Сухой корм Urinary Formula S с мясом птицы, 2 кг.",
     "Сухой корм Urinary Formula S с мясом птицы, 400 гр."
+   ]
+  },
+  "nature-s-protection-white-dogs-s-beloy-ryboy": {
+   "class": "superpremium",
+   "label": "Суперпремиум",
+   "basis": "Явное указание · описание",
+   "wb": [
+    "Сухой корм Whitе Dogs с белой рыбой, 10кг."
+   ]
+  },
+  "nature-s-protection-white-cats-s-seldyu": {
+   "class": "superpremium",
+   "label": "Суперпремиум",
+   "basis": "Явное указание · описание",
+   "wb": [
+    "Сухой корм White Cats с сельдью, 1.5 кг."
    ]
   },
   "oaks-farm-dlya-vzroslyh-koshek-s-beloy-ryboy": {
@@ -578,6 +687,92 @@
     "Сухой корм Dog Adult с кабаном и ягнёнком, 12кг"
    ]
   },
+  "probalance-dlya-koshek-s-govyadinoy-i-yagnenkom": {
+   "class": "premium",
+   "label": "Премиум",
+   "basis": "Явное указание · описание",
+   "wb": [
+    "Сухой корм для кошек с говядиной и ягнёнком, 1,8 кг"
+   ]
+  },
+  "probalance-dlya-sterilizovannyh-koshek-s-kuritsey-i-risom": {
+   "class": "premium",
+   "label": "Премиум",
+   "basis": "Явное указание · описание",
+   "wb": [
+    "Сухой корм для стерилизованных кошек с курицей и рисом, 1.8кг."
+   ]
+  },
+  "probalance-dlya-sterilizovannyh-koshek-s-utkoy": {
+   "class": "premium",
+   "label": "Премиум",
+   "basis": "Явное указание · описание",
+   "wb": [
+    "Сухой корм для стерилизованных кошек с уткой, 2х400 г"
+   ]
+  },
+  "probalance-korm-dlya-koshek-immuno-protection-kuritsa-i-indeyka": {
+   "class": "premium",
+   "label": "Премиум",
+   "basis": "В названии и описании нет указания",
+   "wb": [
+    "Корм для кошек Immuno Protection курица и индейка, 1,8 кг"
+   ]
+  },
+  "probalance-adult-cat-immuno-s-kuritsey-i-indeykoy": {
+   "class": "premium",
+   "label": "Премиум",
+   "basis": "Явное указание · описание",
+   "wb": [
+    "Сухой корм Adult Cat Immuno с курицей и индейкой, 1.8кг.",
+    "Сухой корм Adult Cat Immuno с курицей и индейкой, 10кг.",
+    "Сухой корм Adult Cat Immuno с курицей и индейкой, 8кг."
+   ]
+  },
+  "probalance-adult-cat-sensitive-s-kuritsey-i-risom": {
+   "class": "premium",
+   "label": "Премиум",
+   "basis": "Явное указание · описание | В названии и описании нет указания",
+   "wb": [
+    "Сухой корм Adult Cat Sensitive с курицей и рисом, 1.8кг.",
+    "Сухой корм Adult Cat Sensitive с курицей и рисом, 10кг.",
+    "Сухой корм Adult Cat Sensitive с курицей и рисом, 8кг.",
+    "Сухой корм Adult Cat Sensitive с курицей и рисом, 2х400гр."
+   ]
+  },
+  "probalance-adult-cat-sterilized-s-utkoy": {
+   "class": "premium",
+   "label": "Премиум",
+   "basis": "Явное указание · описание",
+   "wb": [
+    "Сухой корм Adult Cat Sterilized с уткой, 10кг."
+   ]
+  },
+  "probalance-adult-sterilized-cat-s-kuritsey-i-risom": {
+   "class": "premium",
+   "label": "Премиум",
+   "basis": "Явное указание · описание",
+   "wb": [
+    "Сухой корм Adult Sterilized Cat с курицей и рисом, 2х400гр."
+   ]
+  },
+  "probalance-cat-gourmet-diet-s-govyadinoy-i-krolikom": {
+   "class": "premium",
+   "label": "Премиум",
+   "basis": "Явное указание · описание",
+   "wb": [
+    "Сухой корм Cat Gourmet Diet с говядиной и кроликом, 8кг."
+   ]
+  },
+  "probalance-cat-gourmet-diet-s-govyadinoy-i-yagnenkom": {
+   "class": "premium",
+   "label": "Премиум",
+   "basis": "Явное указание · описание",
+   "wb": [
+    "Сухой корм Cat Gourmet Diet с говядиной и ягненком, 2х400гр.",
+    "Сухой корм Cat Gourmet Diet с говядиной и ягненком, 8кг."
+   ]
+  },
   "probalance-cat-light-s-indeykoy": {
    "class": "premium",
    "label": "Премиум",
@@ -585,6 +780,31 @@
    "wb": [
     "Сухой корм Cat Light с индейкой, 1.8кг.",
     "Сухой корм Cat Light с индейкой, 10кг."
+   ]
+  },
+  "probalance-cat-sterilized-adult-duck-s-utkoy": {
+   "class": "premium",
+   "label": "Премиум",
+   "basis": "Явное указание · описание",
+   "wb": [
+    "Сухой корм Cat Sterilized Adult Duck с уткой, 8кг."
+   ]
+  },
+  "probalance-immuno-protection-cat-s-kuritsey-i-indeykoy": {
+   "class": "premium",
+   "label": "Премиум",
+   "basis": "Явное указание · описание",
+   "wb": [
+    "Сухой корм Immuno Protection Cat с курицей и индейкой 2х400гр."
+   ]
+  },
+  "probalance-sterilized-cat-s-kuritsey": {
+   "class": "premium",
+   "label": "Премиум",
+   "basis": "Явное указание · описание",
+   "wb": [
+    "Сухой корм Sterilized Cat с курицей, 10кг.",
+    "Сухой корм Sterilized Cat с курицей, 8кг."
    ]
   },
   "royal-canin-dlya-koshek-ageing-12": {

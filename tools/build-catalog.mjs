@@ -67,7 +67,8 @@ export const ALLERGEN = {
   chicken: /кур(иц|ин|оч|ы)|цыпл|птиц|chicken|poultry|hen\b/i,
   beef: /говя|бычь|телят|beef/i,
   fish: /рыб|лосос|с[её]мг|тун[ец]|сельд|анчоус|сардин|форел|треск|минта|хек|сайд|путасу|салак|мерлуз|сиг([^а-яё]|$)|скумбр|палтус|пикш|камбал|мойв|кильк|навага|окун|пангасиус|тилапи|криль|морепрод|fish|salmon|tuna|herring|krill|anchov|mackerel|\bcod\b/i,
-  grains: /пшени|пшен[оа]|кукуруз|маис|(^|[^а-яё])рис|ячмен|(^|[^а-яё])ов[её]с|(^|[^а-яё])овс|ржан|(^|[^а-яё])рож[ья]|(^|[^а-яё])рж[иа]|сорго|(^|[^а-яё])прос[оа]|полб|отруб|злак|зерн|глютен|wheat|corn|maize|rice|barley|oat|rye|sorghum|millet|bran/i,
+  // Английские злаки — только с начала слова: иначе «oat» находится в «Coat» (Red Coat, Skin + Coat).
+  grains: /пшени|пшен[оа]|кукуруз|маис|(^|[^а-яё])рис|ячмен|(^|[^а-яё])ов[её]с|(^|[^а-яё])овс|ржан|(^|[^а-яё])рож[ья]|(^|[^а-яё])рж[иа]|сорго|(^|[^а-яё])прос[оа]|полб|отруб|злак|зерн|глютен|wheat|(?<![a-z])(corn|maize|rice|barley|oat|rye|sorghum|millet)|\bbran\b/i,
 };
 // Компоненты, по которым нельзя понять животное («животные белки», «гидролизат», «ароматизатор»),
 // печень или альбумин крови без животного, «мясной соус», коллаген, мясо «в том числе …»
@@ -105,7 +106,9 @@ export const FAT_NOT_ALLERGEN = ['superpremium', 'holistic'];
 // fatOk: класс, где куриный жир не аллерген. Тогда курица ищется в составе без упоминаний жира.
 export function allergensOf(text, fatOk = false) {
   const out = {};
-  for (const [k, re] of Object.entries(ALLERGEN)) out[k] = re.test(k === 'chicken' && fatOk ? text.replace(CHICKEN_FAT, ' ') : text);
+  // «Беззерновой», «без зерна», «grain free» — заявление об отсутствии злаков, а не злак.
+  const noClaim = text.replace(new RegExp(GRAIN_FREE.source, 'gi'), ' ');
+  for (const [k, re] of Object.entries(ALLERGEN)) out[k] = re.test(k === 'chicken' && fatOk ? text.replace(CHICKEN_FAT, ' ') : k === 'grains' ? noClaim : text);
   return out;
 }
 
