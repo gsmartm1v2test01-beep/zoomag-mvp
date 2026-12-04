@@ -12,17 +12,23 @@ function initLitterApp(doc, win, data) {
   const el = (tag, cls, text) => { const e = doc.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const checks = (name) => [...form.querySelectorAll(`input[name="${name}"]:checked`)].map((c) => c.value);
 
-  // Флажки «Что не подошло?» — из таблицы причин в данных: владелец добавит причину, она появится здесь.
-  const reasonsBox = $('#reasons-options', form);
-  for (const [key, r] of Object.entries(data.reasons)) {
-    const label = el('label', 'opt');
-    const input = doc.createElement('input');
-    input.type = 'checkbox';
-    input.name = 'reasons';
-    input.value = key;
-    label.append(input, ' ' + r.label);
-    reasonsBox.append(label);
+  // Флажки «Что не подошло?» и «Что для вас важнее?» — из таблицы причин в данных: владелец добавит причину,
+  // она появится здесь. Во втором шаге — только причины с подписью want.
+  function reasonBoxes(name, text) {
+    const box = $(`#${name}-options`, form);
+    for (const [key, r] of Object.entries(data.reasons)) {
+      if (!text(r)) continue;
+      const label = el('label', 'opt');
+      const input = doc.createElement('input');
+      input.type = 'checkbox';
+      input.name = name;
+      input.value = key;
+      label.append(input, ' ' + text(r));
+      box.append(label);
+    }
   }
+  reasonBoxes('reasons', (r) => r.label);
+  reasonBoxes('wants', (r) => r.want);
 
   // «Ещё нет лотка» — только для котёнка: у взрослой кошки лоток уже есть (решение владельца 03.12.2026).
   const noneAllowed = (pet) => pet !== 'adult';
@@ -36,6 +42,8 @@ function initLitterApp(doc, win, data) {
       current: current === 'none' && !noneAllowed(pet) ? null : current,
       keep,
       reasons: keep === 'change' ? checks('reasons') : [],
+      // «Что для вас важнее?» — только без известного вида; у знающего свой вид — «устраивает» и «что не подошло».
+      wants: knowsType({ current }) ? [] : checks('wants'),
       form: radio('form'),
       base: radio('base'),
       // Бентонит смывать нельзя: вопрос про смыв не задаём, старый ответ не учитываем.
@@ -45,10 +53,11 @@ function initLitterApp(doc, win, data) {
   }
   // Знает свой вид и он устраивает — вид, основа и смыв не нужны: показываем этот вид у разных производителей.
   // Хочет сменить — спрашиваем, что не подошло, и дальше как без вида.
+  // Не знает свой вид или ещё без лотка — спрашиваем, что важнее (шаг можно пропустить).
   const knowsType = (a) => !!data.types[a.current];
   function steps(a) {
     if (knowsType(a) && a.keep !== 'change') return ['pet', 'current', 'keep', 'budget'];
-    const s = knowsType(a) ? ['pet', 'current', 'keep', 'reasons'] : ['pet', 'current'];
+    const s = knowsType(a) ? ['pet', 'current', 'keep', 'reasons'] : ['pet', 'current', 'wants'];
     s.push('form', 'base');
     if (a.base !== 'bentonite') s.push('flush');
     s.push('budget');
@@ -59,6 +68,7 @@ function initLitterApp(doc, win, data) {
     current: (a) => !!a.current,
     keep: (a) => !!a.keep,
     reasons: (a) => a.reasons.length > 0,
+    wants: () => true,
     form: (a) => !!a.form,
     base: (a) => !!a.base,
     flush: (a) => !!a.flush,
@@ -97,6 +107,14 @@ function initLitterApp(doc, win, data) {
         ol.append(li);
       }
       result.append(ol);
+      if (res.explain.length) {
+        // Каждый вид — отдельным пунктом: внутри фразы уже есть «;» (свойства; слой).
+        const box = el('div', 'explain');
+        const ul = el('ul');
+        for (const line of res.explain) ul.append(el('li', null, line));
+        box.append(el('strong', null, 'Чем отличаются:'), ul);
+        result.append(box);
+      }
     } else {
       result.append(el('p', 'note', res.empty));
     }

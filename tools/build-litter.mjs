@@ -27,7 +27,10 @@ const TYPE_WORDS = {
 // Признак «с углём»: уголь держит запах, его поднимает причина «Пахнет». Кириллица в «Сarbon» — тоже carbon.
 // Слово целиком с начала: «треугольный», «прямоугольный» не в счёт.
 export const CARBON = /(?<![а-яё])(?:уголь|угол(?![а-яё])|угл[её]м|угл[яю])|[cс]arbon/i;
-const TAGS = ['carbon'];
+// «Без запаха» — по названию: прямо «без запаха / без отдушек / нейтральный» или «натуральный / natural / original»,
+// если рядом нет «аромат» (Tofu Natural с ароматом лаванды — с запахом). Котёнку такие первыми (владелец 04.12.2026).
+export const unscented = (name) => /без запаха|без отдушек|нейтральн/i.test(name) || (/натуральн|natural|original/i.test(name) && !/аромат/i.test(name));
+const TAGS = ['carbon', 'unscented'];
 const typesIn = (s) => Object.keys(TYPE_WORDS).filter((t) => TYPE_WORDS[t].test(s));
 export function typeOf(name, description) {
   const byName = typesIn(name);
@@ -123,7 +126,8 @@ export function buildLitter(rows, owner) {
       clumping: over.clumping ?? p.clumping ?? t.clumping,
       price,
       sizes: [...(over.sizes || p.sizes || [])].sort(bySize),
-      tags: p.carbon || CARBON.test(over.name || p.name) ? ['carbon'] : [],
+      // Признаки по названию плюс дописанные владельцем (Сима без запаха, хотя в названии этого нет).
+      tags: [...new Set([p.carbon || CARBON.test(over.name || p.name) ? 'carbon' : null, unscented(over.name || p.name) ? 'unscented' : null, ...(over.tags || [])].filter(Boolean))],
       kittenOk: p.type !== 'silica' || owner.kittenOk.ids.includes(p.id),
       source: p.source,
     };
@@ -137,30 +141,46 @@ export function buildLitter(rows, owner) {
   for (const id of [...owner.kittenOk.ids, ...Object.keys(owner.products).filter((k) => k !== 'note')]) {
     if (!items.some((i) => i.id === id)) throw new Error(`litter-overrides.json: товара ${id} нет в каталоге`);
   }
-  // Причины смены ссылаются на виды и товары каталога: опечатка в id или виде — сборку останавливаем.
+  for (const it of items) for (const tag of it.tags) if (!TAGS.includes(tag)) throw new Error(`litter-overrides.json: товар ${it.id}: признака ${tag} нет (есть: ${TAGS.join(', ')})`);
+  // Причины смены и правила для котёнка ссылаются на виды, признаки и товары каталога: опечатка — сборку останавливаем.
+  const checkSteps = (where, steps) => {
+    for (const step of steps) {
+      for (const tag of step.tags || []) if (!TAGS.includes(tag)) throw new Error(`litter-overrides.json: ${where}: признака ${tag} нет (есть: ${TAGS.join(', ')})`);
+      for (const id of step.ids || []) if (!items.some((i) => i.id === id)) throw new Error(`litter-overrides.json: ${where}: товара ${id} нет в каталоге`);
+      for (const ty of step.types || []) if (!owner.types[ty]) throw new Error(`litter-overrides.json: ${where}: вида ${ty} нет`);
+    }
+  };
   const reasons = {};
   for (const [k, v] of Object.entries(owner.reasons)) {
     if (k === 'note') continue;
     if (!v.label) throw new Error(`litter-overrides.json: у причины ${k} нет label`);
-    for (const step of v.lift) {
-      for (const tag of step.tags || []) if (!TAGS.includes(tag)) throw new Error(`litter-overrides.json: причина ${k}: признака ${tag} нет (есть: ${TAGS.join(', ')})`);
-      for (const id of step.ids || []) if (!items.some((i) => i.id === id)) throw new Error(`litter-overrides.json: причина ${k}: товара ${id} нет в каталоге`);
-      for (const ty of step.types || []) if (!owner.types[ty]) throw new Error(`litter-overrides.json: причина ${k}: вида ${ty} нет`);
-    }
+    if ('want' in v && !v.want) throw new Error(`litter-overrides.json: у причины ${k} пустой want`);
+    checkSteps(`причина ${k}`, v.lift);
     reasons[k] = v;
   }
+  if (!owner.switching || !owner.switching.say) throw new Error('litter-overrides.json: нет switching.say — совета, как перевести на новый наполнитель');
+  const switching = { say: owner.switching.say };
+  const kittenRules = owner.kitten;
+  if (!kittenRules || !kittenRules.say || !kittenRules.idsSay) throw new Error('litter-overrides.json: нет kitten.say или kitten.idsSay — строк, почему котёнку это первым');
+  checkSteps('kitten.lift', kittenRules.lift || []);
+  checkSteps('kitten.prefer', kittenRules.prefer || []);
+  const kitten = { lift: kittenRules.lift || [], prefer: kittenRules.prefer || [], say: kittenRules.say, idsSay: kittenRules.idsSay };
   const types = {};
-  for (const [k, v] of Object.entries(owner.types)) if (k !== 'note') types[k] = { label: v.label, natural: v.natural, flushable: v.flushable, price: v.price };
-  return { types, items, reasons, review };
+  for (const [k, v] of Object.entries(owner.types)) {
+    if (k === 'note') continue;
+    if (!v.diff) throw new Error(`litter-overrides.json: у вида ${k} нет diff — строки «Чем отличаются»`);
+    types[k] = { label: v.label, natural: v.natural, flushable: v.flushable, price: v.price, diff: v.diff };
+  }
+  return { types, items, reasons, switching, kitten, review };
 }
 
 function main(xlsxPath) {
   const owner = readJson('data/owner/litter-overrides.json');
   const rows = readSheet(xlsxPath, 'Товары').slice(4).filter((r) => String(r[COL.category] ?? '').trim() === CATEGORY);
-  const { types, items, reasons, review } = buildLitter(rows, owner);
+  const { types, items, reasons, switching, kitten, review } = buildLitter(rows, owner);
 
   const today = new Date().toISOString().slice(0, 10);
-  writeFileSync(join(root, 'data/litter.json'), JSON.stringify({ updated: today, types, items, reasons }, null, 1)
+  writeFileSync(join(root, 'data/litter.json'), JSON.stringify({ updated: today, types, items, reasons, switching, kitten }, null, 1)
     .replace(/\[\s+("[^"\]]*"(?:,\s+"[^"\]]*")*)\s+\]/g, (m, inner) => '[' + inner.replace(/,\s+/g, ', ') + ']') + '\n');
 
   const q = (s) => '"' + String(s ?? '').replace(/"/g, '""').replace(/\s+/g, ' ') + '"';

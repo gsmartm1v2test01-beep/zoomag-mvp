@@ -285,7 +285,9 @@ check('подбор наполнителя: бюджет меняет поряд
     const any = LP.pick({ ...base, budget: 'any' }, litter).items;
     assert(cheap.length === any.length && mid.length === any.length, `${pet}/${current}: ${cheap.length}/${mid.length}/${any.length}`);
     // Вид не известен: сначала дешёвые виды (бентонит), внутри вида — дешёвые марки.
-    assert(cheap[0].type === 'bentonite' && cheap[0].price === 1, `${pet}/${current} подешевле: ${cheap.map((i) => i.id)}`);
+    // Котёнку — сначала натуральные (владелец 04.12.2026), бюджет — среди них.
+    if (pet === 'kitten') assert(litter.types[cheap[0].type].natural || cheap[0].id === 'cat-step-dlya-kotyat', `${pet}/${current} подешевле: ${cheap.map((i) => i.id)}`);
+    else assert(cheap[0].type === 'bentonite' && cheap[0].price === 1, `${pet}/${current} подешевле: ${cheap.map((i) => i.id)}`);
     const tp = (i) => litter.types[i.type].price;
     assert(cheap.every((i, k) => k === 0 || tp(cheap[k - 1]) <= tp(i)), `${pet}/${current} подешевле, виды: ${cheap.map(tp)}`);
     assert(tp(mid[0]) === 2 && mid[0].price === 2, `${pet}/${current} средний: ${mid.map((i) => i.id)}`);
@@ -385,6 +387,125 @@ check('подбор наполнителя: причины меняют толь
   assert(avoids.why.includes('Если кошка перестала ходить в лоток внезапно — покажите её ветеринару. Если дело в наполнителе, напишите нам, подберём вместе'), `строка про ветеринара: ${avoids.why}`);
   // Владелец 03.12.2026: предложить дополнительный вариант — второй лоток с новым наполнителем.
   assert(/второй лоток/.test(avoids.why), `совет про второй лоток: ${avoids.why}`);
+});
+// Тикет #21, вопрос из чата «Какой наполнитель лучше, если в квартире несколько котов?» (владелец 04.12.2026).
+check('подбор наполнителя: «Кошек несколько» — сначала с углём, потом бентонит; продавец видит', () => {
+  const r = LP.pick({ pet: 'adult', current: 'unknown', form: 'any', base: 'any', flush: 'no', budget: 'any', wants: ['many'] }, litter);
+  assert((r.items[0].tags || []).includes('carbon'), `первым не уголь: ${ids(r)}`);
+  const a = { pet: 'adult', current: 'unknown', form: 'any', base: 'any', flush: 'no', budget: 'any', wants: ['many'] };
+  assert(/важно: кошек несколько/.test(LP.message(a, LP.pick(a, litter))), 'нет «кошек несколько» в тексте для чата');
+  const c = { pet: 'adult', current: 'tofu', keep: 'change', reasons: ['many'] };
+  assert(/хочу сменить — не справляется с несколькими кошками/.test(LP.message(c, LP.pick(c, litter))), 'нет причины в тексте для чата');
+});
+// Тикет #21, вопрос из чата «Какой наполнитель безопаснее для котёнка?» (владелец 04.12.2026):
+// котёнку сначала натуральные, среди них — без запаха; бентонит не убираем, только опускаем.
+check('наполнители: признак «без запаха» ставит сборка по названию', () => {
+  const got = litter.items.filter((i) => (i.tags || []).includes('unscented')).map((i) => i.id).sort();
+  const want = ['benek-bez-zapakha', 'benek-compact-natural', 'benek-corn-cat-natural-ultra-bez-zapakha', 'benek-naturalny', 'benek-naturalnyy',
+    'benek-standard-naturalny', 'cat-step-arctic-blue-bez-zapakha', 'cat-step-grey-original', 'cat-step-tofu-original-bez-otdushek',
+    'elegant-cat-zvezdnyy-pesok-bez-zapakha', 'for-cats-s-bez-zapakha', 'for-cats-tofu-natural-bez-zapakha', 'murkel-neytralnyy-bentonite',
+    'murkel-neytralnyy-silica', 'murkel-tofu-neytralnyy', 'ro-cat-bez-zapakha',
+    'sima-drevesnyy'].sort(); // Сима без запаха — со слов владельца 04.12.2026, в названии этого нет
+  assert(got.join() === want.join(), `без запаха: лишние ${got.filter((x) => !want.includes(x))}, нет ${want.filter((x) => !got.includes(x))}`);
+});
+check('подбор наполнителя: котёнку без нынешнего вида — сначала натуральные без запаха, и строка почему', () => {
+  const natural = (it) => litter.types[it.type].natural || it.id === 'cat-step-dlya-kotyat';
+  for (const current of ['none', 'unknown']) for (const budget of ['any', 'cheap', 'mid']) {
+    const r = LP.pick({ pet: 'kitten', current, form: 'any', base: 'any', flush: 'no', budget }, litter);
+    assert(r.items.every(natural), `${current}/${budget}: не только натуральные: ${ids(r)}`);
+    assert(r.items.filter((it) => it.id !== 'cat-step-dlya-kotyat').every((it) => it.tags.includes('unscented')), `${current}/${budget}: есть с запахом: ${ids(r)}`);
+    assert(r.why.includes('натуральные без ароматов'), `${current}/${budget}: нет строки про котёнка: ${r.why}`);
+  }
+  // Cat Step «для котят» сделан для котят — владелец 04.12.2026: поднимаем, котёнку он в подборке.
+  for (const budget of ['any', 'cheap', 'mid']) {
+    const r = LP.pick({ pet: 'kitten', current: 'none', form: 'any', base: 'any', flush: 'no', budget }, litter);
+    assert(ids(r).includes('cat-step-dlya-kotyat'), `${budget}: нет Cat Step для котят: ${ids(r)}`);
+  }
+  // Подешевле — Сима (₽, без запаха) котёнку в подборке.
+  const cheapK = LP.pick({ pet: 'kitten', current: 'none', form: 'any', base: 'any', flush: 'no', budget: 'cheap' }, litter);
+  assert(ids(cheapK).includes('sima-drevesnyy'), `котёнок подешевле, нет Симы: ${ids(cheapK)}`);
+  // «Только бентонит» котёнку — бентонит остаётся, первым Cat Step для котят.
+  const bent = LP.pick({ pet: 'kitten', current: 'none', form: 'any', base: 'bentonite', budget: 'any' }, litter);
+  assert(bent.items.length && bent.items.every((it) => it.type === 'bentonite') && bent.items[0].id === 'cat-step-dlya-kotyat', `котёнок, бентонит: ${ids(bent)}`);
+  // Котёнок уже на своём виде и тот устраивает — ничего не меняем; взрослой кошке — тоже без изменений.
+  const keep = (pet) => ids(LP.pick({ pet, current: 'bentonite', keep: 'yes' }, litter)).join();
+  assert(keep('kitten') === keep('adult'), `котёнку на бентоните поменяли выдачу: ${keep('kitten')}`);
+  const adult = LP.pick({ pet: 'adult', current: 'unknown', form: 'any', base: 'any', flush: 'no', budget: 'any' }, litter);
+  assert(!adult.why.includes('Котёнку'), 'строка про котёнка у взрослой кошки');
+});
+// Ревью #21: строки котёнку говорят только про то, что правда показали.
+check('подбор наполнителя: котёнку — строка про натуральные и про Cat Step «для котят», только если они показаны', () => {
+  const NATURAL = /натуральные без ароматов/;
+  const FOR_KITTENS = /Cat Step «для котят»/;
+  const kit = (more) => LP.pick({ pet: 'kitten', current: 'unknown', form: 'any', base: 'any', flush: 'no', budget: 'any', ...more }, litter);
+  // Только бентонит: натуральных нет — про них молчим, Cat Step для котят показан — про него говорим.
+  const bent = kit({ base: 'bentonite' });
+  assert(!NATURAL.test(bent.why) && FOR_KITTENS.test(bent.why), `бентонит: ${bent.why}`);
+  // Натуральный и смываемый: Cat Step для котят (бентонит) не показан — про него молчим.
+  const flush = kit({ base: 'natural', flush: 'yes' });
+  assert(NATURAL.test(flush.why) && !FOR_KITTENS.test(flush.why), `натуральный: ${flush.why}`);
+  // Котёнок меняет бентонит: правило котёнка действует (выбирает новый), но бентонита и Cat Step для котят нет.
+  const change = LP.pick({ pet: 'kitten', current: 'bentonite', keep: 'change', reasons: ['smell'], form: 'any', base: 'any', flush: 'no', budget: 'any' }, litter);
+  assert(change.items.every((it) => it.type !== 'bentonite') && litter.types[change.items[0].type].natural, `меняет бентонит: ${ids(change)}`);
+  assert(NATURAL.test(change.why) && !FOR_KITTENS.test(change.why), `меняет бентонит: ${change.why}`);
+  // Котёнку силикагель не предлагаем — так и говорим, даже рядом со строкой про натуральные.
+  assert(/кроме мелкого «Звёздного песка»/.test(kit({}).why), `нет строки про силикагель: ${kit({}).why}`);
+  // «Чтобы не пахло» у котёнка: подъёмы складываются — первым тофу с углём, Cat Step для котят выше угольного бентонита.
+  const smell = ids(kit({ wants: ['smell'] }));
+  assert(smell[0] === 'cat-step-s-aktivirovannym-uglem' && smell[1] === 'cat-step-dlya-kotyat', `котёнок, не пахло: ${smell}`);
+});
+// Тикет #21, вопрос из чата «Что лучше контролирует запах?» (владелец 04.12.2026): кто не знает свой наполнитель
+// или ещё без лотка, отмечает «Что для вас важнее?» — те же причины и те же подъёмы, что у «Хочу сменить».
+const fresh = (wants, more = {}) => LP.pick({ pet: 'adult', current: 'unknown', form: 'any', base: 'any', flush: 'no', budget: 'any', wants, ...more }, litter);
+check('подбор наполнителя: «важнее — чтобы не пахло» без нынешнего вида — сначала с углём, потом силикагель', () => {
+  for (const current of ['unknown', 'none']) {
+    const r = fresh(['smell'], { current });
+    assert((r.items[0].tags || []).includes('carbon'), `${current}: первым не уголь: ${ids(r)}`);
+    const firstSilica = r.items.findIndex((it) => it.type === 'silica');
+    const lastCarbon = r.items.map((it) => (it.tags || []).includes('carbon')).lastIndexOf(true);
+    assert(firstSilica < 0 || lastCarbon < firstSilica, `${current}: силикагель выше угля: ${ids(r)}`);
+    assert(/важнее/.test(r.why), `${current}: «почему» не говорит про важное: ${r.why}`);
+  }
+});
+check('подбор наполнителя: «Что для вас важнее?» — без «не ходит в лоток»; пропуск ничего не меняет; в тексте для чата', () => {
+  assert(!litter.reasons.avoids.want, '«не ходит в лоток» не должна быть в «Что для вас важнее?»');
+  for (const r of ['smell', 'dust', 'scatter', 'clump', 'heavy', 'price']) assert(litter.reasons[r].want, `у ${r} нет want`);
+  assert(ids(fresh([])).join() === ids(fresh(undefined)).join(), 'пустой выбор поменял выдачу');
+  assert(ids(fresh(['avoids'])).join() === ids(fresh([])).join(), '«не ходит в лоток» как важное поменял выдачу');
+  const light = fresh(['heavy']);
+  assert(!['bentonite'].includes(light.items[0].type), `«лёгкий» — первым бентонит: ${ids(light)}`);
+  const a = { pet: 'adult', current: 'unknown', form: 'any', base: 'any', flush: 'no', budget: 'any', wants: ['smell', 'heavy'] };
+  assert(/важно: чтобы не пахло, лёгкий/.test(LP.message(a, LP.pick(a, litter))), `текст для чата: ${LP.message(a, LP.pick(a, litter))}`);
+  // При известном виде «важнее» не учитывается: там свои «устраивает» и «что не подошло».
+  const keep = LP.pick({ pet: 'adult', current: 'tofu', keep: 'yes', wants: ['smell'] }, litter);
+  assert(ids(keep).join() === ids(LP.pick({ pet: 'adult', current: 'tofu', keep: 'yes' }, litter)).join(), '«важнее» сработало при известном виде');
+  // «Лёгкий» при основе «бентонит» поднять нечего — «почему» так и говорит, а не молчит.
+  const nothing = fresh(['heavy'], { base: 'bentonite' });
+  assert(/«лёгкий» .*ничего не нашлось/.test(nothing.why) && !/Сначала то, что для вас важнее/.test(nothing.why), `лёгкий + бентонит: ${nothing.why}`);
+});
+// Тикет #21, вопрос из чата «Какой тип выбрать?» (владелец 04.12.2026): под подборкой — чем отличаются показанные виды.
+check('подбор наполнителя: «Чем отличаются» — по фразе на каждый показанный вид; один вид — строки нет', () => {
+  const r = LP.pick({ pet: 'adult', current: 'unknown', form: 'any', base: 'any', flush: 'no', budget: 'any' }, litter);
+  assert(r.types.length > 1, `ожидались разные виды: ${r.types}`);
+  assert(r.explain.length === r.types.length, `строк ${r.explain.length}, видов ${r.types.length}`);
+  r.types.forEach((t, i) => assert(r.explain[i].startsWith(t + ' — '), `строка ${i}: ${r.explain[i]}`));
+  assert(r.explain.some((s) => s === 'бентонит — самый недорогой, хорошо комкуется, но тяжёлый и в унитаз нельзя; слой 5–7 см, тоньше — комки прилипают ко дну'), `текст бентонита: ${r.explain}`);
+  const one = LP.pick({ pet: 'adult', current: 'tofu', keep: 'yes' }, litter);
+  assert(one.explain.length === 0, `один вид, а есть «чем отличаются»: ${one.explain}`);
+});
+// Тикет #21, вопрос из чата «Как перевести на другой наполнитель?» (владелец 04.12.2026):
+// совет про второй лоток — всем, кто меняет наполнитель, по любой причине, и один раз.
+check('подбор наполнителя: «хочу сменить» — совет, как перевести, один раз; без смены совета нет', () => {
+  // «Можно ли смешивать?» — владелец 04.12.2026: не смешивать.
+  const ADVICE = 'Как перевести: поставьте рядом второй лоток с новым наполнителем и не убирайте сразу старый — кошка выберет сама. Старый и новый не смешивайте.';
+  for (const rs of [['smell'], ['price'], ['avoids'], ['smell', 'avoids']]) {
+    const r = change('bentonite', rs);
+    assert(r.why.split(ADVICE).length === 2, `${rs}: совет «как перевести» не ровно один раз: ${r.why}`);
+    assert((r.why.match(/второй лоток/g) || []).length === 1, `${rs}: второй лоток повторяется: ${r.why}`);
+  }
+  for (const a of [{ pet: 'adult', current: 'bentonite', keep: 'yes' }, { pet: 'adult', current: 'unknown' }, { pet: 'kitten', current: 'none' }]) {
+    assert(!LP.pick(a, litter).why.includes('второй лоток'), `без смены есть совет: ${JSON.stringify(a)}`);
+  }
 });
 check('подбор наполнителя: текст для чата — «сейчас бентонит, хочу сменить — пахнет, пылит»', () => {
   const a = { pet: 'adult', current: 'bentonite', keep: 'change', reasons: ['smell', 'dust'] };

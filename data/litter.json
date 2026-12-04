@@ -1,35 +1,40 @@
 {
- "updated": "2026-12-03",
+ "updated": "2026-12-04",
  "types": {
   "bentonite": {
    "label": "бентонит",
    "natural": false,
    "flushable": false,
-   "price": 1
+   "price": 1,
+   "diff": "самый недорогой, хорошо комкуется, но тяжёлый и в унитаз нельзя; слой 5–7 см, тоньше — комки прилипают ко дну"
   },
   "tofu": {
    "label": "тофу",
    "natural": true,
    "flushable": true,
-   "price": 3
+   "price": 3,
+   "diff": "лёгкий, почти не пылит, комочки можно смывать в унитаз; слой 5–7 см"
   },
   "corn": {
    "label": "кукуруза",
    "natural": true,
    "flushable": true,
-   "price": 2
+   "price": 2,
+   "diff": "лёгкая, натуральная, можно смывать; слой 5–7 см"
   },
   "wood": {
    "label": "древесный",
    "natural": true,
    "flushable": true,
-   "price": 2
+   "price": 2,
+   "diff": "недорогой и натуральный, можно смывать; гранулы растаскивает по дому; слой: комкующийся 5–7 см, впитывающие гранулы (Сима) 3–5 см"
   },
   "silica": {
    "label": "силикагель",
    "natural": false,
    "flushable": false,
-   "price": 3
+   "price": 3,
+   "diff": "впитывает запах, меняется реже, тяжёлый; в унитаз нельзя; слой 3–4 см"
   }
  },
  "items": [
@@ -65,7 +70,7 @@
    "clumping": true,
    "price": 3,
    "sizes": ["6 л", "12 л"],
-   "tags": [],
+   "tags": ["unscented"],
    "kittenOk": true,
    "source": "wb"
   },
@@ -125,7 +130,7 @@
    "clumping": true,
    "price": 2,
    "sizes": ["10 л"],
-   "tags": [],
+   "tags": ["unscented"],
    "kittenOk": true,
    "source": "wb"
   },
@@ -137,7 +142,7 @@
    "clumping": true,
    "price": 2,
    "sizes": ["7 л", "14 л"],
-   "tags": [],
+   "tags": ["unscented"],
    "kittenOk": true,
    "source": "wb"
   },
@@ -149,7 +154,7 @@
    "clumping": true,
    "price": 2,
    "sizes": ["5 л"],
-   "tags": [],
+   "tags": ["unscented"],
    "kittenOk": true,
    "source": "wb"
   },
@@ -161,7 +166,7 @@
    "clumping": true,
    "price": 2,
    "sizes": ["10 л"],
-   "tags": [],
+   "tags": ["unscented"],
    "kittenOk": true,
    "source": "wb"
   },
@@ -209,7 +214,7 @@
    "clumping": false,
    "price": 3,
    "sizes": ["3,8 л", "7,6 л", "15,2 л"],
-   "tags": [],
+   "tags": ["unscented"],
    "kittenOk": false,
    "source": "wb"
   },
@@ -329,7 +334,7 @@
    "clumping": true,
    "price": 2,
    "sizes": ["7 л"],
-   "tags": [],
+   "tags": ["unscented"],
    "kittenOk": true,
    "source": "wb"
   },
@@ -449,7 +454,7 @@
    "clumping": true,
    "price": 3,
    "sizes": ["4 кг", "8 кг"],
-   "tags": [],
+   "tags": ["unscented"],
    "kittenOk": true,
    "source": "wb"
   },
@@ -593,7 +598,7 @@
    "clumping": false,
    "price": 2,
    "sizes": ["4 л"],
-   "tags": [],
+   "tags": ["unscented"],
    "kittenOk": false,
    "source": "wb"
   },
@@ -617,7 +622,7 @@
    "clumping": true,
    "price": 1,
    "sizes": ["6 л", "12 л"],
-   "tags": [],
+   "tags": ["unscented"],
    "kittenOk": true,
    "source": "wb"
   },
@@ -629,7 +634,7 @@
    "clumping": true,
    "price": 1,
    "sizes": ["5 л", "10 л", "20 л"],
-   "tags": [],
+   "tags": ["unscented"],
    "kittenOk": true,
    "source": "wb"
   },
@@ -749,7 +754,7 @@
    "clumping": false,
    "price": 2,
    "sizes": ["7,6 л"],
-   "tags": [],
+   "tags": ["unscented"],
    "kittenOk": true,
    "source": "wb"
   },
@@ -761,7 +766,7 @@
    "clumping": true,
    "price": 2,
    "sizes": ["6 л"],
-   "tags": [],
+   "tags": ["unscented"],
    "kittenOk": true,
    "source": "wb"
   },
@@ -833,7 +838,7 @@
    "clumping": true,
    "price": 1,
    "sizes": ["5 л", "10 л"],
-   "tags": [],
+   "tags": ["unscented"],
    "kittenOk": true,
    "source": "wb"
   },
@@ -881,7 +886,7 @@
    "clumping": false,
    "price": 1,
    "sizes": ["4 л"],
-   "tags": [],
+   "tags": ["unscented"],
    "kittenOk": false,
    "source": "wb"
   },
@@ -1085,7 +1090,7 @@
    "clumping": true,
    "price": 3,
    "sizes": ["7 л"],
-   "tags": [],
+   "tags": ["unscented"],
    "kittenOk": true,
    "source": "wb"
   },
@@ -1121,7 +1126,7 @@
    "clumping": false,
    "price": 1,
    "sizes": ["3 кг", "7 кг", "15 кг"],
-   "tags": [],
+   "tags": ["unscented"],
    "kittenOk": true,
    "source": "manual"
   }
@@ -1129,6 +1134,7 @@
  "reasons": {
   "smell": {
    "label": "Пахнет",
+   "want": "Чтобы не пахло",
    "lift": [
     {
      "tags": ["carbon"]
@@ -1140,6 +1146,7 @@
   },
   "dust": {
    "label": "Пылит",
+   "want": "Чтобы не пылил",
    "lift": [
     {
      "types": ["tofu", "corn", "wood"]
@@ -1148,6 +1155,7 @@
   },
   "scatter": {
    "label": "Растаскивает по дому",
+   "want": "Чтобы не растаскивался и не лип к лапам",
    "lift": [
     {
      "types": ["wood"]
@@ -1156,10 +1164,11 @@
      "types": ["tofu"]
     }
    ],
-   "note": "весь древесный — и Сима, и Benek Pinio (владелец 03.12.2026), тофу следом"
+   "note": "весь древесный — и Сима, и Benek Pinio (владелец 03.12.2026), тофу следом; want — и про лапы длинношёрстных (вопрос из чата, владелец 04.12.2026)"
   },
   "clump": {
    "label": "Плохо комкуется",
+   "want": "Чтобы хорошо комковался",
    "lift": [
     {
      "types": ["bentonite", "tofu"]
@@ -1168,6 +1177,7 @@
   },
   "heavy": {
    "label": "Тяжело носить",
+   "want": "Лёгкий",
    "lift": [
     {
      "types": ["tofu", "corn", "wood", "silica"]
@@ -1176,6 +1186,7 @@
   },
   "price": {
    "label": "Дорого",
+   "want": "Недорогой",
    "lift": [
     {
      "ids": ["sima-drevesnyy"]
@@ -1185,10 +1196,42 @@
     }
    ]
   },
+  "many": {
+   "label": "Не справляется с несколькими кошками",
+   "want": "Кошек несколько",
+   "lift": [
+    {
+     "tags": ["carbon"]
+    },
+    {
+     "types": ["bentonite"]
+    }
+   ],
+   "note": "запах от нескольких кошек сильнее, расход больше: сначала с углём, потом бентонит (вопрос из чата, владелец 04.12.2026)"
+  },
   "avoids": {
    "label": "Кошка не ходит в лоток",
    "lift": [],
-   "say": "Если кошка перестала ходить в лоток внезапно — покажите её ветеринару. Если дело в наполнителе, напишите нам, подберём вместе. Новый наполнитель лучше дать дополнительно: поставьте рядом второй лоток с ним и не убирайте сразу старый — кошка выберет сама."
+   "say": "Если кошка перестала ходить в лоток внезапно — покажите её ветеринару. Если дело в наполнителе, напишите нам, подберём вместе."
   }
+ },
+ "switching": {
+  "say": "Как перевести: поставьте рядом второй лоток с новым наполнителем и не убирайте сразу старый — кошка выберет сама. Старый и новый не смешивайте."
+ },
+ "kitten": {
+  "lift": [
+   {
+    "types": ["tofu", "corn", "wood"],
+    "ids": ["cat-step-dlya-kotyat"]
+   }
+  ],
+  "prefer": [
+   {
+    "tags": ["unscented"],
+    "ids": ["cat-step-dlya-kotyat"]
+   }
+  ],
+  "say": "Котёнку — натуральные без ароматов: котята пробуют наполнитель на зуб, а натуральный не навредит, если проглотит.",
+  "idsSay": "Cat Step «для котят» сделан специально для котят."
  }
 }
