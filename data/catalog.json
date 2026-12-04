@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03",
+ "updated": "2026-12-04",
  "foods": [
   {
    "id": "advance-cat-sterilised-s-indeykoy",
@@ -521,7 +521,7 @@
    "type": "dry",
    "class": "superpremium",
    "age": ["adult"],
-   "purpose": ["sterilised"],
+   "purpose": ["sterilised", "sensitive"],
    "protein": ["turkey", "fish"],
    "allergens": {
     "chicken": false,
@@ -537,7 +537,7 @@
    "inStock": true,
    "source": {
     "age": "название",
-    "purpose": "название",
+    "purpose": "владелец",
     "protein": "название",
     "allergens": "не разобран",
     "class": "таблица владельца: Явное указание · описание",
@@ -551,7 +551,7 @@
    "type": "dry",
    "class": "superpremium",
    "age": ["adult"],
-   "purpose": ["sterilised"],
+   "purpose": ["sterilised", "sensitive"],
    "protein": ["turkey"],
    "allergens": {
     "chicken": false,
@@ -567,7 +567,7 @@
    "inStock": true,
    "source": {
     "age": "название",
-    "purpose": "название",
+    "purpose": "владелец",
     "protein": "название",
     "allergens": "не разобран",
     "class": "таблица владельца: Явное указание · описание",
@@ -581,7 +581,7 @@
    "type": "dry",
    "class": "superpremium",
    "age": ["adult"],
-   "purpose": ["sterilised", "urinary"],
+   "purpose": ["sterilised", "urinary", "sensitive"],
    "protein": ["turkey", "duck"],
    "allergens": {
     "chicken": true,
@@ -597,7 +597,7 @@
    "inStock": true,
    "source": {
     "age": "название",
-    "purpose": "название",
+    "purpose": "владелец",
     "protein": "название",
     "allergens": "не разобран",
     "class": "таблица владельца: В названии и описании нет указания",
@@ -882,7 +882,7 @@
    "type": "dry",
    "class": "holistic",
    "age": ["adult"],
-   "purpose": ["sterilised"],
+   "purpose": ["sterilised", "sensitive"],
    "protein": ["chicken", "duck"],
    "allergens": {
     "chicken": true,
@@ -898,7 +898,7 @@
    "inStock": true,
    "source": {
     "age": "название",
-    "purpose": "название",
+    "purpose": "владелец",
     "protein": "название",
     "allergens": "не разобран",
     "class": "таблица владельца: Явное указание · название",
@@ -954,13 +954,14 @@
    "compositionParsed": true,
    "grainFree": true,
    "size": null,
-   "tags": [],
+   "tags": ["joints"],
    "inStock": true,
    "source": {
     "age": "название",
     "purpose": "название",
     "protein": "название",
     "size": "название",
+    "tags": "joints — состав",
     "allergens": "состав из описания WB",
     "class": "таблица владельца: В названии и описании нет указания",
     "line": "название, автоматически",
@@ -1003,7 +1004,7 @@
    "type": "dry",
    "class": "holistic",
    "age": ["adult"],
-   "purpose": [],
+   "purpose": ["sensitive"],
    "protein": ["chicken"],
    "allergens": {
     "chicken": true,
@@ -1019,7 +1020,7 @@
    "inStock": true,
    "source": {
     "age": "название",
-    "purpose": "название",
+    "purpose": "владелец",
     "protein": "название",
     "size": "название",
     "allergens": "не разобран",
@@ -1035,7 +1036,7 @@
    "type": "dry",
    "class": "holistic",
    "age": ["adult"],
-   "purpose": [],
+   "purpose": ["sensitive"],
    "protein": ["chicken"],
    "allergens": {
     "chicken": true,
@@ -1051,7 +1052,7 @@
    "inStock": true,
    "source": {
     "age": "название",
-    "purpose": "название",
+    "purpose": "владелец",
     "protein": "название",
     "allergens": "не разобран",
     "class": "таблица владельца: В названии и описании нет указания",
@@ -1066,7 +1067,7 @@
    "type": "dry",
    "class": "holistic",
    "age": ["adult"],
-   "purpose": [],
+   "purpose": ["sensitive"],
    "protein": ["chicken", "turkey", "duck"],
    "allergens": {
     "chicken": true,
@@ -1082,7 +1083,7 @@
    "inStock": true,
    "source": {
     "age": "название",
-    "purpose": "название",
+    "purpose": "владелец",
     "protein": "название",
     "allergens": "не разобран",
     "class": "таблица владельца: В названии и описании нет указания",
@@ -1097,7 +1098,7 @@
    "type": "dry",
    "class": "holistic",
    "age": ["adult"],
-   "purpose": ["skin-coat"],
+   "purpose": ["skin-coat", "sensitive"],
    "protein": ["lamb"],
    "allergens": {
     "chicken": false,
@@ -1113,7 +1114,7 @@
    "inStock": true,
    "source": {
     "age": "название",
-    "purpose": "название",
+    "purpose": "владелец",
     "protein": "название",
     "size": "название",
     "allergens": "не разобран",
@@ -1129,7 +1130,7 @@
    "type": "dry",
    "class": "holistic",
    "age": ["adult"],
-   "purpose": [],
+   "purpose": ["sensitive"],
    "protein": ["duck"],
    "allergens": {
     "chicken": false,
@@ -1145,7 +1146,7 @@
    "inStock": true,
    "source": {
     "age": "название",
-    "purpose": "название",
+    "purpose": "владелец",
     "protein": "название",
     "allergens": "не разобран; куриный жир не считаем аллергеном (класс холистик или суперпремиум)",
     "class": "таблица владельца: В названии и описании нет указания",
@@ -1296,13 +1297,14 @@
    "compositionParsed": false,
    "grainFree": true,
    "size": "mini",
-   "tags": [],
+   "tags": ["joints"],
    "inStock": true,
    "source": {
     "age": "название",
     "purpose": "название",
     "protein": "название",
     "size": "название",
+    "tags": "joints — состав",
     "allergens": "не разобран",
     "class": "таблица владельца: Холистик / Премиум",
     "line": "название, автоматически",
@@ -1327,13 +1329,14 @@
    "compositionParsed": false,
    "grainFree": false,
    "size": "mini",
-   "tags": [],
+   "tags": ["joints"],
    "inStock": true,
    "source": {
     "age": "название",
     "purpose": "название",
     "protein": "название",
     "size": "название",
+    "tags": "joints — состав",
     "allergens": "не разобран",
     "class": "таблица владельца: Явное указание · описание",
     "line": "название, автоматически",
@@ -1377,7 +1380,7 @@
    "type": "dry",
    "class": "superpremium",
    "age": ["adult"],
-   "purpose": ["sterilised"],
+   "purpose": ["sterilised", "sensitive"],
    "protein": ["tuna"],
    "allergens": {
     "chicken": true,
@@ -1393,7 +1396,7 @@
    "inStock": true,
    "source": {
     "age": "название",
-    "purpose": "название",
+    "purpose": "владелец",
     "protein": "название",
     "allergens": "не разобран",
     "class": "таблица владельца: В названии и описании нет указания",
@@ -1506,20 +1509,22 @@
     "grains": true
    },
    "chickenFat": false,
-   "compositionParsed": false,
+   "compositionParsed": true,
    "grainFree": false,
    "size": "mini",
-   "tags": ["monoprotein"],
+   "tags": ["monoprotein", "joints"],
    "inStock": true,
    "source": {
     "age": "название",
     "purpose": "название",
     "protein": "название",
     "size": "название",
+    "tags": "monoprotein — название; joints — состав",
     "allergens": "не разобран",
     "class": "таблица владельца: В названии и описании нет указания",
     "line": "название, автоматически",
-    "inStock": "по умолчанию: есть"
+    "inStock": "по умолчанию: есть",
+    "compositionParsed": "владелец"
    }
   },
   {
@@ -1561,13 +1566,13 @@
    "purpose": [],
    "protein": ["rabbit"],
    "allergens": {
-    "chicken": false,
+    "chicken": true,
     "beef": false,
     "fish": false,
     "grains": true
    },
-   "chickenFat": true,
-   "compositionParsed": false,
+   "chickenFat": false,
+   "compositionParsed": true,
    "grainFree": false,
    "size": null,
    "tags": ["monoprotein"],
@@ -1576,10 +1581,12 @@
     "age": "название",
     "purpose": "название",
     "protein": "название",
-    "allergens": "не разобран; куриный жир не считаем аллергеном (класс холистик или суперпремиум)",
+    "allergens": "владелец",
     "class": "таблица владельца: со слов владельца",
     "line": "название, автоматически",
-    "inStock": "по умолчанию: есть"
+    "inStock": "по умолчанию: есть",
+    "compositionParsed": "владелец",
+    "chickenFat": "владелец"
    }
   },
   {
@@ -1591,13 +1598,13 @@
    "purpose": [],
    "protein": ["salmon"],
    "allergens": {
-    "chicken": false,
+    "chicken": true,
     "beef": false,
     "fish": true,
     "grains": true
    },
-   "chickenFat": true,
-   "compositionParsed": false,
+   "chickenFat": false,
+   "compositionParsed": true,
    "grainFree": false,
    "size": null,
    "tags": ["monoprotein"],
@@ -1606,10 +1613,12 @@
     "age": "название",
     "purpose": "название",
     "protein": "название",
-    "allergens": "не разобран; куриный жир не считаем аллергеном (класс холистик или суперпремиум)",
+    "allergens": "владелец",
     "class": "таблица владельца: со слов владельца",
     "line": "название, автоматически",
-    "inStock": "по умолчанию: есть"
+    "inStock": "по умолчанию: есть",
+    "compositionParsed": "владелец",
+    "chickenFat": "владелец"
    }
   },
   {
@@ -1621,26 +1630,29 @@
    "purpose": [],
    "protein": ["lamb"],
    "allergens": {
-    "chicken": false,
+    "chicken": true,
     "beef": false,
     "fish": false,
     "grains": true
    },
-   "chickenFat": true,
-   "compositionParsed": false,
+   "chickenFat": false,
+   "compositionParsed": true,
    "grainFree": false,
    "size": null,
-   "tags": ["monoprotein"],
+   "tags": ["monoprotein", "joints"],
    "inStock": true,
    "source": {
     "age": "название",
     "purpose": "название",
     "protein": "название",
     "size": "название",
-    "allergens": "не разобран; куриный жир не считаем аллергеном (класс холистик или суперпремиум)",
+    "tags": "monoprotein — название; joints — состав",
+    "allergens": "владелец",
     "class": "таблица владельца: со слов владельца",
     "line": "название, автоматически",
-    "inStock": "по умолчанию: есть"
+    "inStock": "по умолчанию: есть",
+    "compositionParsed": "владелец",
+    "chickenFat": "владелец"
    }
   },
   {
@@ -1679,7 +1691,7 @@
    "type": "dry",
    "class": "superpremium",
    "age": ["adult"],
-   "purpose": ["sterilised"],
+   "purpose": ["sterilised", "sensitive"],
    "protein": ["chicken"],
    "allergens": {
     "chicken": true,
@@ -1695,7 +1707,7 @@
    "inStock": true,
    "source": {
     "age": "название",
-    "purpose": "название",
+    "purpose": "владелец",
     "protein": "название",
     "allergens": "не разобран",
     "class": "таблица владельца: со слов владельца",
@@ -1709,28 +1721,30 @@
    "type": "dry",
    "class": "superpremium",
    "age": ["adult"],
-   "purpose": ["sterilised"],
+   "purpose": ["sterilised", "sensitive"],
    "protein": ["beef"],
    "allergens": {
-    "chicken": false,
+    "chicken": true,
     "beef": true,
     "fish": true,
     "grains": true
    },
-   "chickenFat": true,
-   "compositionParsed": false,
+   "chickenFat": false,
+   "compositionParsed": true,
    "grainFree": false,
    "size": null,
    "tags": ["monoprotein"],
    "inStock": true,
    "source": {
     "age": "название",
-    "purpose": "название",
+    "purpose": "владелец",
     "protein": "название",
-    "allergens": "не разобран; куриный жир не считаем аллергеном (класс холистик или суперпремиум)",
+    "allergens": "владелец",
     "class": "таблица владельца: со слов владельца",
     "line": "название, автоматически",
-    "inStock": "по умолчанию: есть"
+    "inStock": "по умолчанию: есть",
+    "compositionParsed": "владелец",
+    "chickenFat": "владелец"
    }
   },
   {
@@ -1739,28 +1753,30 @@
    "type": "dry",
    "class": "superpremium",
    "age": ["adult"],
-   "purpose": ["sterilised"],
+   "purpose": ["sterilised", "sensitive"],
    "protein": ["duck"],
    "allergens": {
-    "chicken": false,
+    "chicken": true,
     "beef": false,
     "fish": false,
     "grains": true
    },
    "chickenFat": false,
-   "compositionParsed": false,
+   "compositionParsed": true,
    "grainFree": false,
    "size": null,
    "tags": ["monoprotein"],
    "inStock": true,
    "source": {
     "age": "название",
-    "purpose": "название",
+    "purpose": "владелец",
     "protein": "название",
-    "allergens": "не разобран",
+    "allergens": "владелец",
     "class": "таблица владельца: со слов владельца",
     "line": "название, автоматически",
-    "inStock": "по умолчанию: есть"
+    "inStock": "по умолчанию: есть",
+    "compositionParsed": "владелец",
+    "chickenFat": "владелец"
    }
   },
   {
@@ -1890,7 +1906,7 @@
    "type": "dry",
    "class": "superpremium",
    "age": ["adult"],
-   "purpose": ["sterilised"],
+   "purpose": ["sterilised", "sensitive"],
    "protein": ["chicken"],
    "allergens": {
     "chicken": true,
@@ -1906,7 +1922,7 @@
    "inStock": true,
    "source": {
     "age": "название",
-    "purpose": "название",
+    "purpose": "владелец",
     "protein": "название",
     "allergens": "не разобран",
     "class": "таблица владельца: со слов владельца",
@@ -1920,7 +1936,7 @@
    "type": "dry",
    "class": "superpremium",
    "age": ["adult"],
-   "purpose": ["sterilised"],
+   "purpose": ["sterilised", "sensitive"],
    "protein": ["chicken"],
    "allergens": {
     "chicken": true,
@@ -1936,7 +1952,7 @@
    "inStock": true,
    "source": {
     "age": "название",
-    "purpose": "название",
+    "purpose": "владелец",
     "protein": "название",
     "allergens": "состав с фото упаковки (фото(2)/изображение_viber_2026-12-03_18-38-19-339.jpg)",
     "class": "таблица владельца: со слов владельца",
@@ -2131,7 +2147,7 @@
    "type": "dry",
    "class": "superpremium",
    "age": ["adult"],
-   "purpose": ["sterilised"],
+   "purpose": ["sterilised", "sensitive"],
    "protein": ["salmon"],
    "allergens": {
     "chicken": false,
@@ -2147,7 +2163,7 @@
    "inStock": true,
    "source": {
     "age": "название",
-    "purpose": "название",
+    "purpose": "владелец",
     "protein": "название",
     "allergens": "состав с фото упаковки (фото(2)/изображение_viber_2026-12-03_18-38-19-463.jpg); куриный жир не считаем аллергеном (класс холистик или суперпремиум)",
     "class": "таблица владельца: В названии и описании нет указания",
@@ -2192,7 +2208,7 @@
    "type": "dry",
    "class": "superpremium",
    "age": ["adult"],
-   "purpose": ["sterilised"],
+   "purpose": ["sterilised", "sensitive"],
    "protein": ["lamb"],
    "allergens": {
     "chicken": false,
@@ -2208,7 +2224,7 @@
    "inStock": true,
    "source": {
     "age": "название",
-    "purpose": "название",
+    "purpose": "владелец",
     "protein": "название",
     "allergens": "состав из описания WB; куриный жир не считаем аллергеном (класс холистик или суперпремиум)",
     "class": "таблица владельца: Явное указание · описание | В названии и описании нет указания",
@@ -2234,13 +2250,14 @@
    "compositionParsed": true,
    "grainFree": true,
    "size": null,
-   "tags": [],
+   "tags": ["joints"],
    "inStock": true,
    "source": {
     "age": "название",
     "purpose": "название",
     "protein": "название",
     "size": "название",
+    "tags": "joints — состав",
     "allergens": "состав из описания WB; куриный жир не считаем аллергеном (класс холистик или суперпремиум)",
     "class": "таблица владельца: Явное указание · описание",
     "line": "название, автоматически",
@@ -2389,13 +2406,14 @@
    "compositionParsed": false,
    "grainFree": true,
    "size": null,
-   "tags": [],
+   "tags": ["joints"],
    "inStock": true,
    "source": {
     "age": "название",
     "purpose": "название",
     "protein": "название",
     "size": "название",
+    "tags": "joints — состав",
     "allergens": "не разобран; куриный жир не считаем аллергеном (класс холистик или суперпремиум)",
     "class": "таблица владельца: Явное указание · описание",
     "line": "название, автоматически",

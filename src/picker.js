@@ -21,6 +21,11 @@ const NEAR_CLASS = { holistic: ['superpremium'], premium: ['superpremium'], supe
 const ALLERGEN_LABEL = { chicken: 'курицы', beef: 'говядины', grains: 'злаков', fish: 'рыбы' };
 const SIZE_LABEL = { mini: 'для мелких пород', medium: 'для средних пород', large: 'для крупных пород' };
 
+// Хондропротекторы (признак joints) в корме — крупным, от 25 кг, и пожилым собакам (владелец 04.12.2026).
+function jointsFor(food, a) {
+  return a.species === 'dog' && (a.age === 'senior' || dogSize(a.weight) === 'large') && asList(food.tags).includes('joints');
+}
+
 // Размер собаки по весу: до 10 кг — мини, 10–25 кг — средняя, от 25 кг — крупная.
 function dogSize(kg) {
   if (kg < 10) return 'mini';
@@ -64,16 +69,24 @@ function normOf(normFood, a) {
   if (!normFood) return { text: null, source: null };
   const v = pickVariant(normFood, a.features);
   const r = v ? pickerCalc.normFor(v.points, a.weight) : null;
-  return { text: r ? pickerCalc.formatResult(r) : null, source: normFood.sourceNote, sourceKind: normFood.source };
+  return { text: r ? pickerCalc.formatResult(r) : null, grams: r ? (Math.round(r.lo) + Math.round(r.hi)) / 2 : null,
+    source: normFood.sourceNote, sourceKind: normFood.source };
+}
+
+// «Для пожилых (с 11 лет)»: возраст — из названия («Ageing 11+»), чтобы хозяин кошки 8 лет видел, что корм не для неё.
+function seniorLabel(name) {
+  const m = /(\d+)\s*\+/.exec(name || '');
+  return m ? `для пожилых (с ${m[1]} лет)` : 'для пожилых';
 }
 
 // «Почему подходит»: только признаки каталога, совпавшие с анкетой.
-function reasonsFor(food, a, allergens) {
+function reasonsFor(food, a, allergens, name) {
   const out = [];
   const p = asList(food.purpose);
   if (a.species === 'cat' && a.sterilised && p.includes('sterilised')) out.push('для стерилизованных');
-  if (a.age === 'senior' && asList(food.age).includes('senior')) out.push('для пожилых');
+  if (a.age === 'senior' && asList(food.age).includes('senior')) out.push(seniorLabel(name));
   if (a.species === 'dog' && food.size && food.size === dogSize(a.weight)) out.push(SIZE_LABEL[food.size]);
+  if (jointsFor(food, a)) out.push('с глюкозамином и хондроитином для суставов');
   if (a.features.includes('sensitive') && p.includes('sensitive')) out.push('для чувствительного пищеварения');
   if (a.features.includes('weight') && p.includes('weight')) out.push('для контроля веса');
   if (a.features.includes('hair') && p.includes('hairball')) out.push('для вывода шерсти');
@@ -133,9 +146,12 @@ function pick(answers, data) {
     let score = prefers.filter((r) => Object.entries(r.prefer).some(([field, values]) => overlaps(x.food[field], values))).length;
     if (a.age === 'senior' && asList(x.food.age).includes('senior')) score++;
     const norm = normOf(normsById.get(x.food.id), a);
-    return { ...x, score, norm, brand: normsById.get(x.food.id).brand, tie: hash(seed + x.food.id) };
+    // Корм под размер собаки — выше кормов для всех пород; следом — хондропротекторы тем, кому они нужны.
+    const sized = a.species === 'dog' && !!x.food.size;
+    const joints = jointsFor(x.food, a);
+    return { ...x, score, sized, joints, norm, brand: normsById.get(x.food.id).brand, tie: hash(seed + x.food.id) };
   });
-  scored.sort((p, q) => (p.nearest - q.nearest) || (q.score - p.score) || (!!q.norm.text - !!p.norm.text)
+  scored.sort((p, q) => (p.nearest - q.nearest) || (q.score - p.score) || (q.sized - p.sized) || (q.joints - p.joints) || (!!q.norm.text - !!p.norm.text)
     || ((q.norm.sourceKind === 'photo') - (p.norm.sourceKind === 'photo')) || (p.tie - q.tie));
 
   // 4. Первые MAX_ITEMS: не больше одного из линейки; «покажите разные» — не больше одного на класс.
@@ -158,25 +174,36 @@ function pick(answers, data) {
     return {
       id: x.food.id, brand: nf.brand, name: nf.name,
       class: x.food.class, classLabel: CLASS_LABEL[x.food.class] || null,
-      nearest: x.nearest, reasons: reasonsFor(x.food, a, allergens), norm: x.norm,
+      nearest: x.nearest, reasons: reasonsFor(x.food, a, allergens, nf.name), norm: x.norm,
     };
   });
 
-  // «Чем отличаются» — только если в подборке разные классы и у владельца есть текст для пары
+  // Пожилому, а корма для пожилых среди показанных нет (у собак в каталоге их нет совсем) — говорим,
+  // что показываем корма для взрослых (вопрос из чата «Как подобрать по возрасту?», владелец 04.12.2026).
+  const seniorShown = chosen.some((x) => asList(x.food.age).includes('senior'));
+  const seniorNone = a.age === 'senior' && items.length && !seniorShown && texts.seniorNone ? [texts.seniorNone[a.species]] : [];
+
+  // Нормы показанных кормов заметно разные (больше чем на 20 %) — объясняем: разная калорийность, кормить по норме
+  // своего корма (вопрос из чата «Что значат показатели и калорийность?», владелец 04.12.2026).
+  const grams = items.map((it) => it.norm.grams).filter(Boolean);
+  const normsDiffer = grams.length > 1 && Math.max(...grams) > Math.min(...grams) * 1.2 && texts.normsDiffer ? [texts.normsDiffer] : [];
+
+  // «Чем отличаются» — только если в подборке разные классы и у владельца есть текст для пары:
+  // соседние показанные классы (при трёх — премиум/суперпремиум и суперпремиум/холистик), в конце — texts.priceMyth.
   const shown = CLASS_ORDER.filter((c) => items.some((it) => it.class === c));
   const explain = [];
-  for (let i = 0; i < shown.length; i++)
-    for (let j = i + 1; j < shown.length; j++) {
-      const t = (data.rules.explain || {})[`${shown[j]}-vs-${shown[i]}`];
-      if (t) explain.push(t);
-    }
+  for (let i = 1; i < shown.length; i++) {
+    const t = (data.rules.explain || {})[`${shown[i]}-vs-${shown[i - 1]}`];
+    if (t) explain.push(t);
+  }
+  if (explain.length && texts.priceMyth) explain.push(texts.priceMyth);
 
   return {
     kind: 'pick',
     items,
     fewData: items.length < 2 ? texts.fewData : null,
     explain,
-    notes: active.filter((r) => r.note).map((r) => r.note),
+    notes: active.filter((r) => r.note).map((r) => r.note).concat(seniorNone, normsDiffer),
   };
 }
 

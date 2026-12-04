@@ -111,7 +111,7 @@ function initApp(doc, win, data) {
         if (it.norm.text) li.append(el('p', 'source', 'По таблице производителя: ' + it.norm.source));
         ol.append(li);
       }
-      result.append(ol);
+      result.append(ol, el('p', 'muted', data.rules.texts.meals[a.species]));
     }
     if (res.fewData) result.append(el('p', 'note', res.fewData));
     if (res.explain.length) {
@@ -119,7 +119,8 @@ function initApp(doc, win, data) {
       p.append(el('strong', null, 'Чем отличаются: '), doc.createTextNode(res.explain.join(' ')));
       result.append(p);
     }
-    result.append(el('p', 'muted', data.rules.texts.wet));
+    result.append(el('p', 'muted', data.rules.texts.wet), el('p', 'muted', data.rules.texts.switching),
+      el('p', 'muted', data.rules.texts.composition));
 
     result.append(el('h3', null, 'Отправить подборку продавцу'));
     result.append(...sendBlock(doc, win, message(a, res)), el('p', 'muted', data.rules.texts.stock),

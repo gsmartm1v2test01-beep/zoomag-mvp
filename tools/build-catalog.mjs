@@ -178,6 +178,12 @@ export function buildCatalog(rows, norms, owner) {
     const photo = owner.compositions[f.id];
     const comps = photo ? [{ text: photo.text, complete: true }] : rowsOf.map((r) => compositionOf(r.desc));
     const grainFreeClaim = GRAIN_FREE.test(nameText) || rowsOf.some((r) => GRAIN_FREE.test(r.desc));
+    // Хондропротекторы в составе собачьего корма — признак joints: подбор поднимает такой корм крупным и пожилым собакам.
+    // Правка владельца с полем tags заменяет весь список, joints тогда нужно вписать в неё самому.
+    if (f.species === 'dog' && comps.some((c) => c && /глюкозамин|хондроитин/i.test(c.text))) {
+      tags.push('joints');
+      src.tags = tags.length > 1 ? 'monoprotein — название; joints — состав' : 'joints — состав';
+    }
     if (!photo && !rowsOf.length) issues.push('нет строки в выгрузке WB: состав неизвестен');
     else if (comps.some((c) => !c)) issues.push('в описании WB нет состава');
     else if (comps.some((c) => !c.complete)) issues.push('не найден конец состава в описании');

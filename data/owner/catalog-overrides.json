@@ -2,28 +2,182 @@
  "note": "Правки владельца поверх автоматического каталога: {\"<id корма>\": {\"purpose\": [\"sterilised\"], \"compositionParsed\": true, \"allergens\": {...}}}. Поле получает источник «владелец». Поле note игнорируется.",
  "foods": {
   "go-dlya-vzroslyh-sobak-s-ptitsey": {
-   "note": "Владелец 03.12.2026: Go! — холистик с высокой очисткой, «натуральный ароматизатор» без указания животного не повод прятать корм от аллергиков",
-   "compositionParsed": true
+   "note": "Владелец 03.12.2026: Go! — холистик с высокой очисткой, «натуральный ароматизатор» без указания животного не повод прятать корм от аллергиков. Владелец 04.12.2026: в кормах Go! пребиотики — для чувствительного пищеварения",
+   "compositionParsed": true,
+   "purpose": [
+    "sensitive"
+   ]
   },
   "go-dlya-koshek-s-kuritsey": {
-   "note": "Владелец 03.12.2026: Go! — холистик с высокой очисткой, «натуральный ароматизатор» без указания животного не повод прятать корм от аллергиков",
-   "compositionParsed": true
+   "note": "Владелец 03.12.2026: Go! — холистик с высокой очисткой, «натуральный ароматизатор» без указания животного не повод прятать корм от аллергиков. Владелец 04.12.2026: в кормах Go! пребиотики — для чувствительного пищеварения",
+   "compositionParsed": true,
+   "purpose": [
+    "sensitive"
+   ]
   },
   "go-dlya-koshek-s-kuritsey-indeykoy-i-utkoy": {
-   "note": "Владелец 03.12.2026: Go! — холистик с высокой очисткой, «натуральный ароматизатор» без указания животного не повод прятать корм от аллергиков",
-   "compositionParsed": true
+   "note": "Владелец 03.12.2026: Go! — холистик с высокой очисткой, «натуральный ароматизатор» без указания животного не повод прятать корм от аллергиков. Владелец 04.12.2026: в кормах Go! пребиотики — для чувствительного пищеварения",
+   "compositionParsed": true,
+   "purpose": [
+    "sensitive"
+   ]
   },
   "go-korm-suhoy-dlya-sobak-s-yagnenkom-skin-coat": {
-   "note": "Владелец 03.12.2026: Go! — холистик с высокой очисткой, «натуральный ароматизатор» без указания животного не повод прятать корм от аллергиков",
-   "compositionParsed": true
+   "note": "Владелец 03.12.2026: Go! — холистик с высокой очисткой, «натуральный ароматизатор» без указания животного не повод прятать корм от аллергиков. Владелец 04.12.2026: в кормах Go! пребиотики — для чувствительного пищеварения",
+   "compositionParsed": true,
+   "purpose": [
+    "skin-coat",
+    "sensitive"
+   ]
   },
   "go-s-utkoy-dlya-kotyat-i-koshek": {
-   "note": "Владелец 03.12.2026: Go! — холистик с высокой очисткой, «натуральный ароматизатор» без указания животного не повод прятать корм от аллергиков",
-   "compositionParsed": true
+   "note": "Владелец 03.12.2026: Go! — холистик с высокой очисткой, «натуральный ароматизатор» без указания животного не повод прятать корм от аллергиков. Владелец 04.12.2026: в кормах Go! пребиотики — для чувствительного пищеварения",
+   "compositionParsed": true,
+   "purpose": [
+    "sensitive"
+   ]
   },
   "go-sensitivities-grain-free-s-utkoy": {
    "note": "Владелец 03.12.2026: Go! — холистик с высокой очисткой, «натуральный ароматизатор» без указания животного не повод прятать корм от аллергиков",
    "compositionParsed": true
+  },
+  "brit-care-cat-sterilised-s-morskoy-ryboy-i-indeykoy": {
+   "purpose": [
+    "sterilised",
+    "sensitive"
+   ],
+   "note": "Владелец 04.12.2026: Sterilised суперпремиум Nature's Protection, Monge, Brit Care, OAKs FARM и Dibaq Sense Sterilized подходят и при чувствительном пищеварении"
+  },
+  "brit-care-cat-sterilised-metabolic-s-indeykoy": {
+   "purpose": [
+    "sterilised",
+    "sensitive"
+   ],
+   "note": "Владелец 04.12.2026: Sterilised суперпремиум Nature's Protection, Monge, Brit Care, OAKs FARM и Dibaq Sense Sterilized подходят и при чувствительном пищеварении"
+  },
+  "brit-care-cat-sterilised-urinary-s-indeykoy-i-utkoy": {
+   "purpose": [
+    "sterilised",
+    "urinary",
+    "sensitive"
+   ],
+   "note": "Владелец 04.12.2026: Sterilised суперпремиум Nature's Protection, Monge, Brit Care, OAKs FARM и Dibaq Sense Sterilized подходят и при чувствительном пищеварении"
+  },
+  "dibaq-sense-sterilized-s-kuritsey-i-utkoy": {
+   "purpose": [
+    "sterilised",
+    "sensitive"
+   ],
+   "note": "Владелец 04.12.2026: Sterilised суперпремиум Nature's Protection, Monge, Brit Care, OAKs FARM и Dibaq Sense Sterilized подходят и при чувствительном пищеварении"
+  },
+  "monge-bwild-grain-free-sterilised-cat-s-tuntsom": {
+   "purpose": [
+    "sterilised",
+    "sensitive"
+   ],
+   "note": "Владелец 04.12.2026: Sterilised суперпремиум Nature's Protection, Monge, Brit Care, OAKs FARM и Dibaq Sense Sterilized подходят и при чувствительном пищеварении"
+  },
+  "monge-natural-superpremium-sterilised-s-kuritsey": {
+   "purpose": [
+    "sterilised",
+    "sensitive"
+   ],
+   "note": "Владелец 04.12.2026: Sterilised суперпремиум Nature's Protection, Monge, Brit Care, OAKs FARM и Dibaq Sense Sterilized подходят и при чувствительном пищеварении"
+  },
+  "monge-natural-superpremium-sterilised-monoprotein-s-govyadinoy": {
+   "purpose": [
+    "sterilised",
+    "sensitive"
+   ],
+   "note": "Владелец 04.12.2026: Sterilised суперпремиум Nature's Protection, Monge, Brit Care, OAKs FARM и Dibaq Sense Sterilized подходят и при чувствительном пищеварении; Владелец 04.12.2026: «гидролизованный животный белок (печень)» в Monge Monoprotein — вид не указан, считаем курицей; состав разобран",
+   "compositionParsed": true,
+   "allergens": {
+    "chicken": true,
+    "beef": true,
+    "fish": true,
+    "grains": true
+   },
+   "chickenFat": false
+  },
+  "monge-natural-superpremium-sterilised-monoprotein-s-utkoy": {
+   "purpose": [
+    "sterilised",
+    "sensitive"
+   ],
+   "note": "Владелец 04.12.2026: Sterilised суперпремиум Nature's Protection, Monge, Brit Care, OAKs FARM и Dibaq Sense Sterilized подходят и при чувствительном пищеварении; Владелец 04.12.2026: «гидролизованный животный белок (печень)» в Monge Monoprotein — вид не указан, считаем курицей; состав разобран",
+   "compositionParsed": true,
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": false,
+    "grains": true
+   },
+   "chickenFat": false
+  },
+  "nature-s-protection-sterilised-cat-s-ptitsey": {
+   "purpose": [
+    "sterilised",
+    "sensitive"
+   ],
+   "note": "Владелец 04.12.2026: Sterilised суперпремиум Nature's Protection, Monge, Brit Care, OAKs FARM и Dibaq Sense Sterilized подходят и при чувствительном пищеварении"
+  },
+  "nature-s-protection-sterilised-long-hair-s-ptitsey": {
+   "purpose": [
+    "sterilised",
+    "sensitive"
+   ],
+   "note": "Владелец 04.12.2026: Sterilised суперпремиум Nature's Protection, Monge, Brit Care, OAKs FARM и Dibaq Sense Sterilized подходят и при чувствительном пищеварении"
+  },
+  "oaks-farm-dlya-koshek-sterilised-8-cat-losos": {
+   "purpose": [
+    "sterilised",
+    "sensitive"
+   ],
+   "note": "Владелец 04.12.2026: Sterilised суперпремиум Nature's Protection, Monge, Brit Care, OAKs FARM и Dibaq Sense Sterilized подходят и при чувствительном пищеварении"
+  },
+  "oaks-farm-s-yagnenkom-dlya-sterilizovannyh-koshek": {
+   "purpose": [
+    "sterilised",
+    "sensitive"
+   ],
+   "note": "Владелец 04.12.2026: Sterilised суперпремиум Nature's Protection, Monge, Brit Care, OAKs FARM и Dibaq Sense Sterilized подходят и при чувствительном пищеварении"
+  },
+  "monge-natural-superpremium-adult-monoprotein-s-krolikom": {
+   "compositionParsed": true,
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": false,
+    "grains": true
+   },
+   "chickenFat": false,
+   "note": "Владелец 04.12.2026: «гидролизованный животный белок (печень)» в Monge Monoprotein — вид не указан, считаем курицей; состав разобран"
+  },
+  "monge-natural-superpremium-adult-monoprotein-s-lososem": {
+   "compositionParsed": true,
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": true,
+    "grains": true
+   },
+   "chickenFat": false,
+   "note": "Владелец 04.12.2026: «гидролизованный животный белок (печень)» в Monge Monoprotein — вид не указан, считаем курицей; состав разобран"
+  },
+  "monge-natural-superpremium-all-breeds-adult-monoprotein-s-yagnenkom-risom-i-kartofelem": {
+   "compositionParsed": true,
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": false,
+    "grains": true
+   },
+   "chickenFat": false,
+   "note": "Владелец 04.12.2026: «гидролизованный животный белок (печень)» в Monge Monoprotein — вид не указан, считаем курицей; состав разобран"
+  },
+  "monge-dog-monoprotein-mini-s-lososem": {
+   "compositionParsed": true,
+   "note": "Владелец 04.12.2026: «гидролизованный белок рыбы» — рыба, состав разобран"
   }
  }
 }

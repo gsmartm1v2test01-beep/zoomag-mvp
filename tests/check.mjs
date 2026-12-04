@@ -77,6 +77,173 @@ check('аллергены: в подборке аллергика нет кор�
   });
 }
 
+// --- 1б. Подбор корма на вопросах из чата (#13, владелец 04.12.2026) ---
+{
+  const { pick } = require('../src/picker.js');
+  const data = { norms: readJson('shared/norms.json'), catalog: readJson('data/catalog.json'), rules: readJson('data/rules.json') };
+  const food = (a) => pick({ features: [], allergies: [], level: 'any', sterilised: null, ...a }, data);
+  // Вопрос «Как подобрать по возрасту?»: кормов для пожилых нет среди показанных — так и говорим.
+  check('подбор корма: пожилому без корма для пожилых — строка «показываем для взрослых»', () => {
+    const NONE = /Кормов для пожилых (кошек|собак) у нас на сайте нет — показываем корма для взрослых/;
+    for (const weight of [4, 10, 30]) {
+      const dog = food({ species: 'dog', age: 'senior', weight });
+      assert(dog.notes.some((n) => /пожилых собак/.test(n) && NONE.test(n)), `собака ${weight} кг: ${dog.notes}`);
+    }
+    // Стерилизованной кошке Ageing (не для стерилизованных) не показан — строка есть; не стерилизованной показан — нет.
+    const sterile = food({ species: 'cat', age: 'senior', weight: 4, sterilised: true });
+    assert(sterile.items.every((it) => !it.reasons.some((r) => /пожилых/.test(r))), `стерилизованная: ${sterile.items.map((i) => i.id)}`);
+    assert(sterile.notes.some((n) => /пожилых кошек/.test(n)), `стерилизованная: ${sterile.notes}`);
+    const intact = food({ species: 'cat', age: 'senior', weight: 4, sterilised: false });
+    assert(!intact.notes.some((n) => NONE.test(n)), `не стерилизованная, Ageing показан: ${intact.notes}`);
+    assert(!food({ species: 'dog', age: 'adult', weight: 10 }).notes.some((n) => NONE.test(n)), 'строка у взрослой собаки');
+  });
+  check('подбор корма: у корма для пожилых — с какого возраста, по названию («Ageing 11+» — с 11 лет)', () => {
+    const r = food({ species: 'cat', age: 'senior', weight: 4, sterilised: false });
+    const ageing = r.items.find((it) => /Ageing 11\+/.test(it.name));
+    assert(ageing && ageing.reasons.includes('для пожилых (с 11 лет)'), `Ageing 11+: ${JSON.stringify(ageing && ageing.reasons)}`);
+  });
+  // Вопрос «Что значат показатели и калорийность?»: нормы показанных кормов заметно разные (больше чем на 20 %) — объясняем почему.
+  check('подбор корма: нормы разные больше чем на 20 % — строка про калорийность, близкие — без неё', () => {
+    const DIFF = /Норма у кормов разная, потому что разная калорийность/;
+    // Середина нормы, как её видит покупатель: «≈ 45 г в день» или «≈ 40–50 г в день».
+    const mid = (t) => { const m = /≈ (\d+)(?:–(\d+))? г в день/.exec(t || ''); return m ? (Number(m[1]) + Number(m[2] || m[1])) / 2 : null; };
+    const grams = (r) => r.items.map((it) => mid(it.norm.text)).filter(Boolean);
+    let seen = { differ: 0, close: 0 };
+    for (const species of ['cat', 'dog'])
+      for (const weight of species === 'cat' ? [3, 4, 6] : [5, 12, 30])
+        for (const sterilised of species === 'cat' ? [true, false] : [null])
+          for (const level of ['premium', 'superpremium', 'holistic', 'any']) {
+            const r = food({ species, age: 'adult', weight, sterilised, level });
+            const g = grams(r);
+            const differ = g.length > 1 && Math.max(...g) > Math.min(...g) * 1.2;
+            seen[differ ? 'differ' : 'close']++;
+            assert(DIFF.test(r.notes.join(' ')) === differ, `${species} ${weight} кг ${level}: нормы ${g}, строки ${r.notes}`);
+          }
+    assert(seen.differ && seen.close, `проверка не покрыла оба случая: ${JSON.stringify(seen)}`);
+  });
+  // Вопрос «Как быть при чувствительном пищеварении?» (владелец 04.12.2026): в кормах Go! — и кошачьих, и собачьих — пребиотики,
+  // это корма для чувствительного пищеварения.
+  check('подбор корма: все корма Go! — для чувствительного пищеварения', () => {
+    const go = data.catalog.foods.filter((f) => /^go-/.test(f.id));
+    assert(go.length >= 8, `кормов Go! мало: ${go.length}`);
+    for (const f of go) assert(f.purpose.includes('sensitive'), `${f.id}: нет sensitive (${f.purpose})`);
+    // Skin + Coat остаётся и для кожи и шерсти.
+    assert(go.find((f) => /skin-coat/.test(f.id)).purpose.includes('skin-coat'), 'Go! Skin + Coat потерял skin-coat');
+  });
+  // Стерилизованной кошке с чувствительным пищеварением — «Sterilised» суперпремиум Nature's Protection, Monge, Brit Care,
+  // OAKs FARM и Dibaq Sense Sterilized: они и для чувствительного пищеварения (владелец 04.12.2026).
+  check('подбор корма: стерилизованной кошке с чувствительным пищеварением — корм и для стерилизованных, и для ЖКТ', () => {
+    for (const weight of [3, 4, 6])
+      for (const level of ['any', 'superpremium', 'holistic']) {
+        const r = food({ species: 'cat', age: 'adult', weight, sterilised: true, features: ['sensitive'], level });
+        const both = (it) => it.reasons.includes('для стерилизованных') && it.reasons.includes('для чувствительного пищеварения');
+        assert(r.items.length && both(r.items[0]), `кошка ${weight} кг, ${level}: ${r.items.map((it) => `${it.name} [${it.reasons}]`).join(' | ')}`);
+      }
+  });
+  // Вопрос «Можно ли сочетать сухой и влажный?»: норма в подборке — для одного сухого, при смешанном его меньше.
+  check('подбор корма: под подборкой — сухой и влажный можно сочетать, сухого тогда меньше нормы', () => {
+    assert(/Сухой и влажный можно сочетать — тогда сухого давайте меньше нормы выше/.test(data.rules.texts.wet), `texts.wet: ${data.rules.texts.wet}`);
+    assert(/подберём в чате/.test(data.rules.texts.wet), 'texts.wet: нет «подберём в чате»');
+    // Вопрос «Нужны ли витамины при полнорационном корме?»: нет, добавки — только по назначению ветеринара.
+    assert(/Витамины к полнорационному корму не нужны — он уже сбалансирован; добавки — только если назначил ветеринар./.test(data.rules.texts.wet), 'texts.wet: нет про витамины');
+    assert(!/добавлены [^.]*витамин/.test(Object.values(data.rules.explain).join(' ')), 'explain: «добавлены витамины» — будто в других кормах их нет');
+  });
+  // Вопрос «Самый дорогой = лучший?»: «Чем отличаются» — по соседним показанным классам, холистик — с пребиотиками
+  // и витаминами, в конце — «дороже не значит лучше». Один класс в подборке — абзаца нет.
+  check('подбор корма: «Чем отличаются» — соседние классы и «дороже не значит лучше»', () => {
+    const myth = /^Дороже — не значит лучше для вашего питомца/;
+    const all3 = food({ species: 'cat', age: 'adult', weight: 3, sterilised: true });
+    assert(new Set(all3.items.map((it) => it.class)).size === 3, 'сценарий: нужны три класса');
+    assert(all3.explain.length === 3, `три класса: ${all3.explain.join(' | ')}`);
+    assert(/^Суперпремиум — больше мяса/.test(all3.explain[0]) && /^Холистик — ещё больше мяса/.test(all3.explain[1]), `порядок: ${all3.explain.join(' | ')}`);
+    assert(all3.explain.join(' ').split('больше пребиотиков и витаминов').length === 2, 'про холистик должно быть один раз');
+    assert(myth.test(all3.explain[2]), `в конце нет «дороже не значит лучше»: ${all3.explain[2]}`);
+    const hs = food({ species: 'cat', age: 'adult', weight: 3, sterilised: true, level: 'holistic' });
+    assert(hs.explain.length === 2 && /больше пребиотиков и витаминов/.test(hs.explain[0]) && myth.test(hs.explain[1]), `холистик+суперпремиум: ${hs.explain.join(' | ')}`);
+    const one = food({ species: 'cat', age: 'adult', weight: 3, sterilised: true, level: 'premium' });
+    assert(one.explain.length === 0, `один класс — без абзаца: ${one.explain.join(' | ')}`);
+  });
+  // Вопрос «При аллергии — монобелковые или гипоаллергенные»: Monge Monoprotein видны аллергику с подписью
+  // «один источник белка». «Гидролизованный животный белок (печень)» без вида считаем курицей (владелец 04.12.2026).
+  check('подбор корма: аллергику — монобелковые Monge, при аллергии на курицу — только без печени неизвестно чьей', () => {
+    const mono = (r) => r.items.filter((it) => it.reasons.includes('один источник белка')).map((it) => it.id);
+    const liver = (id) => id.startsWith('monge-natural-superpremium') && id.includes('monoprotein');
+    const catBeef = food({ species: 'cat', age: 'adult', weight: 4, sterilised: false, features: ['allergy'], allergies: ['beef'] });
+    assert(mono(catBeef).length > 0 && catBeef.items[0].reasons.includes('один источник белка'), `кошка, аллергия на говядину: ${catBeef.items.map((it) => it.id).join(', ')}`);
+    const catSter = food({ species: 'cat', age: 'adult', weight: 4, sterilised: true, features: ['allergy'], allergies: ['unknown'] });
+    assert(mono(catSter).length > 0, `стерилизованная, «не знаем»: ${catSter.items.map((it) => it.id).join(', ')}`);
+    const dogBeef = food({ species: 'dog', age: 'adult', weight: 20, features: ['allergy'], allergies: ['beef'] });
+    assert(mono(dogBeef).length > 0, `собака, аллергия на говядину: ${dogBeef.items.map((it) => it.id).join(', ')}`);
+    const dogChicken = food({ species: 'dog', age: 'adult', weight: 5, features: ['allergy'], allergies: ['chicken'] });
+    assert(mono(dogChicken).includes('monge-dog-monoprotein-mini-s-lososem'), `собака 5 кг, курица: нет Mini с лососем: ${dogChicken.items.map((it) => it.id).join(', ')}`);
+    for (const species of ['cat', 'dog']) for (const level of ['any', 'premium', 'superpremium', 'holistic']) {
+      const r = food({ species, age: 'adult', weight: species === 'cat' ? 4 : 20, features: ['allergy'], allergies: ['chicken'], level });
+      assert(!r.items.some((it) => liver(it.id)), `${species} ${level}, аллергия на курицу: показан Monge с печенью`);
+    }
+  });
+  // Вопрос «Как учесть размер / породу»: корм под размер собаки — выше кормов для всех пород; глюкозамин или хондроитин
+  // в составе — признак joints, его подпись и подъём — собакам от 25 кг и пожилым (владелец 04.12.2026).
+  check('подбор корма: корм под размер собаки — первым, хондропротекторы — крупным и пожилым', () => {
+    const JOINTS = 'с глюкозамином и хондроитином для суставов';
+    const joints = data.catalog.foods.filter((f) => f.tags.includes('joints')).map((f) => f.id);
+    for (const id of ['dibaq-wild-dlya-sobak-s-oleninoy', 'monge-dog-monoprotein-mini-s-lososem', 'monge-natural-superpremium-all-breeds-adult-monoprotein-s-yagnenkom-risom-i-kartofelem'])
+      assert(joints.includes(id), `нет признака joints: ${id}`);
+    const big = food({ species: 'dog', age: 'adult', weight: 35, level: 'holistic' });
+    assert(big.items[0].id === 'almo-nature-dlya-sobak-krupnyh-porod-s-yagnenkom', `35 кг, холистик: первым ${big.items[0].id}`);
+    assert(big.items[1].reasons.includes(JOINTS), `35 кг, холистик: вторым не корм для суставов: ${big.items.map((it) => `${it.id} [${it.reasons}]`).join(' | ')}`);
+    for (const level of ['any', 'premium', 'superpremium', 'holistic']) {
+      const small = food({ species: 'dog', age: 'adult', weight: 3, level });
+      assert(small.items[0].reasons.includes('для мелких пород'), `3 кг, ${level}: первым не корм для мелких: ${small.items[0].id}`);
+      assert(!small.items.some((it) => it.reasons.includes(JOINTS)), `3 кг, ${level}: подпись про суставы у мелкой взрослой собаки`);
+    }
+    const mid = food({ species: 'dog', age: 'adult', weight: 15, level: 'superpremium' });
+    assert(!mid.items.some((it) => it.reasons.includes(JOINTS)), '15 кг: подпись про суставы у средней взрослой собаки');
+    const old = food({ species: 'dog', age: 'senior', weight: 15, level: 'superpremium' });
+    assert(old.items[0].reasons.includes('для средних пород') && old.items[1].reasons.includes(JOINTS), `пожилая 15 кг: не «размер, потом суставы»: ${old.items.map((it) => it.id).join(', ')}`);
+    const bigSuper = food({ species: 'dog', age: 'adult', weight: 35, level: 'superpremium' });
+    assert(bigSuper.items[0].reasons.includes(JOINTS), `35 кг, суперпремиум: первым не корм для суставов: ${bigSuper.items.map((it) => it.id).join(', ')}`);
+  });
+  // Вопрос «Чем кормить кошку: как правильно и сколько раз в день?»: строка о приёмах и воде — своя у кошки и собаки,
+  // первой под подборкой, перед строкой о влажном (владелец 04.12.2026).
+  check('подбор корма: под подборкой — сколько раз в день кормить и вода', () => {
+    const m = data.rules.texts.meals || {};
+    assert(/на 2–4 приёма/.test(m.cat || '') && /не досыпать сверх неё/.test(m.cat) && /Свежая вода/.test(m.cat), `texts.meals.cat: ${m.cat}`);
+    assert(/на 2 приёма, утром и вечером/.test(m.dog || '') && /Свежая вода/.test(m.dog), `texts.meals.dog: ${m.dog}`);
+    const app = readFileSync(join(root, 'src/app.js'), 'utf8');
+    const show = app.slice(app.indexOf('function showResult'), app.indexOf('function backToStart'));
+    const meals = show.indexOf('texts.meals[a.species]');
+    assert(meals > show.indexOf('result.append(ol)') && meals < show.indexOf('res.fewData') && meals < show.indexOf('res.explain.length'),
+      'строка о приёмах не первой под списком кормов (до «мало данных» и «Чем отличаются»)');
+  });
+  // Вопрос «Про классы»: деление условное — подсказка на шаге выбора класса, до подборки (владелец 04.12.2026).
+  check('подбор корма: на шаге «Какой уровень корма?» — деление на классы условное', () => {
+    const page = readFileSync(join(root, 'index.html'), 'utf8');
+    const step = page.slice(page.indexOf('data-step="level"'), page.indexOf('</fieldset>', page.indexOf('data-step="level"')));
+    assert(step.includes('<p class="muted">Деление на классы условное: важнее состав и то, подходит ли корм вашему питомцу. Не знаете — выберите «покажите разные».</p>'), 'нет подсказки про условное деление');
+    assert(step.indexOf('</legend>') < step.indexOf('Деление на классы') && step.indexOf('Деление на классы') < step.indexOf('class="options"'), 'подсказка не между заголовком и вариантами');
+  });
+  // Вопрос «Что читать в списке ингредиентов?»: общая строка под подборкой, корма не меняются (владелец 04.12.2026).
+  check('подбор корма: под подборкой — как читать состав', () => {
+    const t = data.rules.texts.composition || '';
+    for (const w of ['по убыванию веса', 'первым стоит конкретное мясо или рыба', '«продукты животного происхождения»'])
+      assert(t.includes(w), `texts.composition без «${w}»: ${t}`);
+    const app = readFileSync(join(root, 'src/app.js'), 'utf8');
+    const show = app.slice(app.indexOf('function showResult'), app.indexOf('function backToStart'));
+    assert(/texts\.switching[\s\S]*texts\.composition[\s\S]*sendBlock\(/.test(show), 'строка о составе не выводится после строки о переходе и до кнопок чата');
+  });
+  // Вопрос «Как понять, что корм подходит?»: как переводить и на что смотреть; при тревожных признаках — к ветеринару.
+  check('подбор корма: под подборкой — как перейти на корм и понять, что он подошёл', () => {
+    const t = data.rules.texts.switching || '';
+    for (const w of ['7–10 дней', 'подмешивая', 'стул', 'зуд', '3–4 недели', 'к ветеринару'])
+      assert(t.includes(w), `texts.switching без «${w}»: ${t}`);
+    // Вопрос «Можно ли смешивать корма разных производителей?»: два сухих разных марок постоянно — нет.
+    assert(/Постоянно смешивать два сухих корма разных марок не нужно/.test(t), `texts.switching: нет про смешивание двух сухих: ${t}`);
+    const app = readFileSync(join(root, 'src/app.js'), 'utf8');
+    const show = app.slice(app.indexOf('function showResult'), app.indexOf('function backToStart'));
+    assert(/texts\.wet[\s\S]*texts\.switching[\s\S]*sendBlock\(/.test(show), 'строка о переходе не выводится после строки о влажном и до кнопок чата');
+  });
+}
+
 // --- 2. Страница собрана из текущих данных и скриптов ---
 for (const page of Object.keys(PAGES)) {
   check(`${page} собран из текущих исходников`, () => {
