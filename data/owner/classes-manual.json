@@ -1,5 +1,5 @@
 {
- "note": "Классы со слов владельца поверх таблицы: корм попадает в каталог, даже если его нет в таблице, и класс отсюда важнее таблицы. Корма с фото 03.12.2026 есть в наличии; их класс взят по марке из таблицы (Monge кошки — суперпремиум, Almo Nature собаки — холистик). С фото 03.12.2026 (папка «фото(2)»): Nature's Protection Indoor и Sterilised Long Hair — суперпремиум, как марка в таблице. Классы: premium, superpremium, holistic.",
+ "note": "Классы со слов владельца поверх таблицы: корм попадает в каталог, даже если его нет в таблице, и класс отсюда важнее таблицы. Корма с фото 03.12.2026 есть в наличии; их класс взят по марке из таблицы (Monge кошки — суперпремиум, Almo Nature собаки — холистик). С фото 03.12.2026 (папка «фото(2)»): Nature's Protection Indoor и Sterilised Long Hair — суперпремиум, как марка в таблице. Классы: premium, superpremium, holistic. Со слов владельца 06.12.2026: Award — суперпремиум, «Холистик Премьер» (Деревенские лакомства) — холистик; Award Special Care и Adult для крупных собак есть только на фото, класс по марке.",
  "foods": {
   "monge-natural-superpremium-sterilised-monoprotein-s-govyadinoy": "superpremium",
   "monge-natural-superpremium-all-breeds-adult-monoprotein-s-yagnenkom-risom-i-kartofelem": "superpremium",
@@ -14,6 +14,8 @@
   "almo-nature-life-maintenance-s-govyadinoy": "holistic",
   "almo-nature-life-maintenance-s-yagnenkom": "holistic",
   "nature-s-protection-indoor-s-ptitsey": "superpremium",
-  "nature-s-protection-sterilised-long-hair-s-ptitsey": "superpremium"
+  "nature-s-protection-sterilised-long-hair-s-ptitsey": "superpremium",
+  "award-special-care-dlya-sterilizovannyh-koshek-s-indeykoy-i-krolikom": "superpremium",
+  "award-adult-dlya-sobak-krupnyh-porod-s-kuritsey-i-indeykoy": "superpremium"
  }
 }

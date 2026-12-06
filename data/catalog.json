@@ -2,6 +2,126 @@
  "updated": "2026-12-06",
  "foods": [
   {
+   "id": "derevenskie-lakomstva-holistik-premer-dlya-koshek-s-govyadinoy-i-utkoy",
+   "line": "derevenskie-lakomstva-cat-holistik-premer-dlya-koshek",
+   "type": "dry",
+   "class": "holistic",
+   "age": ["adult"],
+   "purpose": [],
+   "protein": ["duck", "beef"],
+   "allergens": {
+    "chicken": false,
+    "beef": true,
+    "fish": true,
+    "grains": true
+   },
+   "chickenFat": true,
+   "compositionParsed": true,
+   "grainFree": false,
+   "size": null,
+   "tags": [],
+   "inStock": true,
+   "source": {
+    "age": "название",
+    "purpose": "название",
+    "protein": "название",
+    "allergens": "состав из описания WB; куриный жир не считаем аллергеном (класс холистик или суперпремиум)",
+    "class": "таблица владельца: Явное указание · название",
+    "line": "название, автоматически",
+    "inStock": "по умолчанию: есть"
+   }
+  },
+  {
+   "id": "derevenskie-lakomstva-holistik-premer-dlya-koshek-s-chuvstvitelnym-pischevareniem-s-indeykoy-i-utkoy",
+   "line": "derevenskie-lakomstva-cat-holistik-premer-dlya-koshek",
+   "type": "dry",
+   "class": "holistic",
+   "age": ["adult"],
+   "purpose": ["sensitive"],
+   "protein": ["turkey", "duck"],
+   "allergens": {
+    "chicken": false,
+    "beef": true,
+    "fish": true,
+    "grains": true
+   },
+   "chickenFat": true,
+   "compositionParsed": true,
+   "grainFree": false,
+   "size": null,
+   "tags": [],
+   "inStock": true,
+   "source": {
+    "age": "название",
+    "purpose": "название",
+    "protein": "название",
+    "allergens": "состав из описания WB; куриный жир не считаем аллергеном (класс холистик или суперпремиум)",
+    "class": "таблица владельца: Явное указание · название",
+    "line": "название, автоматически",
+    "inStock": "по умолчанию: есть"
+   }
+  },
+  {
+   "id": "derevenskie-lakomstva-holistik-premer-dlya-sterilizovannyh-koshek-s-lososem-i-utkoy",
+   "line": "derevenskie-lakomstva-cat-holistik-premer-dlya-sterilizovannyh-koshek",
+   "type": "dry",
+   "class": "holistic",
+   "age": ["adult"],
+   "purpose": ["sterilised"],
+   "protein": ["duck", "salmon"],
+   "allergens": {
+    "chicken": false,
+    "beef": false,
+    "fish": true,
+    "grains": false
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "grainFree": false,
+   "size": null,
+   "tags": [],
+   "inStock": true,
+   "source": {
+    "age": "название",
+    "purpose": "название",
+    "protein": "название",
+    "allergens": "не разобран",
+    "class": "таблица владельца: Явное указание · название",
+    "line": "название, автоматически",
+    "inStock": "по умолчанию: есть"
+   }
+  },
+  {
+   "id": "derevenskie-lakomstva-holistik-premer-dlya-sterilizovannyh-koshek-s-utkoy",
+   "line": "derevenskie-lakomstva-cat-holistik-premer-dlya-sterilizovannyh-koshek",
+   "type": "dry",
+   "class": "holistic",
+   "age": ["adult"],
+   "purpose": ["sterilised"],
+   "protein": ["duck"],
+   "allergens": {
+    "chicken": false,
+    "beef": false,
+    "fish": false,
+    "grains": false
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "grainFree": false,
+   "size": null,
+   "tags": [],
+   "inStock": true,
+   "source": {
+    "age": "название",
+    "purpose": "название",
+    "protein": "название",
+    "allergens": "не разобран",
+    "class": "таблица владельца: Явное указание · название",
+    "line": "название, автоматически",
+    "inStock": "по умолчанию: есть"
+   }
+  },
+  {
    "id": "advance-cat-sterilised-s-indeykoy",
    "line": "advance-cat-cat-sterilised",
    "type": "dry",
@@ -57,6 +177,38 @@
     "protein": "название",
     "allergens": "не разобран",
     "class": "таблица владельца: Явное указание · описание | В названии и описании нет указания",
+    "line": "название, автоматически",
+    "inStock": "по умолчанию: есть"
+   }
+  },
+  {
+   "id": "advance-dog-mini-sensitive-s-lososem",
+   "line": "advance-dog-dog-mini-sensitive",
+   "type": "dry",
+   "class": "superpremium",
+   "age": ["adult"],
+   "purpose": ["sensitive"],
+   "protein": ["salmon"],
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": true,
+    "grains": true
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "grainFree": false,
+   "size": "mini",
+   "tags": ["joints"],
+   "inStock": true,
+   "source": {
+    "age": "название",
+    "purpose": "название",
+    "protein": "название",
+    "size": "название",
+    "tags": "joints — состав",
+    "allergens": "не разобран",
+    "class": "таблица владельца: В названии и описании нет указания",
     "line": "название, автоматически",
     "inStock": "по умолчанию: есть"
    }
@@ -163,10 +315,10 @@
    "purpose": [],
    "protein": ["beef"],
    "allergens": {
-    "chicken": false,
+    "chicken": true,
     "beef": true,
-    "fish": false,
-    "grains": false
+    "fish": true,
+    "grains": true
    },
    "chickenFat": false,
    "compositionParsed": false,
@@ -255,8 +407,8 @@
    "allergens": {
     "chicken": true,
     "beef": false,
-    "fish": false,
-    "grains": false
+    "fish": true,
+    "grains": true
    },
    "chickenFat": false,
    "compositionParsed": false,
@@ -270,6 +422,68 @@
     "protein": "название",
     "allergens": "не разобран",
     "class": "таблица владельца: В названии и описании нет указания",
+    "line": "название, автоматически",
+    "inStock": "по умолчанию: есть"
+   }
+  },
+  {
+   "id": "award-dlya-sterilizovannyh-koshek-s-indeykoy-i-kuritsey",
+   "line": "award-cat-dlya-sterilizovannyh-koshek",
+   "type": "dry",
+   "class": "superpremium",
+   "age": ["adult"],
+   "purpose": ["sterilised"],
+   "protein": ["chicken", "turkey"],
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": true,
+    "grains": true
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "grainFree": false,
+   "size": null,
+   "tags": [],
+   "inStock": true,
+   "source": {
+    "age": "название",
+    "purpose": "название",
+    "protein": "название",
+    "allergens": "не разобран",
+    "class": "таблица владельца: В названии и описании нет указания",
+    "line": "название, автоматически",
+    "inStock": "по умолчанию: есть"
+   }
+  },
+  {
+   "id": "award-adult-dlya-sobak-krupnyh-porod-s-kuritsey-i-indeykoy",
+   "line": "award-dog-adult-dlya-sobak-krupnyh-porod",
+   "type": "dry",
+   "class": "superpremium",
+   "age": ["adult"],
+   "purpose": [],
+   "protein": ["chicken", "turkey"],
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": true,
+    "grains": true
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "grainFree": false,
+   "size": "large",
+   "tags": ["joints"],
+   "inStock": true,
+   "source": {
+    "age": "название",
+    "purpose": "название",
+    "protein": "название",
+    "size": "название",
+    "tags": "joints — состав",
+    "allergens": "не разобран",
+    "class": "таблица владельца: со слов владельца",
     "line": "название, автоматически",
     "inStock": "по умолчанию: есть"
    }
@@ -301,6 +515,68 @@
     "size": "название",
     "allergens": "не разобран",
     "class": "таблица владельца: В названии и описании нет указания",
+    "line": "название, автоматически",
+    "inStock": "по умолчанию: есть"
+   }
+  },
+  {
+   "id": "award-adult-small-dlya-sobak-s-yagnenkom",
+   "line": "award-dog-adult-small-dlya-sobak",
+   "type": "dry",
+   "class": "superpremium",
+   "age": ["adult"],
+   "purpose": [],
+   "protein": ["lamb"],
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": true,
+    "grains": true
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "grainFree": false,
+   "size": "mini",
+   "tags": ["joints"],
+   "inStock": true,
+   "source": {
+    "age": "название",
+    "purpose": "название",
+    "protein": "название",
+    "size": "название",
+    "tags": "joints — состав",
+    "allergens": "не разобран",
+    "class": "таблица владельца: В названии и описании нет указания",
+    "line": "название, автоматически",
+    "inStock": "по умолчанию: есть"
+   }
+  },
+  {
+   "id": "award-special-care-dlya-sterilizovannyh-koshek-s-indeykoy-i-krolikom",
+   "line": "award-cat-special-care-dlya-sterilizovannyh-koshek",
+   "type": "dry",
+   "class": "superpremium",
+   "age": ["adult"],
+   "purpose": ["sterilised"],
+   "protein": ["turkey", "rabbit"],
+   "allergens": {
+    "chicken": false,
+    "beef": false,
+    "fish": false,
+    "grains": true
+   },
+   "chickenFat": true,
+   "compositionParsed": false,
+   "grainFree": false,
+   "size": null,
+   "tags": [],
+   "inStock": true,
+   "source": {
+    "age": "название",
+    "purpose": "название",
+    "protein": "название",
+    "allergens": "не разобран; куриный жир не считаем аллергеном (класс холистик или суперпремиум)",
+    "class": "таблица владельца: со слов владельца",
     "line": "название, автоматически",
     "inStock": "по умолчанию: есть"
    }
@@ -831,8 +1107,8 @@
     "grains": false
    },
    "chickenFat": false,
-   "compositionParsed": false,
-   "grainFree": false,
+   "compositionParsed": true,
+   "grainFree": true,
    "size": null,
    "tags": [],
    "inStock": true,
@@ -840,7 +1116,7 @@
     "age": "название",
     "purpose": "название",
     "protein": "название",
-    "allergens": "не разобран",
+    "allergens": "состав из описания WB",
     "class": "таблица владельца: Явное указание · название",
     "line": "название, автоматически",
     "inStock": "по умолчанию: есть"
@@ -857,12 +1133,12 @@
    "allergens": {
     "chicken": false,
     "beef": false,
-    "fish": false,
+    "fish": true,
     "grains": false
    },
    "chickenFat": false,
-   "compositionParsed": false,
-   "grainFree": false,
+   "compositionParsed": true,
+   "grainFree": true,
    "size": null,
    "tags": [],
    "inStock": true,
@@ -870,7 +1146,7 @@
     "age": "название",
     "purpose": "название",
     "protein": "название",
-    "allergens": "не разобран",
+    "allergens": "состав из описания WB",
     "class": "таблица владельца: Явное указание · название",
     "line": "название, автоматически",
     "inStock": "по умолчанию: есть"
@@ -887,12 +1163,12 @@
    "allergens": {
     "chicken": true,
     "beef": false,
-    "fish": false,
+    "fish": true,
     "grains": false
    },
    "chickenFat": false,
-   "compositionParsed": false,
-   "grainFree": false,
+   "compositionParsed": true,
+   "grainFree": true,
    "size": null,
    "tags": [],
    "inStock": true,
@@ -900,7 +1176,7 @@
     "age": "название",
     "purpose": "владелец",
     "protein": "название",
-    "allergens": "не разобран",
+    "allergens": "состав из описания WB",
     "class": "таблица владельца: Явное указание · название",
     "line": "название, автоматически",
     "inStock": "по умолчанию: есть"
@@ -921,8 +1197,8 @@
     "grains": false
    },
    "chickenFat": false,
-   "compositionParsed": false,
-   "grainFree": false,
+   "compositionParsed": true,
+   "grainFree": true,
    "size": null,
    "tags": [],
    "inStock": true,
@@ -930,7 +1206,7 @@
     "age": "название",
     "purpose": "название",
     "protein": "название",
-    "allergens": "не разобран",
+    "allergens": "состав из описания WB",
     "class": "таблица владельца: Явное указание · название",
     "line": "название, автоматически",
     "inStock": "по умолчанию: есть"
@@ -984,7 +1260,7 @@
    },
    "chickenFat": false,
    "compositionParsed": true,
-   "grainFree": false,
+   "grainFree": true,
    "size": null,
    "tags": [],
    "inStock": true,
@@ -1525,6 +1801,37 @@
    }
   },
   {
+   "id": "monge-dog-mini-monoprotein-s-yagenkom",
+   "line": "monge-dog-dog-mini-monoprotein",
+   "type": "dry",
+   "class": "superpremium",
+   "age": ["adult"],
+   "purpose": [],
+   "protein": [],
+   "allergens": {
+    "chicken": false,
+    "beef": false,
+    "fish": false,
+    "grains": true
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "grainFree": false,
+   "size": "mini",
+   "tags": ["monoprotein"],
+   "inStock": true,
+   "source": {
+    "age": "название",
+    "purpose": "название",
+    "protein": "название",
+    "size": "название",
+    "allergens": "не разобран",
+    "class": "таблица владельца: Явное указание · описание | В названии и описании нет указания",
+    "line": "название, автоматически",
+    "inStock": "по умолчанию: есть"
+   }
+  },
+  {
    "id": "monge-dog-monoprotein-mini-s-lososem",
    "line": "monge-dog-dog-monoprotein-mini",
    "type": "dry",
@@ -2039,7 +2346,7 @@
    },
    "chickenFat": false,
    "compositionParsed": false,
-   "grainFree": false,
+   "grainFree": true,
    "size": null,
    "tags": ["joints"],
    "inStock": true,
@@ -2128,11 +2435,11 @@
     "chicken": false,
     "beef": false,
     "fish": true,
-    "grains": false
+    "grains": true
    },
-   "chickenFat": false,
-   "compositionParsed": false,
-   "grainFree": true,
+   "chickenFat": true,
+   "compositionParsed": true,
+   "grainFree": false,
    "size": null,
    "tags": [],
    "inStock": true,
@@ -2140,7 +2447,7 @@
     "age": "название",
     "purpose": "название",
     "protein": "название",
-    "allergens": "не разобран",
+    "allergens": "состав из описания WB; куриный жир не считаем аллергеном (класс холистик или суперпремиум)",
     "class": "таблица владельца: Явное указание · описание",
     "line": "название, автоматически",
     "inStock": "по умолчанию: есть"
@@ -3068,7 +3375,7 @@
    "purpose": [],
    "protein": ["beef", "rabbit"],
    "allergens": {
-    "chicken": false,
+    "chicken": true,
     "beef": true,
     "fish": true,
     "grains": true

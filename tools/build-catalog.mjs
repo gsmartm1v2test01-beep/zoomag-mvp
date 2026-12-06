@@ -25,6 +25,14 @@ export function speciesOf(name) {
   if (/соб|dog|пород/i.test(name)) return 'dog';
   return null;
 }
+// Ключ карточки WB «марка | название | вид» по тем же правилам, что лендинг: псевдонимы из shared/name-aliases.json
+// дают новое название, а карточкам без «кошек/собак» в названии — и вид. null — вид не определить.
+export function wbKey(brand, rawName) {
+  const bk = brandKey(brand), clean = cleanName(rawName);
+  const al = ALIASES.find((a) => a.brand === bk && a.from === clean);
+  const sp = speciesOf(rawName) ?? (YOUNG.test(rawName) ? null : al?.species ?? null);
+  return sp ? `${bk}|${al ? al.to : clean}|${sp}` : null;
+}
 export function cleanName(raw) {
   let s = String(raw).trim();
   s = s.replace(/^[СсCc]ухой\s+корм\s*/i, '');
@@ -144,12 +152,9 @@ export function buildCatalog(rows, norms, owner) {
   const wb = new Map();
   for (const r of rows) {
     const name = String(r[3] ?? '');
-    // Псевдонимы названий — как в лендинге: новое название и вид для карточек без «кошек/собак» в названии.
-    const bk = brandKey(r[5]), clean = cleanName(name);
-    const al = ALIASES.find((a) => a.brand === bk && a.from === clean);
-    const sp = speciesOf(name) ?? (YOUNG.test(name) ? null : al?.species ?? null);
-    if (!sp) continue;
-    const f = byKey.get(`${bk}|${al ? al.to : clean}|${sp}`);
+    const key = wbKey(r[5], name);
+    if (!key) continue;
+    const f = byKey.get(key);
     if (!f) continue;
     if (!wb.has(f.id)) wb.set(f.id, []);
     wb.get(f.id).push({ name, desc: String(r[6] ?? '') });

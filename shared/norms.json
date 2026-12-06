@@ -101,6 +101,20 @@
    ]
   },
   {
+   "id": "advance-dog-mini-sensitive-s-lososem",
+   "brand": "Advance",
+   "name": "Dog Mini Sensitive с лососем",
+   "species": "dog",
+   "source": "wb",
+   "sourceNote": "описание товара на Wildberries",
+   "variants": [
+    {
+     "label": "",
+     "points": [[1,25,40],[3,55,85],[5,80,125],[7,105,165],[10,135,210]]
+    }
+   ]
+  },
+  {
    "id": "almo-nature-dlya-sobak-krupnyh-porod-s-yagnenkom",
    "brand": "Almo Nature",
    "name": "для собак крупных пород с ягненком",
@@ -1116,6 +1130,20 @@
     {
      "label": "",
      "points": [[2,30,45],[3,45,60],[4,55,75],[5,65,85],[6,75,100]]
+    }
+   ]
+  },
+  {
+   "id": "monge-dog-mini-monoprotein-s-yagenkom",
+   "brand": "Monge",
+   "name": "Dog Mini Monoprotein с ягёнком",
+   "species": "dog",
+   "source": "wb",
+   "sourceNote": "описание товара на Wildberries",
+   "variants": [
+    {
+     "label": "",
+     "points": [[2,45,67],[3,61,91],[5,90,133],[8,128,189],[10,151,224],[12,173,257]]
     }
    ]
   },
@@ -2376,6 +2404,90 @@
        3.5,
        80
       ],[4,88]]
+    }
+   ]
+  },
+  {
+   "id": "trainer-natural-adult-dlya-koshek-s-tuntsom",
+   "brand": "Trainer",
+   "name": "Natural Adult для кошек с тунцом",
+   "species": "cat",
+   "source": "wb",
+   "sourceNote": "описание товара на Wildberries",
+   "variants": [
+    {
+     "label": "",
+     "points": [[2,40],[3,50],[4,65],[5,75],[6,85],[7,90],[8,100]]
+    }
+   ]
+  },
+  {
+   "id": "trainer-natural-exigent-adult-dlya-koshek-s-okeanicheskoy-ryboy",
+   "brand": "Trainer",
+   "name": "Natural Exigent Adult для кошек с океанической рыбой",
+   "species": "cat",
+   "source": "wb",
+   "sourceNote": "описание товара на Wildberries",
+   "variants": [
+    {
+     "label": "",
+     "points": [[2,40],[3,50],[4,65],[5,75],[6,80],[7,90],[8,100]]
+    }
+   ]
+  },
+  {
+   "id": "trainer-natural-hairball-adult-dlya-koshek-s-kuritsey",
+   "brand": "Trainer",
+   "name": "Natural Hairball Adult для кошек с курицей",
+   "species": "cat",
+   "source": "wb",
+   "sourceNote": "описание товара на Wildberries",
+   "variants": [
+    {
+     "label": "",
+     "points": [[2,35],[3,45],[4,50],[5,60],[6,70],[7,75],[8,85]]
+    }
+   ]
+  },
+  {
+   "id": "trainer-natural-sensitive-dlya-sobak-melkih-porod-s-utkoy",
+   "brand": "Trainer",
+   "name": "Natural Sensitive для собак мелких пород с уткой",
+   "species": "dog",
+   "source": "wb",
+   "sourceNote": "описание товара на Wildberries",
+   "variants": [
+    {
+     "label": "",
+     "points": [[1,25,30],[2,40,45],[3,55,65],[4,65,80],[5,80,95],[6,90,110],[7,100,120],[8,110,135],[9,120,145],[10,130,160]]
+    }
+   ]
+  },
+  {
+   "id": "trainer-natural-sterilised-adult-dlya-koshek-s-belym-myasom",
+   "brand": "Trainer",
+   "name": "Natural Sterilised Adult для кошек с белым мясом",
+   "species": "cat",
+   "source": "wb",
+   "sourceNote": "описание товара на Wildberries",
+   "variants": [
+    {
+     "label": "",
+     "points": [[2,30],[3,40],[4,45],[5,55],[6,60],[7,70],[8,75]]
+    }
+   ]
+  },
+  {
+   "id": "trainer-sensitive-mini-adult-dog-s-lososem",
+   "brand": "Trainer",
+   "name": "Sensitive Mini Adult Dog с лососем",
+   "species": "dog",
+   "source": "wb",
+   "sourceNote": "описание товара на Wildberries",
+   "variants": [
+    {
+     "label": "",
+     "points": [[1,25,30],[2,40,45],[3,55,65],[4,65,80],[5,80,95],[6,90,110],[7,100,120],[8,110,135],[9,120,145],[10,130,160]]
     }
    ]
   }

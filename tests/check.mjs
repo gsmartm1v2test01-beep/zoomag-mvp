@@ -173,8 +173,9 @@ check('аллергены: в подборке аллергика нет кор�
     assert(all3.explain.join(' ').split('больше пребиотиков и витаминов').length === 2, 'про холистик должно быть один раз');
     assert(myth.test(all3.explain[2]), `в конце нет «дороже не значит лучше»: ${all3.explain[2]}`);
     // Нужна анкета, где холистика один и добавляется суперпремиум. С 04.12.2026 стерилизованным кошкам
-    // холистиков два (Dibaq и Natura Wild Rocky Plain), поэтому берём аллергию на курицу.
-    const hs = food({ species: 'cat', age: 'adult', weight: 3, sterilised: false, features: ['allergy'], allergies: ['chicken'], level: 'holistic' });
+    // холистиков два (Dibaq и Natura Wild Rocky Plain), а с 06.12.2026 при аллергии на курицу добавился
+    // «Холистик Премьер» с говядиной, поэтому берём аллергию на рыбу: холистик один (GO! с уткой).
+    const hs = food({ species: 'cat', age: 'adult', weight: 3, sterilised: false, features: ['allergy'], allergies: ['fish'], level: 'holistic' });
     assert(hs.explain.length === 2 && /больше пребиотиков и витаминов/.test(hs.explain[0]) && myth.test(hs.explain[1]), `холистик+суперпремиум: ${hs.explain.join(' | ')}`);
     const one = food({ species: 'cat', age: 'adult', weight: 3, sterilised: true, level: 'premium' });
     assert(one.explain.length === 0, `один класс — без абзаца: ${one.explain.join(' | ')}`);

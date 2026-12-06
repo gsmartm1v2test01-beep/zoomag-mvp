@@ -10,7 +10,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { readSheet } from '../shared/xlsx.mjs';
-import { brandKey, cleanName, speciesOf } from './build-catalog.mjs';
+import { brandKey, wbKey } from './build-catalog.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const readJson = (p) => JSON.parse(readFileSync(join(root, p), 'utf8'));
@@ -34,8 +34,7 @@ export function importClasses(rows, norms, aliases, manual = {}) {
     const hits = dry.filter((r) => {
       if (brandKey(r[cols.brand]) !== brandKey(f.brand)) return false;
       if (re) return re.test(String(r[cols.name]));
-      const sp = speciesOf(String(r[cols.name]));
-      return sp && `${brandKey(r[cols.brand])}|${cleanName(String(r[cols.name]))}|${sp}` === key;
+      return wbKey(r[cols.brand], String(r[cols.name])) === key;
     });
     if (!hits.length) continue;
     const labels = [...new Set(hits.map((r) => String(r[cols.label]).trim()))];

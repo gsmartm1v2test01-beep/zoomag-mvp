@@ -2,6 +2,38 @@
  "note": "Собирается tools/import-classes.mjs из таблицы владельца, руками не править. Нет корма здесь — нет его в каталоге.",
  "source": "Корма WB по брендам и классам.xlsx",
  "foods": {
+  "derevenskie-lakomstva-holistik-premer-dlya-koshek-s-govyadinoy-i-utkoy": {
+   "class": "holistic",
+   "label": "Холистик",
+   "basis": "Явное указание · название",
+   "wb": [
+    "Сухой корм холистик из мяса говядины, 10кг."
+   ]
+  },
+  "derevenskie-lakomstva-holistik-premer-dlya-koshek-s-chuvstvitelnym-pischevareniem-s-indeykoy-i-utkoy": {
+   "class": "holistic",
+   "label": "Холистик",
+   "basis": "Явное указание · название",
+   "wb": [
+    "Сухой корм холистик для пищеварения из мяса индейки, 10кг."
+   ]
+  },
+  "derevenskie-lakomstva-holistik-premer-dlya-sterilizovannyh-koshek-s-lososem-i-utkoy": {
+   "class": "holistic",
+   "label": "Холистик",
+   "basis": "Явное указание · название",
+   "wb": [
+    "Сухой корм холистик из мяса лосося, 10кг."
+   ]
+  },
+  "derevenskie-lakomstva-holistik-premer-dlya-sterilizovannyh-koshek-s-utkoy": {
+   "class": "holistic",
+   "label": "Холистик",
+   "basis": "Явное указание · название",
+   "wb": [
+    "Сухой корм холистик из мяса утки, 10кг."
+   ]
+  },
   "advance-cat-sterilised-s-indeykoy": {
    "class": "superpremium",
    "label": "Суперпремиум",
@@ -16,7 +48,17 @@
    "basis": "Явное указание · описание | В названии и описании нет указания",
    "wb": [
     "Сухой корм Cat Sterilized с индейкой, 15кг.",
-    "Сухой корм Cat Sterilized с индейкой, 1.5кг."
+    "Сухой корм Cat Sterilized с индейкой, 1.5кг.",
+    "Сухой корм Sterilized с индейкой, 400гр."
+   ]
+  },
+  "advance-dog-mini-sensitive-s-lososem": {
+   "class": "superpremium",
+   "label": "Суперпремиум",
+   "basis": "В названии и описании нет указания",
+   "wb": [
+    "Сухой корм Mini Sensitive с лососем, 7кг.",
+    "Сухой корм Mini Sensitive с лососем, 7кг."
    ]
   },
   "almo-nature-dlya-sobak-krupnyh-porod-s-yagnenkom": {
@@ -34,7 +76,8 @@
    "wb": [
     "Сухой корм для кошек крупных пород из говядины, 1.5кг.",
     "Сухой корм для кошек крупных пород из говядины, 10кг.",
-    "Сухой корм для кошек крупных пород из говядины, 400гр."
+    "Сухой корм для кошек крупных пород из говядины, 400гр.",
+    "Сухой корм Indoor Big Cats из говядины, 2х400гр."
    ]
   },
   "award-dlya-koshek-hairball-indoor-iz-utki": {
@@ -44,7 +87,8 @@
    "wb": [
     "Сухой корм для кошек Hairball & Indoor из утки, 1.5кг.",
     "Сухой корм для кошек Hairball & Indoor из утки, 10кг.",
-    "Сухой корм для кошек Hairball & Indoor из утки, 400гр."
+    "Сухой корм для кошек Hairball & Indoor из утки, 400гр.",
+    "Сухой корм Hairball & Indoor из утки, 2х400гр."
    ]
   },
   "award-dlya-koshek-sterilized-s-beloy-ryboy": {
@@ -54,7 +98,8 @@
    "wb": [
     "Сухой корм для кошек Sterilized с белой рыбой,1.5кг.",
     "Сухой корм для кошек Sterilized с белой рыбой,10кг.",
-    "Сухой корм для кошек Sterilized с белой рыбой,400гр."
+    "Сухой корм для кошек Sterilized с белой рыбой,400гр.",
+    "Сухой корм Sterilized с белой рыбой,2х400гр."
    ]
   },
   "award-dlya-koshek-urinary-iz-kuritsy": {
@@ -64,7 +109,19 @@
    "wb": [
     "Сухой корм для кошек Urinary из курицы, 1.5кг.",
     "Сухой корм для кошек Urinary из курицы, 10кг.",
-    "Сухой корм для кошек Urinary из курицы, 400гр."
+    "Сухой корм для кошек Urinary из курицы, 400гр.",
+    "Сухой корм Urinary из курицы, 2х400гр."
+   ]
+  },
+  "award-dlya-sterilizovannyh-koshek-s-indeykoy-i-kuritsey": {
+   "class": "superpremium",
+   "label": "Суперпремиум",
+   "basis": "В названии и описании нет указания",
+   "wb": [
+    "Сухой корм Sterilized из индейка, 1.5кг.",
+    "Сухой корм Sterilized из индейка, 2х400гр.",
+    "Сухой корм Sterilized из индейка, 400гр.",
+    "Сухой корм Sterilized из индейка,10кг."
    ]
   },
   "award-adult-dlya-sobak-s-yagnenkom": {
@@ -74,6 +131,16 @@
    "wb": [
     "Cухой корм Adult для собак с Ягнёнком, 12кг.",
     "Cухой корм Adult для собак с Ягнёнком, 2кг."
+   ]
+  },
+  "award-adult-small-dlya-sobak-s-yagnenkom": {
+   "class": "superpremium",
+   "label": "Суперпремиум",
+   "basis": "В названии и описании нет указания",
+   "wb": [
+    "Cухой корм Adult small для собак с ягнёнком, 1.5кг.",
+    "Cухой корм Adult small для собак с ягнёнком, 10кг.",
+    "Cухой корм Adult small для собак с ягнёнком, 800гр."
    ]
   },
   "bon-appetit-gourmand-cat-s-lososem-kuritsey-i-risom": {
@@ -158,7 +225,8 @@
    "wb": [
     "Сухой корм Cat Sterilised Metabolic с индейкой, 1.5кг.",
     "Сухой корм Cat Sterilised Metabolic с индейкой, 400гр.",
-    "Сухой корм Cat Sterilised Metabolic с индейкой, 7кг."
+    "Сухой корм Cat Sterilised Metabolic с индейкой, 7кг.",
+    "Сухой корм Sterilised Metabolic с индейкой, 1,5 кг"
    ]
   },
   "brit-care-cat-sterilised-urinary-s-indeykoy-i-utkoy": {
@@ -197,7 +265,8 @@
    "basis": "Явное указание · описание",
    "wb": [
     "Сухой корм для кошек Sensitive с ягненком и индейкой, 2кг.",
-    "Сухой корм для кошек Sensitive с ягненком и индейкой, 400гр."
+    "Сухой корм для кошек Sensitive с ягненком и индейкой, 400гр.",
+    "Сухой корм Cat Sensitive с ягненком и индейкой, 8кг."
    ]
   },
   "brit-premium-dlya-sterilizovannyh-koshek-s-kuritsey": {
@@ -223,6 +292,7 @@
    "label": "Премиум",
    "basis": "Бренд и описание расходятся",
    "wb": [
+    "Сухой корм Cat Sterilised с уткой и курицей,400гр.",
     "Сухой корм Cat Sterilised Duck&Chicken с уткой, 2кг.",
     "Сухой корм Cat Sterilised Duck&Chicken с уткой, 8кг."
    ]
@@ -422,6 +492,16 @@
    "basis": "Явное указание · описание",
    "wb": [
     "Сухой корм Cat PFB Daily Line Sensitive с курицей 10кг."
+   ]
+  },
+  "monge-dog-mini-monoprotein-s-yagenkom": {
+   "class": "superpremium",
+   "label": "Суперпремиум",
+   "basis": "Явное указание · описание | В названии и описании нет указания",
+   "wb": [
+    "Cухой корм Mini Adult с ягненком, рисом и картофелем, 7.5кг.",
+    "Сухой корм Dog Mini Monoprotein с ягёнком 2.5кг.",
+    "Cухой корм Mini Adult с ягненком, рисом и картофелем, 800гр."
    ]
   },
   "monge-dog-monoprotein-mini-s-lososem": {
@@ -708,7 +788,8 @@
    "label": "Премиум",
    "basis": "Явное указание · описание",
    "wb": [
-    "Сухой корм для стерилизованных кошек с уткой, 2х400 г"
+    "Сухой корм для стерилизованных кошек с уткой, 2х400 г",
+    "Сухой корм Sterilized с уткой, 1,8 кг"
    ]
   },
   "probalance-korm-dlya-koshek-immuno-protection-kuritsa-i-indeyka": {
@@ -761,7 +842,10 @@
    "label": "Премиум",
    "basis": "Явное указание · описание",
    "wb": [
-    "Сухой корм Cat Gourmet Diet с говядиной и кроликом, 8кг."
+    "Сухой корм Cat Gourmet Diet с говядиной и кроликом, 8кг.",
+    "Сухой корм Gourmet Diet с говядиной и кроликом, 1,8 кг",
+    "Сухой корм Gourmet Diet с говядиной и кроликом, 10кг.",
+    "Сухой корм Gourmet Diet с говядиной и кроликом, 2х400гр."
    ]
   },
   "probalance-cat-gourmet-diet-s-govyadinoy-i-yagnenkom": {
@@ -770,7 +854,8 @@
    "basis": "Явное указание · описание",
    "wb": [
     "Сухой корм Cat Gourmet Diet с говядиной и ягненком, 2х400гр.",
-    "Сухой корм Cat Gourmet Diet с говядиной и ягненком, 8кг."
+    "Сухой корм Cat Gourmet Diet с говядиной и ягненком, 8кг.",
+    "Сухой корм Gourmet Diet с говядиной и ягнёнком, 10кг."
    ]
   },
   "probalance-cat-light-s-indeykoy": {
@@ -951,6 +1036,18 @@
    "wb": []
   },
   "nature-s-protection-sterilised-long-hair-s-ptitsey": {
+   "class": "superpremium",
+   "label": "",
+   "basis": "со слов владельца",
+   "wb": []
+  },
+  "award-special-care-dlya-sterilizovannyh-koshek-s-indeykoy-i-krolikom": {
+   "class": "superpremium",
+   "label": "",
+   "basis": "со слов владельца",
+   "wb": []
+  },
+  "award-adult-dlya-sobak-krupnyh-porod-s-kuritsey-i-indeykoy": {
    "class": "superpremium",
    "label": "",
    "basis": "со слов владельца",
