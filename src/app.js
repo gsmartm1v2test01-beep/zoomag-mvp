@@ -108,7 +108,8 @@ function initApp(doc, win, data) {
           li.append(ul);
         }
         li.append(el('p', 'norm', it.norm.text || 'Норму уточним в чате'));
-        if (it.norm.text) li.append(el('p', 'source', 'По таблице производителя: ' + it.norm.source));
+        if (it.norm.text) li.append(el('p', 'source', (it.norm.portion < 1
+          ? `По таблице производителя минус ${Math.round((1 - it.norm.portion) * 100)} %: ` : 'По таблице производителя: ') + it.norm.source));
         ol.append(li);
       }
       result.append(ol, el('p', 'muted', data.rules.texts.meals[a.species]));

@@ -154,6 +154,37 @@ check('аллергены: в подборке аллергика нет кор�
         assert(r.items.length && both(r.items[0]), `кошка ${weight} кг, ${level}: ${r.items.map((it) => `${it.name} [${it.reasons}]`).join(' | ')}`);
       }
   });
+  // Вопрос «Можно ли стерилизованным обычный корм?» (владелец 06.12.2026, «помягче»): для стерилизованных и для контроля веса —
+  // первыми, обычные — ниже, с порцией на 20 % меньше и объяснением. Склонной к полноте обычные не показываем.
+  check('подбор корма: стерилизованной кошке обычный корм — ниже, порция на 20 % меньше', () => {
+    const OTHER = /^обычный корм: порция на 20 % меньше/;
+    const byId = new Map(data.norms.foods.map((f) => [f.id, f]));
+    const calc = require('../shared/calculator.js');
+    let others = 0;
+    for (const weight of [3, 4, 6])
+      for (const level of ['premium', 'superpremium', 'holistic', 'any'])
+        for (const features of [[], ['hair'], ['weight']]) {
+          const r = food({ species: 'cat', age: 'adult', weight, sterilised: true, features, level });
+          const where = `кошка ${weight} кг, ${level}, ${features}: ${r.items.map((it) => it.name).join(' | ')}`;
+          const isOther = r.items.map((it) => it.reasons.some((x) => OTHER.test(x)));
+          assert(isOther.every((o, i) => !o || isOther.slice(i).every(Boolean)), 'обычный выше корма для стерилизованных: ' + where);
+          if (features.includes('weight')) assert(!isOther.some(Boolean), 'склонной к полноте показан обычный: ' + where);
+          r.items.forEach((it, i) => {
+            assert(isOther[i] === (it.norm.portion === 0.8), 'порция и пояснение расходятся: ' + where);
+            if (!isOther[i] || !it.norm.text) return;
+            others++;
+            // Корм с одной строкой таблицы: норма ровно 0,8 от таблицы производителя.
+            const v = byId.get(it.id).variants;
+            if (v.length !== 1) return;
+            const n = calc.normFor(v[0].points, weight);
+            assert(it.norm.text === calc.formatResult({ lo: n.lo * 0.8, hi: n.hi * 0.8 }), `порция не 80 %: ${it.name} ${it.norm.text}; ${where}`);
+          });
+        }
+    assert(others > 0, 'проверка пустая: обычных кормов стерилизованной кошке не показано');
+    // Нестерилизованной порцию не трогаем.
+    const intact = food({ species: 'cat', age: 'adult', weight: 4, sterilised: false, level: 'holistic' });
+    assert(intact.items.every((it) => it.norm.portion === 1 && !it.reasons.some((x) => OTHER.test(x))), 'нестерилизованной уменьшена порция');
+  });
   // Вопрос «Можно ли сочетать сухой и влажный?»: норма в подборке — для одного сухого, при смешанном его меньше.
   check('подбор корма: под подборкой — сухой и влажный можно сочетать, сухого тогда меньше нормы', () => {
     assert(/Сухой и влажный можно сочетать — тогда сухого давайте меньше нормы выше/.test(data.rules.texts.wet), `texts.wet: ${data.rules.texts.wet}`);

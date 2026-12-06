@@ -65,12 +65,14 @@ function pickVariant(normFood, features) {
   return !hit.length && home.length === 1 ? home[0] : null;
 }
 
-function normOf(normFood, a) {
+// portion — доля нормы производителя (0.8 — обычный корм стерилизованной кошке), 1 — норма как в таблице.
+function normOf(normFood, a, portion = 1) {
   if (!normFood) return { text: null, source: null };
   const v = pickVariant(normFood, a.features);
-  const r = v ? pickerCalc.normFor(v.points, a.weight) : null;
+  const t = v ? pickerCalc.normFor(v.points, a.weight) : null;
+  const r = t && { lo: t.lo * portion, hi: t.hi * portion };
   return { text: r ? pickerCalc.formatResult(r) : null, grams: r ? (Math.round(r.lo) + Math.round(r.hi)) / 2 : null,
-    source: normFood.sourceNote, sourceKind: normFood.source };
+    source: normFood.sourceNote, sourceKind: normFood.source, portion };
 }
 
 // «Для пожилых (с 11 лет)»: возраст — из названия («Ageing 11+»), чтобы хозяин кошки 8 лет видел, что корм не для неё.
@@ -84,6 +86,9 @@ function reasonsFor(food, a, allergens, name) {
   const out = [];
   const p = asList(food.purpose);
   if (a.species === 'cat' && a.sterilised && p.includes('sterilised')) out.push('для стерилизованных');
+  // Корм для контроля веса стерилизованной кошке подходит наравне с кормом для стерилизованных (правило sterilised-cat).
+  if (a.species === 'cat' && a.sterilised && !p.includes('sterilised') && p.includes('weight') && !a.features.includes('weight'))
+    out.push('для контроля веса — подходит стерилизованным');
   if (a.age === 'senior' && asList(food.age).includes('senior')) out.push(seniorLabel(name));
   if (a.species === 'dog' && food.size && food.size === dogSize(a.weight)) out.push(SIZE_LABEL[food.size]);
   if (jointsFor(food, a)) out.push('с глюкозамином и хондроитином для суставов');
@@ -127,13 +132,19 @@ function pick(answers, data) {
     return true;
   });
 
-  // 2. Класс и соседний класс
+  // Правило с «first» (стерилизованная кошка): подходящие корма первыми, остальные ниже с порцией otherPortion.
+  const firstRules = active.filter((r) => r.first);
+  const isFirst = (food) => firstRules.every((r) => foodMatches(r.first, food));
+  const portionOf = (food) => firstRules.filter((r) => !foodMatches(r.first, food)).reduce((p, r) => p * (r.otherPortion || 1), 1);
+
+  // 2. Класс и соседний класс. Соседний добавляем, если своего класса меньше двух кормов из «first»:
+  // иначе обычные корма своего класса закрыли бы корма для стерилизованных соседнего.
   let pool;
   if (a.level === 'any') pool = base.map((food) => ({ food, nearest: false }));
   else {
     pool = base.filter((f) => f.class === a.level).map((food) => ({ food, nearest: false }));
     for (const near of NEAR_CLASS[a.level] || []) {
-      if (pool.length >= 2) break;
+      if (pool.filter((x) => isFirst(x.food)).length >= 2) break;
       pool = pool.concat(base.filter((f) => f.class === near).map((food) => ({ food, nearest: true })));
     }
   }
@@ -145,13 +156,13 @@ function pick(answers, data) {
   const scored = pool.map((x) => {
     let score = prefers.filter((r) => Object.entries(r.prefer).some(([field, values]) => overlaps(x.food[field], values))).length;
     if (a.age === 'senior' && asList(x.food.age).includes('senior')) score++;
-    const norm = normOf(normsById.get(x.food.id), a);
+    const norm = normOf(normsById.get(x.food.id), a, portionOf(x.food));
     // Корм под размер собаки — выше кормов для всех пород; следом — хондропротекторы тем, кому они нужны.
     const sized = a.species === 'dog' && !!x.food.size;
     const joints = jointsFor(x.food, a);
-    return { ...x, score, sized, joints, norm, brand: normsById.get(x.food.id).brand, tie: hash(seed + x.food.id) };
+    return { ...x, first: isFirst(x.food), score, sized, joints, norm, brand: normsById.get(x.food.id).brand, tie: hash(seed + x.food.id) };
   });
-  scored.sort((p, q) => (p.nearest - q.nearest) || (q.score - p.score) || (q.sized - p.sized) || (q.joints - p.joints) || (!!q.norm.text - !!p.norm.text)
+  scored.sort((p, q) => (q.first - p.first) || (p.nearest - q.nearest) || (q.score - p.score) || (q.sized - p.sized) || (q.joints - p.joints) || (!!q.norm.text - !!p.norm.text)
     || ((q.norm.sourceKind === 'photo') - (p.norm.sourceKind === 'photo')) || (p.tie - q.tie));
 
   // 4. Первые MAX_ITEMS: не больше одного из линейки; «покажите разные» — не больше одного на класс.
@@ -174,7 +185,8 @@ function pick(answers, data) {
     return {
       id: x.food.id, brand: nf.brand, name: nf.name,
       class: x.food.class, classLabel: CLASS_LABEL[x.food.class] || null,
-      nearest: x.nearest, reasons: reasonsFor(x.food, a, allergens, nf.name), norm: x.norm,
+      nearest: x.nearest, reasons: reasonsFor(x.food, a, allergens, nf.name).concat(
+        x.first ? [] : firstRules.filter((r) => r.otherReason && !foodMatches(r.first, x.food)).map((r) => r.otherReason)), norm: x.norm,
     };
   });
 

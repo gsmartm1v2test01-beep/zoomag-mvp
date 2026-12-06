@@ -4,8 +4,16 @@
   {
    "id": "sterilised-cat",
    "when": { "species": "cat", "sterilised": true },
-   "require": { "purpose": ["sterilised"] },
-   "source": "пример из карточки #1: «для стерилизованных у стерилизованной кошки»"
+   "first": { "purpose": ["sterilised", "weight"] },
+   "otherPortion": 0.8,
+   "otherReason": "обычный корм: порция на 20 % меньше нормы производителя — после стерилизации кошке нужно меньше энергии; следите за весом",
+   "source": "владелец 06.12.2026: помягче — корма для стерилизованных первыми, обычные ниже с порцией на 20 % меньше (раньше обычные не показывали)"
+  },
+  {
+   "id": "sterilised-cat-weight",
+   "when": { "species": "cat", "sterilised": true, "features": ["weight"] },
+   "require": { "purpose": ["sterilised", "weight"] },
+   "source": "06.12.2026: стерилизованной кошке, склонной к полноте, обычный корм не показываем"
   },
   {
    "id": "urinary-hidden-by-default",
