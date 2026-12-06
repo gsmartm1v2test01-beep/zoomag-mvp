@@ -22,6 +22,10 @@ export const PAGES = {
     data: { LITTER: ['litter-data', 'data/litter.json'] },
     scripts: ['src/litter-picker.js', 'src/litter-app.js'],
   },
+  'vet.html': {
+    data: { VET: ['vet-data', 'data/vet.json'] },
+    scripts: ['src/vet-picker.js', 'src/vet-app.js'],
+  },
 };
 
 // Собранная страница: что должно лежать в файле при текущих исходниках.

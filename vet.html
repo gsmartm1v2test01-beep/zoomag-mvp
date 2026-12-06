@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лечебный корм по назначению ветеринара — ZooMag</title>
+<meta name="description" content="Лечебные сухие корма для кошек и собак в ассортименте ZooMag: выберите, что назначил ветеринар, и отправьте запрос продавцу.">
+<style>
+/* THEME:START */
+/* Копия из zoomag-landing/index.html. Руками не править: node tools/sync-from-landing.mjs */
+:root {
+  /* светлая палитра */
+  --l-bg: #fbf6e9;
+  --l-surface: #ffffff;
+  --l-text: #1f3a2b;
+  --l-muted: #5d6f63;
+  --l-accent: #2f5d3f;
+  --l-accent-contrast: #ffffff;
+  --l-on-accent-muted: #e3ece6;
+  --l-shadow: 0 2px 12px rgba(31, 58, 43, 0.10);
+  /* тёмная палитра */
+  --d-bg: #141c17;
+  --d-surface: #1f2a23;
+  --d-text: #e8efe9;
+  --d-muted: #a9b8ad;
+  --d-accent: #86c99f;
+  --d-accent-contrast: #10231a;
+  --d-on-accent-muted: #1f3a2b;
+  --d-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+  /* общие */
+  --viber: #7360F2;
+  --on-viber: #ffffff;
+  --radius: 16px;
+  /* рисунок лотка (одинаков в обеих темах) */
+  --tray: #4fa3c7;
+  --tray-rim: #3b88ab;
+  --sand: #c9a463;
+  /* рисунок миски с влажным кормом (одинаков в обеих темах) */
+  --bowl: #d65f5f;
+  --bowl-rim: #b84a4a;
+  --meat: #9a5b3c;
+  --carrot: #f29b38;
+  --pea: #6dbb4f;
+  /* текущая тема: по умолчанию светлая */
+  --bg: var(--l-bg);
+  --surface: var(--l-surface);
+  --text: var(--l-text);
+  --muted: var(--l-muted);
+  --accent: var(--l-accent);
+  --accent-contrast: var(--l-accent-contrast);
+  --on-accent-muted: var(--l-on-accent-muted);
+  --shadow: var(--l-shadow);
+  --theme-icon: "🌙";
+  color-scheme: light;
+}
+/* Тема без скриптов: по умолчанию как в системе, кнопка переключает на противоположную */
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(#theme-toggle:checked)) {
+    --bg: var(--d-bg);
+    --surface: var(--d-surface);
+    --text: var(--d-text);
+    --muted: var(--d-muted);
+    --accent: var(--d-accent);
+    --accent-contrast: var(--d-accent-contrast);
+    --on-accent-muted: var(--d-on-accent-muted);
+    --shadow: var(--d-shadow);
+    --theme-icon: "☀️";
+    color-scheme: dark;
+  }
+}
+@media not all and (prefers-color-scheme: dark) {
+  :root:has(#theme-toggle:checked) {
+    --bg: var(--d-bg);
+    --surface: var(--d-surface);
+    --text: var(--d-text);
+    --muted: var(--d-muted);
+    --accent: var(--d-accent);
+    --accent-contrast: var(--d-accent-contrast);
+    --on-accent-muted: var(--d-on-accent-muted);
+    --shadow: var(--d-shadow);
+    --theme-icon: "☀️";
+    color-scheme: dark;
+  }
+}
+/* Тёмная система + нажатая кнопка: работают светлые значения из :root */
+.theme-toggle {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+.theme-btn {
+  position: absolute;
+  top: 12px; right: 12px;
+  display: flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  font-size: 1.375rem;
+  line-height: 1;
+}
+.theme-btn::before { content: var(--theme-icon); }
+.theme-toggle:focus-visible + .theme-btn { outline: 3px solid var(--text); outline-offset: 2px; }
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+/* THEME:END */
+/* WIZARD-CSS:START */
+/* Общие стили страниц подбора: анкета по шагам, карточки, кнопки чатов, подборка. Встраивается сборкой. */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+h1, h2, h3, p { margin: 0 0 0.75em; overflow-wrap: anywhere; }
+h1 { font-size: 1.75rem; line-height: 1.2; }
+h2 { font-size: 1.5rem; line-height: 1.25; }
+h3 { font-size: 1.125rem; line-height: 1.3; }
+h2:focus { outline: none; }
+a { color: var(--accent); }
+.container { max-width: 720px; margin: 0 auto; padding: 64px 16px 40px; }
+.lead { color: var(--muted); }
+.muted, .source, .meta { color: var(--muted); font-size: 0.9375rem; }
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  margin: 16px 0;
+  overflow-wrap: anywhere;
+}
+.actions { display: flex; flex-direction: column; gap: 12px; margin: 16px 0 12px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; max-width: 100%; padding: 12px 24px;
+  border: 0; border-radius: var(--radius);
+  font: inherit; font-size: 1.1875rem; font-weight: 700;
+  text-align: center; text-decoration: none; cursor: pointer;
+}
+.btn-tg, .btn-next { background: var(--accent); color: var(--accent-contrast); }
+.btn-viber { background: var(--viber); color: var(--on-viber); }
+.btn-back { background: transparent; color: var(--text); border: 2px solid var(--muted); }
+.btn:focus-visible, .link-btn:focus-visible, a:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+.cross { margin: 24px 0 8px; font-weight: 700; }
+.cross a { display: inline-block; padding: 12px 0; }
+.cross-top { margin: 0 0 16px; }
+.link-btn {
+  min-height: 48px; padding: 8px 0; background: none; border: 0;
+  color: var(--accent); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer;
+}
+#progress { color: var(--muted); font-weight: 700; margin: 0 0 8px; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+legend { padding: 0; margin-bottom: 12px; }
+legend h2 { margin: 0; }
+.options { display: grid; gap: 10px; }
+.opt {
+  display: flex; align-items: center; gap: 12px;
+  min-height: 56px; padding: 10px 16px;
+  background: var(--surface); box-shadow: var(--shadow);
+  border: 2px solid transparent; border-radius: var(--radius);
+  cursor: pointer;
+}
+.opt input { width: 22px; height: 22px; margin: 0; flex: none; accent-color: var(--accent); }
+.opt:has(input:checked) { border-color: var(--accent); }
+.opt:has(input:focus-visible) { outline: 3px solid var(--text); outline-offset: 2px; }
+.opt small { display: block; color: var(--muted); font-size: 0.875rem; }
+.opt-stop { border-style: dashed; border-color: var(--muted); }
+.field input {
+  display: block; width: 100%; max-width: 240px; min-height: 48px; margin-top: 4px; padding: 8px 12px;
+  background: var(--bg); color: var(--text); border: 2px solid var(--muted); border-radius: 12px;
+  font: inherit; font-size: 1.25rem;
+}
+.field input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.error { color: var(--bowl-rim); font-weight: 700; min-height: 1.5em; margin: 8px 0 0; }
+.nav { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.nav .btn { flex: 1 1 140px; }
+.summary p { margin-bottom: 4px; }
+.picks { list-style: none; padding: 0; margin: 0; counter-reset: pick; }
+.pick { counter-increment: pick; }
+.pick h3::before { content: counter(pick) ". "; color: var(--accent); }
+.tag { display: inline-block; margin-left: 8px; padding: 0 8px; border-radius: 8px; background: var(--bg); color: var(--text); font-size: 0.8125rem; }
+.reasons { margin: 0 0 8px; padding-left: 0; list-style: none; }
+.reasons li::before { content: "✓ "; color: var(--accent); font-weight: 700; }
+.norm { font-size: 1.25rem; font-weight: 700; color: var(--accent); margin: 8px 0 4px; }
+.note, .explain { background: var(--surface); border-left: 4px solid var(--accent); padding: 12px 16px; border-radius: 8px; }
+.explain ul { margin: 8px 0 0; padding-left: 20px; }
+.explain li + li { margin-top: 4px; }
+.hint { font-weight: 700; color: var(--accent); }
+.msg-label { display: block; font-size: 0.9375rem; color: var(--muted); }
+textarea {
+  display: block; width: 100%; margin: 4px 0 12px; padding: 10px 12px;
+  background: var(--surface); color: var(--text); border: 2px solid var(--muted); border-radius: 12px;
+  font: inherit; font-size: 0.9375rem; resize: vertical;
+}
+[hidden] { display: none !important; }
+@media (min-width: 720px) {
+  h1 { font-size: 2.25rem; }
+  .actions { flex-direction: row; }
+}
+/* WIZARD-CSS:END */
+</style>
+</head>
+<body>
+<input type="checkbox" id="theme-toggle" class="theme-toggle">
+<label for="theme-toggle" class="theme-btn"><span class="visually-hidden">Сменить тему: светлая или тёмная</span></label>
+<main class="container">
+  <p class="muted">ZooMag · лечебные корма</p>
+  <h1>Лечебный корм по назначению ветеринара</h1>
+
+  <div id="nojs">
+    <p>Напишите нам в Telegram или Viber, какой корм назначил ветеринар: продавец проверит наличие и цену.</p>
+<!-- NOJS-CHAT:START -->
+<div class="actions">
+  <a class="btn btn-tg" href="https://t.me/zoomag_by" target="_blank" rel="noopener">Написать в Telegram</a>
+  <a class="btn btn-viber" href="viber://chat?number=%2B375298559903">Написать в Viber</a>
+</div>
+<p class="muted phone">Viber и телефон: <a href="tel:+375298559903">+375 29 855-99-03</a></p>
+<!-- NOJS-CHAT:END -->
+  </div>
+
+  <div id="app" hidden>
+    <p class="lead">Покажем лечебные сухие корма, которые есть у нас. Выбирать корм не будем: его назначает ветеринар.</p>
+    <p id="progress" aria-live="off"></p>
+    <form id="quiz" novalidate>
+      <fieldset data-step="species">
+        <legend><h2 tabindex="-1">Для кого корм?</h2></legend>
+        <div class="options">
+          <label class="opt"><input type="radio" name="species" value="cat"> Кошка</label>
+          <label class="opt"><input type="radio" name="species" value="dog"> Собака</label>
+        </div>
+        <p class="error" aria-live="polite"></p>
+      </fieldset>
+      <fieldset data-step="area" hidden>
+        <legend><h2 tabindex="-1">Что назначил ветеринар?</h2></legend>
+        <div class="options" id="area-options"></div>
+        <p class="error" aria-live="polite"></p>
+      </fieldset>
+      <div class="nav">
+        <button type="button" id="back" class="btn btn-back">Назад</button>
+        <button type="submit" class="btn btn-next">Дальше</button>
+      </div>
+    </form>
+    <section id="result" hidden></section>
+    <p id="live" class="visually-hidden" aria-live="polite"></p>
+  </div>
+</main>
+<!-- VET:START -->
+<script type="application/json" id="vet-data">{"updated":"2026-12-06","areas":{"urinary":"Мочевыводящие пути, мочекаменная болезнь","renal":"Почки","gi":"Желудок и кишечник (ЖКТ)","liver":"Печень","allergy":"Аллергия, атопический дерматит","weight":"Лишний вес","diabetes":"Диабет"},"foods":[{"id":"royal-canin-urinary-s-o-cat","brand":"Royal Canin","name":"Urinary S/O","species":"cat","area":"urinary","packs":["350 г","1,5 кг","3,5 кг"]},{"id":"royal-canin-urinary-s-o-moderate-calorie-cat","brand":"Royal Canin","name":"Urinary S/O Moderate Calorie","species":"cat","area":"urinary","packs":["1,5 кг"]},{"id":"monge-vetsolution-urinary-struvite-cat","brand":"Monge","name":"VetSolution Urinary Struvite","species":"cat","area":"urinary","packs":["1,5 кг"]},{"id":"monge-vetsolution-urinary-oxalate-cat","brand":"Monge","name":"VetSolution Urinary Oxalate","species":"cat","area":"urinary","packs":["400 г","1,5 кг"]},{"id":"advance-vetdiet-urinary-s-kuritsey-cat","brand":"Advance","name":"VetDiet Urinary с курицей","species":"cat","area":"urinary","packs":["400 г","1,5 кг","3 кг","8 кг"]},{"id":"advance-vetdiet-urinary-sterilized-low-calorie-s-kuritsey-cat","brand":"Advance","name":"VetDiet Urinary Sterilized Low Calorie с курицей","species":"cat","area":"urinary","packs":["7,5 кг"]},{"id":"advance-vetdiet-urinary-stress-s-kuritsey-cat","brand":"Advance","name":"VetDiet Urinary Stress с курицей","species":"cat","area":"urinary","packs":["7,5 кг"]},{"id":"royal-canin-renal-cat","brand":"Royal Canin","name":"Renal","species":"cat","area":"renal","packs":["350 г"]},{"id":"royal-canin-renal-special-cat","brand":"Royal Canin","name":"Renal Special","species":"cat","area":"renal","packs":["400 г"]},{"id":"monge-vetsolution-renal-cat","brand":"Monge","name":"VetSolution Renal","species":"cat","area":"renal","packs":["400 г","1,5 кг"]},{"id":"advance-vetdiet-renal-s-kuritsey-cat","brand":"Advance","name":"VetDiet Renal с курицей","species":"cat","area":"renal","packs":["1,5 кг","8 кг"]},{"id":"royal-canin-gastrointestinal-cat","brand":"Royal Canin","name":"Gastrointestinal","species":"cat","area":"gi","packs":["350 г","2 кг"]},{"id":"royal-canin-gastrointestinal-fibre-response-cat","brand":"Royal Canin","name":"Gastrointestinal Fibre Response","species":"cat","area":"gi","packs":["350 г"]},{"id":"monge-vetsolution-gastrointestinal-cat","brand":"Monge","name":"VetSolution Gastrointestinal","species":"cat","area":"gi","packs":["400 г","1,5 кг"]},{"id":"advance-vetdiet-gastroenteric-sensitive-cat","brand":"Advance","name":"VetDiet Gastroenteric Sensitive","species":"cat","area":"gi","packs":["400 г","1,5 кг","8 кг"]},{"id":"monge-vetsolution-hepatic-cat","brand":"Monge","name":"VetSolution Hepatic","species":"cat","area":"liver","packs":["400 г","1,5 кг"]},{"id":"royal-canin-hypoallergenic-cat","brand":"Royal Canin","name":"Hypoallergenic","species":"cat","area":"allergy","packs":["350 г"]},{"id":"advance-vetdiet-hypoallergenic-cat","brand":"Advance","name":"VetDiet Hypoallergenic","species":"cat","area":"allergy","packs":["7,5 кг"]},{"id":"advance-vetdiet-atopic-s-krolikom-dog","brand":"Advance","name":"VetDiet Atopic с кроликом","species":"dog","area":"allergy","packs":["3 кг","12 кг"]},{"id":"monge-vetsolution-obesity-s-kuritsey-cat","brand":"Monge","name":"VetSolution Obesity с курицей","species":"cat","area":"weight","packs":["1,5 кг"]},{"id":"advance-vetdiet-diabetes-dog","brand":"Advance","name":"VetDiet Diabetes","species":"dog","area":"diabetes","packs":["12 кг"]}]}</script>
+<!-- VET:END -->
+<!-- SCRIPTS:START -->
+<script>
+// Общее для всех анкет: контакты магазина, кнопки чатов, копирование текста, шаги анкеты,
+// ссылка на соседний подбор под подборкой.
+// Классический скрипт: в браузере функции глобальные, в Node (сборка) берутся через require.
+// Контакты записаны только здесь: блок «без скриптов» на страницах сборка делает из nojsChat().
+
+const CHAT = {
+  tg: 'https://t.me/zoomag_by',
+  viber: 'viber://chat?number=%2B375298559903',
+  phoneText: '+375 29 855-99-03',
+  phoneTel: 'tel:+375298559903',
+};
+
+// Кнопки чатов и номер для страницы без JavaScript: те же кнопки и подписи, что у chatButtons(doc, null),
+// только без общей обёртки <div> — блок встаёт прямо в #nojs.
+function nojsChat() {
+  return [
+    '<div class="actions">',
+    `  <a class="btn btn-tg" href="${CHAT.tg}" target="_blank" rel="noopener">Написать в Telegram</a>`,
+    `  <a class="btn btn-viber" href="${CHAT.viber}">Написать в Viber</a>`,
+    '</div>',
+    `<p class="muted phone">Viber и телефон: <a href="${CHAT.phoneTel}">${CHAT.phoneText}</a></p>`,
+  ].join('\n');
+}
+
+// Кнопки Telegram и Viber и номер текстом. С текстом подборки клик по кнопке сперва копирует его (onSend).
+function chatButtons(doc, text, onSend) {
+  const wrap = doc.createElement('div');
+  wrap.className = 'actions';
+  const mk = (cls, href, label) => {
+    const a = doc.createElement('a');
+    a.className = 'btn ' + cls;
+    a.href = href;
+    a.textContent = label;
+    if (href.startsWith('http')) { a.target = '_blank'; a.rel = 'noopener'; }
+    if (text && onSend) a.addEventListener('click', () => onSend(text));
+    wrap.appendChild(a);
+  };
+  mk('btn-tg', CHAT.tg, text ? 'Отправить в Telegram' : 'Написать в Telegram');
+  mk('btn-viber', CHAT.viber, text ? 'Отправить в Viber' : 'Написать в Viber');
+  // Номер текстом: на компьютере без Viber ссылка viber:// ничего не откроет.
+  const phone = doc.createElement('p');
+  phone.className = 'muted phone';
+  phone.append(doc.createTextNode('Viber и телефон: '));
+  const tel = doc.createElement('a');
+  tel.href = CHAT.phoneTel;
+  tel.textContent = CHAT.phoneText;
+  phone.appendChild(tel);
+  const box = doc.createElement('div');
+  box.append(wrap, phone);
+  return box;
+}
+
+// Блок «отправить продавцу»: кнопки чатов, подсказка о копировании и поле с текстом для ручного выделения.
+// Возвращает узлы по порядку; перед ними страница ставит свой заголовок, после — свои примечания.
+function sendBlock(doc, win, text) {
+  const ta = doc.createElement('textarea');
+  ta.id = 'message';
+  ta.readOnly = true;
+  ta.rows = 6;
+  ta.value = text;
+  const hint = doc.createElement('p');
+  hint.className = 'hint';
+  hint.id = 'copy-hint';
+  hint.hidden = true;
+  hint.setAttribute('role', 'status');
+  const label = doc.createElement('label');
+  label.className = 'msg-label';
+  label.textContent = 'Текст сообщения';
+  label.htmlFor = 'message';
+
+  // Текст в буфер: сначала синхронно через выделение (работает и с диска), потом Clipboard API.
+  const say = (copied) => {
+    hint.hidden = false;
+    hint.textContent = copied
+      ? 'Текст подборки скопирован. Вставьте его в чат и отправьте.'
+      : 'Скопируйте текст ниже и вставьте его в чат.';
+  };
+  function copy(t) {
+    ta.value = t;
+    ta.select();
+    let ok = false;
+    try { ok = doc.execCommand('copy'); } catch (e) { ok = false; }
+    say(ok);
+    if (!ok && win.navigator.clipboard) win.navigator.clipboard.writeText(t).then(() => say(true), () => say(false));
+  }
+  return [chatButtons(doc, text, copy), hint, label, ta];
+}
+
+// Строка под подборкой — ссылка на соседний подбор: «Ещё нужен наполнитель? Подобрать →».
+// Ссылка — вся строка, а не только «Подобрать →»: экранный диктор в списке ссылок читает её без соседнего текста.
+// Адрес относительный — страница рядом, так ссылка работает и с диска, и на GitHub Pages.
+function crossLink(doc, href, text) {
+  const p = doc.createElement('p');
+  p.className = 'cross';
+  const a = doc.createElement('a');
+  a.href = href;
+  a.textContent = text;
+  p.append(a);
+  return p;
+}
+
+// Анкета по шагам на адресах #step-<имя>, подборка на #result.
+// opts: form, progress, back — элементы; answers() — ответы из формы; steps(a) — имена шагов для ответов;
+//       answered[имя](a) — ответ на шаге есть; errors[имя] — текст ошибки (по умолчанию «Выберите вариант»);
+//       stopAfter(имя, a) — после шага сразу к подборке; canShowResult(a) — можно показать подборку,
+//       хотя не все шаги отвечены (стоп-ответы); showResult() — нарисовать подборку; onShowStep() — шаг показан.
+function initWizard(doc, win, opts) {
+  const { form, progress, back, answers, steps, answered } = opts;
+  const errors = opts.errors || {};
+  const stopAfter = opts.stopAfter || (() => false);
+  const canShowResult = opts.canShowResult || (() => false);
+  const stepOf = (h) => (h.match(/^#step-(\w+)$/) || [])[1];
+  const fieldset = (name) => form.querySelector(`fieldset[data-step="${name}"]`);
+  const first = () => steps(answers())[0];
+
+  function go(hash) { if (win.location.hash === hash) render(); else win.location.hash = hash; }
+  const restart = () => go(`#step-${first()}`);
+
+  function showStep(name) {
+    const list = steps(answers());
+    const i = list.indexOf(name);
+    form.querySelectorAll('fieldset[data-step]').forEach((f) => { f.hidden = f.dataset.step !== name; });
+    form.hidden = false;
+    progress.hidden = false;
+    progress.textContent = `Шаг ${i + 1} из ${list.length}`;
+    back.hidden = i === 0;
+    const fs = fieldset(name);
+    const err = fs.querySelector('.error');
+    if (err) err.textContent = '';
+    if (opts.onShowStep) opts.onShowStep(name);
+    fs.querySelector('h2').focus();
+  }
+
+  function next() {
+    const a = answers();
+    const list = steps(a);
+    const name = stepOf(win.location.hash) || list[0];
+    if (!answered[name](a)) {
+      const err = fieldset(name).querySelector('.error');
+      if (err) err.textContent = errors[name] || 'Выберите вариант';
+      return;
+    }
+    if (stopAfter(name, a)) return go('#result');
+    const i = list.indexOf(name);
+    go(i === list.length - 1 ? '#result' : `#step-${list[i + 1]}`);
+  }
+
+  function render() {
+    const h = win.location.hash;
+    const a = answers();
+    const list = steps(a);
+    if (h === '#result') {
+      // Подборку показываем, только когда на все шаги ответили (или сработал стоп-ответ).
+      if (list.some((s) => !answered[s](a)) && !canShowResult(a)) return win.location.replace(`#step-${list[0]}`);
+      form.hidden = true;
+      progress.hidden = true;
+      return opts.showResult();
+    }
+    const name = stepOf(h);
+    // Открыли на середине без ответов (обновление страницы, ссылка) или шага больше нет в анкете
+    // (ответ поменялся, а браузер вернул «Вперёд» на старый шаг) — на первый неотвеченный шаг.
+    if (!name || !list.includes(name) || list.slice(0, list.indexOf(name)).some((s) => !answered[s](a))) {
+      const target = list.find((s) => !answered[s](a)) || list[list.length - 1];
+      if (h !== `#step-${target}`) return win.location.replace(`#step-${target}`);
+      return showStep(target);
+    }
+    showStep(name);
+  }
+
+  // Ответ снимает ошибку на своём шаге.
+  form.addEventListener('change', (e) => {
+    const fs = e.target.closest('fieldset');
+    const err = fs && fs.querySelector('.error');
+    if (err) err.textContent = '';
+  });
+  form.addEventListener('submit', (e) => { e.preventDefault(); next(); });
+  back.addEventListener('click', () => win.history.back());
+  win.addEventListener('hashchange', render);
+
+  return {
+    restart,
+    // Запуск: форма с чистого листа, блок «без скриптов» прячется, анкета показывается.
+    start(app, nojs) {
+      app.hidden = false;
+      nojs.hidden = true;
+      form.reset();
+      render();
+    },
+  };
+}
+
+if (typeof module !== 'undefined') module.exports = { CHAT, nojsChat, chatButtons, sendBlock, crossLink, initWizard };
+</script>
+<script>
+// Лечебные корма по назначению ветеринара: чистые функции без работы со страницей.
+// Сайт ничего не советует и не ранжирует: показывает все лечебные корма вида и направления, по марке и названию.
+// Какой корм нужен, решает ветеринар — поэтому под списком: «берите тот, что назвал ветеринар».
+//
+// answers: { species: 'cat'|'dog', area: ключ из data.areas или 'other' — «Другое», кормов нет, только чат }
+// data:    содержимое data/vet.json — { areas, foods: [{ id, brand, name, species, area, packs }] }
+
+const VET_TEXTS = {
+  choose: 'Берите корм, который назвал ветеринар. Замену — другую марку или другой корм того же направления — согласуйте с ним: лечебные корма не взаимозаменяемы.',
+  norm: 'Сколько давать — по назначению ветеринара. Если он не назначил порцию, кормите по таблице на упаковке; продавец подскажет её в чате.',
+  notListed: 'Нет нужного корма в списке — напишите нам, продавец проверит, что есть в магазине.',
+  empty: 'Таких кормов у нас на сайте нет — напишите нам, продавец проверит, что есть в магазине.',
+};
+const VET_SPECIES = { cat: 'Кошка', dog: 'Собака' };
+
+// Направления, по которым у вида есть хотя бы один корм, в порядке data.areas.
+function vetAreas(species, data) {
+  return Object.keys(data.areas).filter((k) => data.foods.some((f) => f.species === species && f.area === k));
+}
+
+function vetPick(a, data) {
+  const items = data.foods.filter((f) => f.species === a.species && f.area === a.area)
+    .slice().sort((p, q) => p.brand.localeCompare(q.brand, 'ru') || p.name.localeCompare(q.name, 'ru'));
+  return { items, area: data.areas[a.area] || null, texts: VET_TEXTS };
+}
+
+// «Желудок и кишечник (ЖКТ)» → «желудок и кишечник (ЖКТ)»: аббревиатуры не трогаем.
+const lowerFirst = (s) => s.charAt(0).toLowerCase() + s.slice(1);
+
+function vetSummary(a, data) {
+  return `${VET_SPECIES[a.species]}. Назначение ветеринара: ${data.areas[a.area] ? lowerFirst(data.areas[a.area]) : 'другое'}.`;
+}
+
+function vetMessage(a, res, data) {
+  const lines = ['Здравствуйте! Лечебный корм по назначению ветеринара.', vetSummary(a, data)];
+  if (res.items.length) lines.push('На сайте: ' + res.items.map((it, i) => `${i + 1}) ${it.brand} ${it.name}`).join('; '));
+  lines.push('Ветеринар назначил: (впишите название корма)');
+  lines.push('Подскажите наличие и цену.');
+  return lines.join('\n');
+}
+
+if (typeof module !== 'undefined') module.exports = { vetAreas, vetPick, vetSummary, vetMessage, VET_TEXTS };
+</script>
+<script>
+// Страница лечебных кормов: вид, направление из назначения ветеринара, список кормов, отправка продавцу.
+// Классический скрипт: vetAreas, vetPick, vetSummary, vetMessage — из vet-picker.js, шаги и кнопки чатов — из wizard.js.
+
+function initVetApp(doc, win, data) {
+  const app = doc.getElementById('app');
+  const form = doc.getElementById('quiz');
+  const result = doc.getElementById('result');
+  const live = doc.getElementById('live');
+  const $ = (sel, el = doc) => el.querySelector(sel);
+  const radio = (name) => { const r = $(`input[name="${name}"]:checked`, form); return r ? r.value : null; };
+  const el = (tag, cls, text) => { const e = doc.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+  // Направления — только те, по которым у выбранного вида есть корма, и «Другое».
+  function fillAreas() {
+    const sp = radio('species');
+    const box = $('#area-options', form);
+    const keep = radio('area');
+    box.textContent = '';
+    for (const key of [...vetAreas(sp, data), 'other']) {
+      const label = el('label', 'opt');
+      const input = doc.createElement('input');
+      input.type = 'radio';
+      input.name = 'area';
+      input.value = key;
+      input.checked = key === keep;
+      label.append(input, ' ' + (key === 'other' ? 'Другое' : data.areas[key]));
+      box.append(label);
+    }
+  }
+
+  const answers = () => ({ species: radio('species'), area: radio('area') });
+  const steps = () => ['species', 'area'];
+  const answered = { species: (a) => !!a.species, area: (a) => !!a.area };
+
+  function showResult() {
+    const a = answers();
+    result.hidden = false;
+    result.textContent = '';
+    const res = vetPick(a, data);
+
+    const h = el('h2', null, res.items.length ? 'Лечебные корма у нас' : 'Напишите нам');
+    h.tabIndex = -1;
+    const sum = el('div', 'card summary');
+    sum.append(el('p', null, vetSummary(a, data)));
+    const edit = el('button', 'link-btn', 'Изменить');
+    edit.type = 'button';
+    edit.addEventListener('click', () => wizard.restart());
+    sum.append(edit);
+    result.append(h, sum);
+
+    if (res.items.length) {
+      result.append(el('p', 'note', res.texts.choose));
+      const ol = el('ol', 'picks');
+      for (const it of res.items) {
+        const li = el('li', 'card pick');
+        li.append(el('h3', null, `${it.brand} — ${it.name}`));
+        li.append(el('p', 'meta', ['сухой', it.packs.length ? 'фасовки: ' + it.packs.join(', ') : null].filter(Boolean).join(' · ')));
+        ol.append(li);
+      }
+      result.append(ol, el('p', 'muted', res.texts.norm), el('p', 'muted', res.texts.notListed));
+    } else {
+      result.append(el('p', 'note', res.texts.empty));
+    }
+
+    result.append(el('h3', null, 'Спросить продавца'));
+    result.append(...sendBlock(doc, win, vetMessage(a, res, data)), el('p', 'muted', 'Цену и наличие подтвердит продавец в чате.'),
+      crossLink(doc, 'index.html', 'Подобрать обычный корм →'), backToStart());
+    h.focus();
+    live.textContent = res.items.length ? `Лечебных кормов: ${res.items.length}` : res.texts.empty;
+  }
+
+  function backToStart() {
+    const b = el('button', 'link-btn', 'Начать заново');
+    b.type = 'button';
+    b.addEventListener('click', () => { form.reset(); wizard.restart(); });
+    return b;
+  }
+
+  const wizard = initWizard(doc, win, {
+    form,
+    progress: doc.getElementById('progress'),
+    back: $('#back'),
+    answers,
+    steps,
+    answered,
+    errors: { area: 'Выберите, что назначил ветеринар, или «Другое»' },
+    showResult,
+    onShowStep: (name) => {
+      result.hidden = true;
+      if (name === 'area') fillAreas();
+    },
+  });
+  wizard.start(app, doc.getElementById('nojs'));
+}
+
+if (typeof document !== 'undefined') {
+  initVetApp(document, window, JSON.parse(document.getElementById('vet-data').textContent));
+}
+</script>
+<!-- SCRIPTS:END -->
+</body>
+</html>

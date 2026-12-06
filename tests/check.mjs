@@ -743,5 +743,62 @@ if (!existsSync(join(landing, 'data/norms.json'))) {
   });
 }
 
+// --- 6. Лечебные корма по назначению ветеринара (владелец 06.12.2026): data/vet.json и src/vet-picker.js ---
+{
+  const vet = readJson('data/vet.json');
+  const owner = readJson('data/owner/vet-foods.json');
+  const VP = require('../src/vet-picker.js');
+  const { buildVet, packGrams, LOOKS_VET } = await import('../tools/build-vet.mjs');
+  check('лечебные корма: собраны из списка владельца, направления и виды известны', () => {
+    assert(vet.foods.length >= 15, 'лечебных кормов мало: ' + vet.foods.length + ' — node tools/build-vet.mjs <xlsx>');
+    assert(new Set(vet.foods.map((f) => f.id)).size === vet.foods.length, 'id повторяются');
+    for (const f of vet.foods) {
+      assert(vet.areas[f.area] && (f.species === 'cat' || f.species === 'dog'), f.id);
+      assert(owner.foods.some((o) => o.brand === f.brand && o.name === f.name && o.area === f.area), 'не из списка владельца: ' + f.id);
+      assert(!('norm' in f), 'норм пока нет — ждём фото упаковок: ' + f.id);
+    }
+    // Обычные корма «для чувствительных» — не лечебные.
+    assert(!vet.foods.some((f) => /^Dibaq/.test(f.brand) || (f.brand === 'Monge' && /^Dog Hypoallergenic/.test(f.name))), 'обычный корм среди лечебных');
+  });
+  check('лечебные корма: сборка падает на незаписанной лечебной карточке и объединяет карточки одного корма', () => {
+    const row = (name) => [null, null, null, 'Сухой корм ' + name, 'Корм сухой', 'Monge', ''];
+    const mini = { areas: { liver: 'Печень' }, notVet: [], foods: [{ brand: 'Monge', name: 'VetSolution Hepatic', species: 'cat', area: 'liver',
+      wb: ['MONGE|для кошек при заболеваниях печени', 'MONGE|для кошек, при заболеваниях печени'] }] };
+    const r = buildVet([row('для кошек при заболеваниях печени, 1,5 кг'), row('для кошек, при заболеваниях печени, 400 г')], mini);
+    assert(r.foods.length === 1 && r.foods[0].packs.join() === '400 г,1,5 кг', 'две карточки — один корм с двумя фасовками: ' + JSON.stringify(r.foods));
+    let threw = false;
+    try { buildVet([row('VetSolution Cat Renal, 1,5 кг')], mini); } catch (e) { threw = /нет в data\/owner\/vet-foods\.json/.test(e.message); }
+    assert(threw, 'новая лечебная карточка должна остановить сборку');
+    assert(packGrams('Сухой корм X, 7.5кг.') === 7500 && packGrams('Сухой корм X, 350 гр.') === 350, 'фасовки');
+    assert(LOOKS_VET.test('Urinary S/O') && LOOKS_VET.test('при почечной недостаточности'), 'признаки лечебного');
+  });
+  check('лечебные корма: показываем все корма вида и направления, ничего не советуем', () => {
+    const cat = VP.vetPick({ species: 'cat', area: 'urinary' }, vet);
+    const names = cat.items.map((it) => it.brand + ' ' + it.name);
+    for (const n of ['Royal Canin Urinary S/O', 'Monge VetSolution Urinary Oxalate', 'Monge VetSolution Urinary Struvite'])
+      assert(names.includes(n), 'нет ' + n + ': ' + names.join(' | '));
+    assert(cat.items.length === vet.foods.filter((f) => f.species === 'cat' && f.area === 'urinary').length, 'показаны не все');
+    assert(cat.items.every((it) => !('reasons' in it)), 'у лечебных нет «почему подходит»');
+    assert(/назвал ветеринар/.test(cat.texts.choose) && /не взаимозаменяемы/.test(cat.texts.choose), 'текст «берите назначенный»');
+    assert(/если он не назначил порцию/i.test(cat.texts.norm), 'пометка про порцию ветеринара');
+    // Направления — только с кормами для вида: у собак нет почек, есть аллергия и диабет.
+    assert(VP.vetAreas('dog', vet).join() === 'allergy,diabetes', 'направления собак: ' + VP.vetAreas('dog', vet));
+    assert(VP.vetAreas('cat', vet).includes('renal') && !VP.vetAreas('cat', vet).includes('diabetes'), 'направления кошек');
+    const other = VP.vetPick({ species: 'dog', area: 'other' }, vet);
+    assert(other.items.length === 0 && /другое/.test(VP.vetSummary({ species: 'dog', area: 'other' }, vet)), '«Другое» — без кормов');
+    assert(VP.vetSummary({ species: 'cat', area: 'gi' }, vet) === 'Кошка. Назначение ветеринара: желудок и кишечник (ЖКТ).', VP.vetSummary({ species: 'cat', area: 'gi' }, vet));
+    const msg = VP.vetMessage({ species: 'cat', area: 'renal' }, VP.vetPick({ species: 'cat', area: 'renal' }, vet), vet);
+    assert(/Ветеринар назначил:/.test(msg) && /Royal Canin Renal/.test(msg) && /наличие и цену/.test(msg), msg);
+  });
+  check('лечебные корма: ссылки из подбора корма — на старте и при симптомах', () => {
+    const page = builtNow('index.html');
+    const markup = page.slice(page.indexOf('<div id="app"'), page.indexOf('<form id="quiz"'));
+    assert(markup.includes('href="vet.html"'), 'нет ссылки на vet.html на старте');
+    const app = readFileSync(join(root, 'src/app.js'), 'utf8');
+    assert(/res\.reason === 'symptoms' \? \[crossLink\(doc, 'vet\.html'/.test(app), 'нет ссылки при симптомах');
+    assert(/crossLink\(doc, 'index\.html'/.test(readFileSync(join(root, 'src/vet-app.js'), 'utf8')), 'со страницы лечебных нет ссылки на подбор корма');
+  });
+}
+
 console.log(`${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

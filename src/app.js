@@ -75,7 +75,9 @@ function initApp(doc, win, data) {
       h.tabIndex = -1;
       // До года корм подберём в чате, но лоток котёнку нужен уже сейчас — ссылку на наполнитель оставляем.
       // При симптомах не отвлекаем: сначала ветеринар (решение владельца 03.12.2026).
-      result.append(h, el('p', null, res.text), chatButtons(doc, null), ...(res.reason === 'young' ? toLitter() : []), backToStart());
+      // При симптомах — ссылка на лечебные корма: когда ветеринар назначит корм, его можно найти там (06.12.2026).
+      const toVet = res.reason === 'symptoms' ? [crossLink(doc, 'vet.html', 'Ветеринар уже назначил корм? Лечебные корма →')] : [];
+      result.append(h, el('p', null, res.text), chatButtons(doc, null), ...(res.reason === 'young' ? toLitter() : []), ...toVet, backToStart());
       h.focus();
       live.textContent = res.text;
       return;

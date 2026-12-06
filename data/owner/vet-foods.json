@@ -1,0 +1,40 @@
+{
+ "note": "Лечебные (ветеринарные) сухие корма для страницы vet.html. Список ведётся вручную: wb — названия карточек WB так, как их чистит cleanName (без «Сухой корм» и фасовки), марка — как brandKey. Несколько карточек одного корма — один корм. Корм попадает на страницу, только если хотя бы одна его карточка есть в выгрузке. Карточку WB, похожую на лечебную, сборка обязана найти здесь — в foods или в notVet, иначе падает. Направления — areas. Нормы пока не показываем: в описаниях WB таблиц почти нет, ждём фото упаковок (06.12.2026).",
+ "areas": {
+  "urinary": "Мочевыводящие пути, мочекаменная болезнь",
+  "renal": "Почки",
+  "gi": "Желудок и кишечник (ЖКТ)",
+  "liver": "Печень",
+  "allergy": "Аллергия, атопический дерматит",
+  "weight": "Лишний вес",
+  "diabetes": "Диабет"
+ },
+ "foods": [
+  { "brand": "Royal Canin", "name": "Urinary S/O", "species": "cat", "area": "urinary", "wb": ["ROYAL CANIN|для кошек Urinary SO Feline"] },
+  { "brand": "Royal Canin", "name": "Urinary S/O Moderate Calorie", "species": "cat", "area": "urinary", "wb": ["ROYAL CANIN|Urinary S/O Moderate Calorie для кошек"] },
+  { "brand": "Monge", "name": "VetSolution Urinary Struvite", "species": "cat", "area": "urinary", "wb": ["MONGE|для кошек при мочекаменной болезни"] },
+  { "brand": "Monge", "name": "VetSolution Urinary Oxalate", "species": "cat", "area": "urinary", "wb": ["MONGE|VetSolution Urinary Oxalate", "MONGE|Monge VetSolution Urinary Oxalate для кошек"] },
+  { "brand": "Advance", "name": "VetDiet Urinary с курицей", "species": "cat", "area": "urinary", "wb": ["ADVANCE|VetDiet Cat Urinary с курицей"] },
+  { "brand": "Advance", "name": "VetDiet Urinary Sterilized Low Calorie с курицей", "species": "cat", "area": "urinary", "wb": ["ADVANCE|VetDiet Cat Urinary Low с курицей"] },
+  { "brand": "Advance", "name": "VetDiet Urinary Stress с курицей", "species": "cat", "area": "urinary", "wb": ["ADVANCE|Cat VetDiets Urinary Stress с курицей"] },
+  { "brand": "Royal Canin", "name": "Renal", "species": "cat", "area": "renal", "wb": ["ROYAL CANIN|для кошек Renal"] },
+  { "brand": "Royal Canin", "name": "Renal Special", "species": "cat", "area": "renal", "wb": ["ROYAL CANIN|для кошек Renal Special"] },
+  { "brand": "Monge", "name": "VetSolution Renal", "species": "cat", "area": "renal", "wb": ["MONGE|для кошек, при почечной недостаточности"] },
+  { "brand": "Advance", "name": "VetDiet Renal с курицей", "species": "cat", "area": "renal", "wb": ["ADVANCE|Veterinary Diets Cat Renal с курицей"] },
+  { "brand": "Royal Canin", "name": "Gastrointestinal", "species": "cat", "area": "gi", "wb": ["ROYAL CANIN|для кошек Gastrointestinal"] },
+  { "brand": "Royal Canin", "name": "Gastrointestinal Fibre Response", "species": "cat", "area": "gi", "wb": ["ROYAL CANIN|для кошек Gastrointestinal Response"] },
+  { "brand": "Monge", "name": "VetSolution Gastrointestinal", "species": "cat", "area": "gi", "wb": ["MONGE|для кошек, при заболеваниях ЖКТ", "MONGE|для взрослых кошек при нарушениях ЖКТ"] },
+  { "brand": "Advance", "name": "VetDiet Gastroenteric Sensitive", "species": "cat", "area": "gi", "wb": ["ADVANCE|VetDiet Cat Gastroenteric Sensitive", "ADVANCE|GASTRO SENSITIVE с индейкой"] },
+  { "brand": "Monge", "name": "VetSolution Hepatic", "species": "cat", "area": "liver", "wb": ["MONGE|для кошек при заболеваниях печени", "MONGE|для кошек, при заболеваниях печени"] },
+  { "brand": "Royal Canin", "name": "Hypoallergenic", "species": "cat", "area": "allergy", "wb": ["ROYAL CANIN|для кошек Hypoallergenic"] },
+  { "brand": "Advance", "name": "VetDiet Hypoallergenic", "species": "cat", "area": "allergy", "wb": ["ADVANCE|Hypoallergenic Cat"] },
+  { "brand": "Advance", "name": "VetDiet Atopic с кроликом", "species": "dog", "area": "allergy", "wb": ["ADVANCE|Dog VetDiet Atopic с кроликом", "ADVANCE|VetDiet Atopic с кроликом"] },
+  { "brand": "Monge", "name": "VetSolution Obesity с курицей", "species": "cat", "area": "weight", "wb": ["MONGE|VetSolution Cat Obesity с курицей"] },
+  { "brand": "Advance", "name": "VetDiet Diabetes", "species": "dog", "area": "diabetes", "wb": ["ADVANCE|Dog VetDiet Diabetes"] }
+ ],
+ "notVet": [
+  "DIBAQ|Cухой гипоаллергенный корм для собак с ягненком",
+  "MONGE|Dog Hypoallergenic с лососем и тунцом"
+ ],
+ "notVetNote": "Обычные корма для чувствительных (Dibaq Sense Lamb, Monge Dog Hypoallergenic): в описании WB нет ни диетического, ни ветеринарного назначения (06.12.2026)."
+}

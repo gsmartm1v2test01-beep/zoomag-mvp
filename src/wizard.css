@@ -40,6 +40,7 @@ a { color: var(--accent); }
 .btn:focus-visible, .link-btn:focus-visible, a:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
 .cross { margin: 24px 0 8px; font-weight: 700; }
 .cross a { display: inline-block; padding: 12px 0; }
+.cross-top { margin: 0 0 16px; }
 .link-btn {
   min-height: 48px; padding: 8px 0; background: none; border: 0;
   color: var(--accent); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer;

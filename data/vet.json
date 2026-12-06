@@ -1,0 +1,238 @@
+{
+ "updated": "2026-12-06",
+ "areas": {
+  "urinary": "Мочевыводящие пути, мочекаменная болезнь",
+  "renal": "Почки",
+  "gi": "Желудок и кишечник (ЖКТ)",
+  "liver": "Печень",
+  "allergy": "Аллергия, атопический дерматит",
+  "weight": "Лишний вес",
+  "diabetes": "Диабет"
+ },
+ "foods": [
+  {
+   "id": "royal-canin-urinary-s-o-cat",
+   "brand": "Royal Canin",
+   "name": "Urinary S/O",
+   "species": "cat",
+   "area": "urinary",
+   "packs": [
+    "350 г",
+    "1,5 кг",
+    "3,5 кг"
+   ]
+  },
+  {
+   "id": "royal-canin-urinary-s-o-moderate-calorie-cat",
+   "brand": "Royal Canin",
+   "name": "Urinary S/O Moderate Calorie",
+   "species": "cat",
+   "area": "urinary",
+   "packs": [
+    "1,5 кг"
+   ]
+  },
+  {
+   "id": "monge-vetsolution-urinary-struvite-cat",
+   "brand": "Monge",
+   "name": "VetSolution Urinary Struvite",
+   "species": "cat",
+   "area": "urinary",
+   "packs": [
+    "1,5 кг"
+   ]
+  },
+  {
+   "id": "monge-vetsolution-urinary-oxalate-cat",
+   "brand": "Monge",
+   "name": "VetSolution Urinary Oxalate",
+   "species": "cat",
+   "area": "urinary",
+   "packs": [
+    "400 г",
+    "1,5 кг"
+   ]
+  },
+  {
+   "id": "advance-vetdiet-urinary-s-kuritsey-cat",
+   "brand": "Advance",
+   "name": "VetDiet Urinary с курицей",
+   "species": "cat",
+   "area": "urinary",
+   "packs": [
+    "400 г",
+    "1,5 кг",
+    "3 кг",
+    "8 кг"
+   ]
+  },
+  {
+   "id": "advance-vetdiet-urinary-sterilized-low-calorie-s-kuritsey-cat",
+   "brand": "Advance",
+   "name": "VetDiet Urinary Sterilized Low Calorie с курицей",
+   "species": "cat",
+   "area": "urinary",
+   "packs": [
+    "7,5 кг"
+   ]
+  },
+  {
+   "id": "advance-vetdiet-urinary-stress-s-kuritsey-cat",
+   "brand": "Advance",
+   "name": "VetDiet Urinary Stress с курицей",
+   "species": "cat",
+   "area": "urinary",
+   "packs": [
+    "7,5 кг"
+   ]
+  },
+  {
+   "id": "royal-canin-renal-cat",
+   "brand": "Royal Canin",
+   "name": "Renal",
+   "species": "cat",
+   "area": "renal",
+   "packs": [
+    "350 г"
+   ]
+  },
+  {
+   "id": "royal-canin-renal-special-cat",
+   "brand": "Royal Canin",
+   "name": "Renal Special",
+   "species": "cat",
+   "area": "renal",
+   "packs": [
+    "400 г"
+   ]
+  },
+  {
+   "id": "monge-vetsolution-renal-cat",
+   "brand": "Monge",
+   "name": "VetSolution Renal",
+   "species": "cat",
+   "area": "renal",
+   "packs": [
+    "400 г",
+    "1,5 кг"
+   ]
+  },
+  {
+   "id": "advance-vetdiet-renal-s-kuritsey-cat",
+   "brand": "Advance",
+   "name": "VetDiet Renal с курицей",
+   "species": "cat",
+   "area": "renal",
+   "packs": [
+    "1,5 кг",
+    "8 кг"
+   ]
+  },
+  {
+   "id": "royal-canin-gastrointestinal-cat",
+   "brand": "Royal Canin",
+   "name": "Gastrointestinal",
+   "species": "cat",
+   "area": "gi",
+   "packs": [
+    "350 г",
+    "2 кг"
+   ]
+  },
+  {
+   "id": "royal-canin-gastrointestinal-fibre-response-cat",
+   "brand": "Royal Canin",
+   "name": "Gastrointestinal Fibre Response",
+   "species": "cat",
+   "area": "gi",
+   "packs": [
+    "350 г"
+   ]
+  },
+  {
+   "id": "monge-vetsolution-gastrointestinal-cat",
+   "brand": "Monge",
+   "name": "VetSolution Gastrointestinal",
+   "species": "cat",
+   "area": "gi",
+   "packs": [
+    "400 г",
+    "1,5 кг"
+   ]
+  },
+  {
+   "id": "advance-vetdiet-gastroenteric-sensitive-cat",
+   "brand": "Advance",
+   "name": "VetDiet Gastroenteric Sensitive",
+   "species": "cat",
+   "area": "gi",
+   "packs": [
+    "400 г",
+    "1,5 кг",
+    "8 кг"
+   ]
+  },
+  {
+   "id": "monge-vetsolution-hepatic-cat",
+   "brand": "Monge",
+   "name": "VetSolution Hepatic",
+   "species": "cat",
+   "area": "liver",
+   "packs": [
+    "400 г",
+    "1,5 кг"
+   ]
+  },
+  {
+   "id": "royal-canin-hypoallergenic-cat",
+   "brand": "Royal Canin",
+   "name": "Hypoallergenic",
+   "species": "cat",
+   "area": "allergy",
+   "packs": [
+    "350 г"
+   ]
+  },
+  {
+   "id": "advance-vetdiet-hypoallergenic-cat",
+   "brand": "Advance",
+   "name": "VetDiet Hypoallergenic",
+   "species": "cat",
+   "area": "allergy",
+   "packs": [
+    "7,5 кг"
+   ]
+  },
+  {
+   "id": "advance-vetdiet-atopic-s-krolikom-dog",
+   "brand": "Advance",
+   "name": "VetDiet Atopic с кроликом",
+   "species": "dog",
+   "area": "allergy",
+   "packs": [
+    "3 кг",
+    "12 кг"
+   ]
+  },
+  {
+   "id": "monge-vetsolution-obesity-s-kuritsey-cat",
+   "brand": "Monge",
+   "name": "VetSolution Obesity с курицей",
+   "species": "cat",
+   "area": "weight",
+   "packs": [
+    "1,5 кг"
+   ]
+  },
+  {
+   "id": "advance-vetdiet-diabetes-dog",
+   "brand": "Advance",
+   "name": "VetDiet Diabetes",
+   "species": "dog",
+   "area": "diabetes",
+   "packs": [
+    "12 кг"
+   ]
+  }
+ ]
+}
