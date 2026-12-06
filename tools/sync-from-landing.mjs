@@ -26,6 +26,7 @@ export function extractTheme(html) {
 // Что и откуда копируется: путь в shared/ → функция, читающая лендинг.
 export const FILES = {
   'norms.json': (l) => lf(readFileSync(join(l, 'data/norms.json'), 'utf8')),
+  'name-aliases.json': (l) => lf(readFileSync(join(l, 'data/name-aliases.json'), 'utf8')),
   'calculator.js': (l) => lf(readFileSync(join(l, 'src/calculator.js'), 'utf8')),
   'xlsx.mjs': (l) => lf(readFileSync(join(l, 'tools/xlsx.mjs'), 'utf8')),
   'theme.css': (l) => extractTheme(readFileSync(join(l, 'index.html'), 'utf8')),
@@ -38,7 +39,7 @@ function sync(landing) {
   }
   const git = (...a) => execFileSync('git', ['-C', landing, ...a], { encoding: 'utf8' }).trim();
   const commit = git('rev-parse', '--short', 'HEAD');
-  const dirty = git('status', '--porcelain', '--', 'data/norms.json', 'src/calculator.js', 'tools/xlsx.mjs', 'index.html');
+  const dirty = git('status', '--porcelain', '--', 'data/norms.json', 'data/name-aliases.json', 'src/calculator.js', 'tools/xlsx.mjs', 'index.html');
   for (const [name, read] of Object.entries(FILES)) writeFileSync(join(root, 'shared', name), read(landing));
   writeFileSync(join(root, 'shared/SOURCE.md'), [
     '# Откуда файлы в shared/',

@@ -14,6 +14,7 @@ import { readSheet } from '../shared/xlsx.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const readJson = (p) => JSON.parse(readFileSync(join(root, p), 'utf8'));
+const ALIASES = readJson('shared/name-aliases.json');
 
 // --- сопоставление строк WB с кормами норм: те же правила, что в zoomag-landing/tools/build-norms.mjs ---
 export const brandKey = (b) => String(b ?? '').replace(/[’‘`]/g, "'").trim().replace(/\.+$/, '').trim().replace(/\s+/g, ' ').toUpperCase();
@@ -143,9 +144,12 @@ export function buildCatalog(rows, norms, owner) {
   const wb = new Map();
   for (const r of rows) {
     const name = String(r[3] ?? '');
-    const sp = speciesOf(name);
+    // Псевдонимы названий — как в лендинге: новое название и вид для карточек без «кошек/собак» в названии.
+    const bk = brandKey(r[5]), clean = cleanName(name);
+    const al = ALIASES.find((a) => a.brand === bk && a.from === clean);
+    const sp = speciesOf(name) ?? (YOUNG.test(name) ? null : al?.species ?? null);
     if (!sp) continue;
-    const f = byKey.get(`${brandKey(r[5])}|${cleanName(name)}|${sp}`);
+    const f = byKey.get(`${bk}|${al ? al.to : clean}|${sp}`);
     if (!f) continue;
     if (!wb.has(f.id)) wb.set(f.id, []);
     wb.get(f.id).push({ name, desc: String(r[6] ?? '') });
