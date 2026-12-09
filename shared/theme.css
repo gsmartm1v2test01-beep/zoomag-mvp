@@ -12,7 +12,7 @@
   --l-accent: #0066cc;
   --l-accent-contrast: #ffffff;
   --l-link: #0066cc;
-  --l-chip: rgba(210, 210, 215, 0.64);
+  --l-theme-btn: #0066cc;
   --l-shadow: none;
   /* тёмная палитра: чёрный «void» и почти-чёрные плитки Apple */
   --d-bg: #000000;
@@ -25,7 +25,7 @@
   --d-accent: #0071e3;
   --d-accent-contrast: #ffffff;
   --d-link: #2997ff;
-  --d-chip: rgba(66, 66, 69, 0.72);
+  --d-theme-btn: #ffffff;
   --d-shadow: none;
   /* тёмная плитка «Спросите сейчас» — одинакова в обеих темах */
   --tile: #272729;
@@ -54,7 +54,7 @@
   --line: var(--l-line);
   --field: var(--l-field);
   --link: var(--l-link);
-  --chip: var(--l-chip);
+  --theme-btn: var(--l-theme-btn);
   --text: var(--l-text);
   --muted: var(--l-muted);
   --accent: var(--l-accent);
@@ -72,7 +72,7 @@
     --line: var(--d-line);
     --field: var(--d-field);
     --link: var(--d-link);
-    --chip: var(--d-chip);
+    --theme-btn: var(--d-theme-btn);
     --text: var(--d-text);
     --muted: var(--d-muted);
     --accent: var(--d-accent);
@@ -90,7 +90,7 @@
     --line: var(--d-line);
     --field: var(--d-field);
     --link: var(--d-link);
-    --chip: var(--d-chip);
+    --theme-btn: var(--d-theme-btn);
     --text: var(--d-text);
     --muted: var(--d-muted);
     --accent: var(--d-accent);
@@ -113,8 +113,7 @@
   display: flex; align-items: center; justify-content: center;
   width: 44px; height: 44px;
   border-radius: 50%;
-  background: var(--chip);
-  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  background: var(--theme-btn);
   cursor: pointer;
   font-size: 1.375rem;
   line-height: 1;
