@@ -1,0 +1,11 @@
+# Секреты и локальные настройки
+.env
+.claude/settings.local.json
+
+# Служебный мусор систем
+.DS_Store
+Thumbs.db
+
+# Архивы и выгрузки (например, xlsx из WB)
+*.zip
+*.xlsx
