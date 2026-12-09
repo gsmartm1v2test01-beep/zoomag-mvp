@@ -56,6 +56,8 @@ function initCalculator(doc, data) {
   const variantSel = doc.getElementById('calc-variant');
   const resultEl = doc.getElementById('calc-result');
   const sourceEl = doc.getElementById('calc-source');
+  const chosenEl = doc.getElementById('calc-chosen');
+  const variantChosenEl = doc.getElementById('calc-variant-chosen');
   const speciesEls = Array.from(doc.querySelectorAll('input[name="species"]'));
   if (!card || !foodSel || !weightEl || !variantSel || !resultEl) return;
 
@@ -81,13 +83,15 @@ function initCalculator(doc, data) {
         foodSel.appendChild(group);
         groupBrand = f.brand;
       }
-      group.appendChild(new Option(f.brand + ' — ' + f.name, f.id));
+      group.appendChild(new Option(f.name, f.id));
     });
     fillVariants();
   }
 
   function fillVariants() {
     const food = byId[foodSel.value];
+    // Закрытое поле на телефоне обрезает название, поэтому полное название под полем.
+    if (chosenEl) chosenEl.textContent = food ? food.brand + ' — ' + food.name : '';
     variantSel.textContent = '';
     if (food && food.variants.length > 1) {
       food.variants.forEach((v, i) => variantSel.appendChild(new Option(v.label, String(i))));
@@ -96,6 +100,15 @@ function initCalculator(doc, data) {
     } else {
       variantWrap.hidden = true;
     }
+    showVariant();
+  }
+
+  // Полный текст выбранного варианта под полем: закрытое поле на телефоне его обрезает.
+  function showVariant() {
+    if (!variantChosenEl) return;
+    const food = byId[foodSel.value];
+    const v = food && food.variants.length > 1 ? food.variants[Number(variantSel.value) || 0] : null;
+    variantChosenEl.textContent = v ? v.label : '';
   }
 
   function update() {
@@ -122,7 +135,7 @@ function initCalculator(doc, data) {
 
   speciesEls.forEach(r => r.addEventListener('change', () => { fillFoods(); update(); }));
   foodSel.addEventListener('change', () => { fillVariants(); update(); });
-  variantSel.addEventListener('change', update);
+  variantSel.addEventListener('change', () => { showVariant(); update(); });
   weightEl.addEventListener('input', update);
 
   card.hidden = false;

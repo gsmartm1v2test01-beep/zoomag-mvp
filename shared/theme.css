@@ -1,27 +1,42 @@
 /* Копия из zoomag-landing/index.html. Руками не править: node tools/sync-from-landing.mjs */
 :root {
-  /* светлая палитра */
-  --l-bg: #fbf6e9;
+  /* светлая палитра: дизайн-система Apple (белые и «пергаментные» полосы во всю ширину,
+     тёмная плитка, единственный синий Action Blue на всём кликабельном) */
+  --l-bg: #ffffff;
+  --l-alt: #f5f5f7;
   --l-surface: #ffffff;
-  --l-text: #1f3a2b;
-  --l-muted: #5d6f63;
-  --l-accent: #2f5d3f;
+  --l-line: rgba(0, 0, 0, 0.08);
+  --l-field: #6e6e73;
+  --l-text: #1d1d1f;
+  --l-muted: #6e6e73;
+  --l-accent: #0066cc;
   --l-accent-contrast: #ffffff;
-  --l-on-accent-muted: #e3ece6;
-  --l-shadow: 0 2px 12px rgba(31, 58, 43, 0.10);
-  /* тёмная палитра */
-  --d-bg: #141c17;
-  --d-surface: #1f2a23;
-  --d-text: #e8efe9;
-  --d-muted: #a9b8ad;
-  --d-accent: #86c99f;
-  --d-accent-contrast: #10231a;
-  --d-on-accent-muted: #1f3a2b;
-  --d-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+  --l-link: #0066cc;
+  --l-chip: rgba(210, 210, 215, 0.64);
+  --l-shadow: none;
+  /* тёмная палитра: чёрный «void» и почти-чёрные плитки Apple */
+  --d-bg: #000000;
+  --d-alt: #161617;
+  --d-surface: #1d1d1f;
+  --d-line: rgba(255, 255, 255, 0.12);
+  --d-field: #a1a1a6;
+  --d-text: #f5f5f7;
+  --d-muted: #a1a1a6;
+  --d-accent: #0071e3;
+  --d-accent-contrast: #ffffff;
+  --d-link: #2997ff;
+  --d-chip: rgba(66, 66, 69, 0.72);
+  --d-shadow: none;
+  /* тёмная плитка «Спросите сейчас» — одинакова в обеих темах */
+  --tile: #272729;
+  --on-tile: #ffffff;
+  --tile-muted: #cccccc;
+  --tile-link: #2997ff;
   /* общие */
   --viber: #7360F2;
   --on-viber: #ffffff;
-  --radius: 16px;
+  --radius: 18px;
+  --pill: 9999px;
   /* рисунок лотка (одинаков в обеих темах) */
   --tray: #4fa3c7;
   --tray-rim: #3b88ab;
@@ -34,12 +49,16 @@
   --pea: #6dbb4f;
   /* текущая тема: по умолчанию светлая */
   --bg: var(--l-bg);
+  --alt: var(--l-alt);
   --surface: var(--l-surface);
+  --line: var(--l-line);
+  --field: var(--l-field);
+  --link: var(--l-link);
+  --chip: var(--l-chip);
   --text: var(--l-text);
   --muted: var(--l-muted);
   --accent: var(--l-accent);
   --accent-contrast: var(--l-accent-contrast);
-  --on-accent-muted: var(--l-on-accent-muted);
   --shadow: var(--l-shadow);
   --theme-icon: "🌙";
   color-scheme: light;
@@ -48,12 +67,16 @@
 @media (prefers-color-scheme: dark) {
   :root:not(:has(#theme-toggle:checked)) {
     --bg: var(--d-bg);
+    --alt: var(--d-alt);
     --surface: var(--d-surface);
+    --line: var(--d-line);
+    --field: var(--d-field);
+    --link: var(--d-link);
+    --chip: var(--d-chip);
     --text: var(--d-text);
     --muted: var(--d-muted);
     --accent: var(--d-accent);
     --accent-contrast: var(--d-accent-contrast);
-    --on-accent-muted: var(--d-on-accent-muted);
     --shadow: var(--d-shadow);
     --theme-icon: "☀️";
     color-scheme: dark;
@@ -62,12 +85,16 @@
 @media not all and (prefers-color-scheme: dark) {
   :root:has(#theme-toggle:checked) {
     --bg: var(--d-bg);
+    --alt: var(--d-alt);
     --surface: var(--d-surface);
+    --line: var(--d-line);
+    --field: var(--d-field);
+    --link: var(--d-link);
+    --chip: var(--d-chip);
     --text: var(--d-text);
     --muted: var(--d-muted);
     --accent: var(--d-accent);
     --accent-contrast: var(--d-accent-contrast);
-    --on-accent-muted: var(--d-on-accent-muted);
     --shadow: var(--d-shadow);
     --theme-icon: "☀️";
     color-scheme: dark;
@@ -86,14 +113,20 @@
   display: flex; align-items: center; justify-content: center;
   width: 44px; height: 44px;
   border-radius: 50%;
-  background: var(--surface);
-  box-shadow: var(--shadow);
+  background: var(--chip);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
   cursor: pointer;
   font-size: 1.375rem;
   line-height: 1;
 }
-.theme-btn::before { content: var(--theme-icon); }
-.theme-toggle:focus-visible + .theme-btn { outline: 3px solid var(--text); outline-offset: 2px; }
+.theme-icon::before { content: var(--theme-icon); }
+/* Подпись флажка: тема, которую он включает. Это всегда тема, противоположная системной. */
+.theme-name-light { display: none; }
+@media (prefers-color-scheme: dark) {
+  .theme-name-dark { display: none; }
+  .theme-name-light { display: block; }
+}
+.theme-toggle:focus-visible + .theme-btn { outline: 3px solid var(--link); outline-offset: 2px; }
 .visually-hidden {
   position: absolute;
   width: 1px; height: 1px;
