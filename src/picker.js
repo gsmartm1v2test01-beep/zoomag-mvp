@@ -250,4 +250,4 @@ function message(a, result) {
   return lines.join('\n');
 }
 
-if (typeof module !== 'undefined') module.exports = { pick, summary, message, dogSize };
+if (typeof module !== 'undefined') module.exports = { pick, summary, message, dogSize, CLASS_LABEL, ALLERGY_LABEL, LEVEL_LABEL };

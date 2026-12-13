@@ -833,5 +833,31 @@ if (!existsSync(join(landing, 'data/norms.json'))) {
   });
 }
 
+check('малыши: размер, класс, аллергия, лишние ответы, пусто, симптомы', () => {
+  const { pickYoung, youngMessage } = require('../src/young-picker.js');
+  const al = (o = {}) => ({ chicken: false, beef: false, fish: false, grains: false, ...o });
+  const f = (id, sizes, extra = {}) => ({ id, brand: 'B', name: id, species: 'dog', class: 'premium', sizes, allergens: al(), chickenFat: false, compositionParsed: true, inStock: true, ...extra });
+  const data = { rules: readJson('data/rules.json'), young: { foods: [
+    f('large', ['large']), f('all', ['mini', 'medium', 'large']), f('unclear', null), f('mini', ['mini']),
+    f('chick', ['large'], { allergens: al({ chicken: true }) }), f('raw', ['large'], { compositionParsed: false }),
+    f('gone', ['large'], { inStock: false }),
+  ] } };
+  const ids = (a) => pickYoung({ species: 'dog', features: [], allergies: [], level: 'any', ...a }, data).groups.flatMap((g) => g.items.map((i) => i.id)).join(',');
+  assert(ids({ adultSize: 'large' }) === 'all,chick,large,raw', ids({ adultSize: 'large' }));
+  assert(ids({ adultSize: 'unknown' }) === 'all', ids({ adultSize: 'unknown' }));
+  assert(ids({ adultSize: 'mini' }) === 'all,mini,unclear', ids({ adultSize: 'mini' }));
+  assert(ids({ adultSize: 'large', features: ['allergy'], allergies: ['chicken'] }) === 'all,large', 'аллергия');
+  assert(ids({ adultSize: 'large', features: ['allergy'], allergies: ['unknown'] }) === 'all,chick,large', 'не знаем на что');
+  assert(ids({ adultSize: 'large', features: ['weight', 'sensitive'], weight: 30 }) === 'all,chick,large,raw', 'лишние ответы');
+  const empty = pickYoung({ species: 'dog', adultSize: 'large', features: [], level: 'holistic' }, data);
+  assert(empty.count === 0 && empty.fewData === data.rules.texts.fewData, 'пусто');
+  assert(pickYoung({ species: 'dog', features: ['symptoms'] }, data).reason === 'symptoms', 'симптомы');
+  const a = { species: 'dog', adultSize: 'large', features: [], allergies: [], level: 'any' };
+  const msg = youngMessage(a, pickYoung(a, data));
+  assert(msg.includes('Щенок') && msg.includes('B all') && msg.endsWith('Подскажите наличие и цену.'), msg);
+  const many = { kind: 'young', count: 11, groups: [{ brand: 'B', items: Array.from({ length: 11 }, (_, i) => ({ id: 'x' + i, name: 'x' + i })) }] };
+  assert(!youngMessage(a, many).includes('x10') && youngMessage(a, many).includes('11'), 'длинный список не перечисляем');
+});
+
 console.log(`${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
