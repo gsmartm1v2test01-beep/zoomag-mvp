@@ -284,23 +284,6 @@
    "inStock": true
   },
   {
-   "id": "young-ambrosia-dlya-kotyat-grain-frees-indeykoy-i-kuritsey",
-   "brand": "Ambrosia",
-   "name": "для котят Grain Freeс индейкой и курицей",
-   "species": "cat",
-   "class": null,
-   "sizes": null,
-   "allergens": {
-    "chicken": true,
-    "beef": false,
-    "fish": false,
-    "grains": false
-   },
-   "chickenFat": false,
-   "compositionParsed": false,
-   "inStock": true
-  },
-  {
    "id": "young-monge-mini-puppy-s-yagnenkom-i-risom",
    "brand": "MONGE",
    "name": "Mini Puppy с ягнёнком и рисом",
@@ -772,23 +755,6 @@
    "inStock": true
   },
   {
-   "id": "young-platinum-adult-korm-dlya-schenkov-s-kuritsey",
-   "brand": "Platinum Adult",
-   "name": "Корм для щенков с курицей",
-   "species": "dog",
-   "class": null,
-   "sizes": null,
-   "allergens": {
-    "chicken": true,
-    "beef": false,
-    "fish": false,
-    "grains": false
-   },
-   "chickenFat": false,
-   "compositionParsed": false,
-   "inStock": true
-  },
-  {
    "id": "young-gemon-dlya-kotyat-s-kuritsey",
    "brand": "Gemon",
    "name": "для котят с курицей",
@@ -857,27 +823,6 @@
     "beef": false,
     "fish": true,
     "grains": true
-   },
-   "chickenFat": false,
-   "compositionParsed": false,
-   "inStock": true
-  },
-  {
-   "id": "young-ambrosia-puppy-all-breeds-s-kuritsey-i-ryboy",
-   "brand": "Ambrosia",
-   "name": "Puppy All Breeds с курицей и рыбой",
-   "species": "dog",
-   "class": null,
-   "sizes": [
-    "mini",
-    "medium",
-    "large"
-   ],
-   "allergens": {
-    "chicken": true,
-    "beef": false,
-    "fish": true,
-    "grains": false
    },
    "chickenFat": false,
    "compositionParsed": false,

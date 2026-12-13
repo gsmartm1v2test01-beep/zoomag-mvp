@@ -98,6 +98,18 @@
     "large"
    ],
    "note": "размер из описания WB: «собак всех пород, включая рост щенков крупных пород»"
+  },
+  "young-ambrosia-dlya-kotyat-grain-frees-indeykoy-i-kuritsey": {
+   "exclude": true,
+   "note": "владелец 13.12.2026: бренд убрать из списка"
+  },
+  "young-platinum-adult-korm-dlya-schenkov-s-kuritsey": {
+   "exclude": true,
+   "note": "владелец 13.12.2026: бренд убрать из списка"
+  },
+  "young-ambrosia-puppy-all-breeds-s-kuritsey-i-ryboy": {
+   "exclude": true,
+   "note": "владелец 13.12.2026: бренд убрать из списка"
   }
  }
 }
