@@ -639,27 +639,6 @@
    "inStock": true
   },
   {
-   "id": "young-anima-pet-food-puppy-all-breeds-chicken-turkey",
-   "brand": "ANIMA PET FOOD",
-   "name": "Puppy All Breeds Chicken & Turkey",
-   "species": "dog",
-   "class": null,
-   "sizes": [
-    "mini",
-    "medium",
-    "large"
-   ],
-   "allergens": {
-    "chicken": true,
-    "beef": false,
-    "fish": false,
-    "grains": true
-   },
-   "chickenFat": false,
-   "compositionParsed": false,
-   "inStock": true
-  },
-  {
    "id": "young-royal-canin-mini-starter-mother-babydog",
    "brand": "Royal canin",
    "name": "Mini Starter Mother & Babydog",
@@ -789,25 +768,6 @@
     "grains": true
    },
    "chickenFat": true,
-   "compositionParsed": false,
-   "inStock": true
-  },
-  {
-   "id": "young-anima-pet-food-puppy-large-chicken-turkey",
-   "brand": "ANIMA PET FOOD",
-   "name": "Puppy Large Chicken & Turkey",
-   "species": "dog",
-   "class": null,
-   "sizes": [
-    "large"
-   ],
-   "allergens": {
-    "chicken": true,
-    "beef": false,
-    "fish": false,
-    "grains": true
-   },
-   "chickenFat": false,
    "compositionParsed": false,
    "inStock": true
   },

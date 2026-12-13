@@ -110,6 +110,14 @@
   "young-ambrosia-puppy-all-breeds-s-kuritsey-i-ryboy": {
    "exclude": true,
    "note": "владелец 13.12.2026: бренд убрать из списка"
+  },
+  "young-anima-pet-food-puppy-all-breeds-chicken-turkey": {
+   "exclude": true,
+   "note": "владелец 13.12.2026: бренд убрать из списка"
+  },
+  "young-anima-pet-food-puppy-large-chicken-turkey": {
+   "exclude": true,
+   "note": "владелец 13.12.2026: бренд убрать из списка"
   }
  }
 }
