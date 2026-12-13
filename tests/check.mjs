@@ -859,5 +859,13 @@ check('малыши: размер, класс, аллергия, лишние о
   assert(!youngMessage(a, many).includes('x10') && youngMessage(a, many).includes('11'), 'длинный список не перечисляем');
 });
 
+check('малыши: на странице есть шаг размера, данные и ветка анкеты', () => {
+  const page = builtNow('index.html');
+  assert(page.includes('data-step="size"') && page.includes('id="young-data"'), 'нет шага или данных');
+  const app = readFileSync(join(root, 'src/app.js'), 'utf8');
+  assert(/pickYoung\(/.test(app), 'анкета не зовёт pickYoung');
+  assert(!/name === 'age' && a\.age === 'young'/.test(app), 'анкета всё ещё обрывается на возрасте');
+});
+
 console.log(`${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

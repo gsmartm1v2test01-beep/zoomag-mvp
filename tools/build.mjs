@@ -15,8 +15,8 @@ const json = (id, p) => `<script type="application/json" id="${id}">${JSON.strin
 // Страницы и что в каждую встраивается. Общее для всех: тема, стили анкеты, кнопки чатов без скриптов, src/wizard.js.
 export const PAGES = {
   'index.html': {
-    data: { NORMS: ['norms-data', 'shared/norms.json'], CATALOG: ['catalog-data', 'data/catalog.json'], RULES: ['rules-data', 'data/rules.json'] },
-    scripts: ['shared/calculator.js', 'src/picker.js', 'src/app.js'],
+    data: { NORMS: ['norms-data', 'shared/norms.json'], CATALOG: ['catalog-data', 'data/catalog.json'], RULES: ['rules-data', 'data/rules.json'], YOUNG: ['young-data', 'data/young.json'] },
+    scripts: ['shared/calculator.js', 'src/picker.js', 'src/young-picker.js', 'src/app.js'],
   },
   'litter.html': {
     data: { LITTER: ['litter-data', 'data/litter.json'] },
