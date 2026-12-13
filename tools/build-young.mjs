@@ -15,7 +15,7 @@ const readJson = (p) => JSON.parse(readFileSync(join(root, p), 'utf8'));
 
 // «кoтят» в выгрузке бывает с латинской o. «Junior» не берём: так называются и корма для кроликов.
 const KITTEN = /к[оo]тят|kitten|babycat/i;
-const PUPPY = /(^|[^а-яё])щен|puppy/i;
+const PUPPY = /(^|[^а-яё])щен|puppy|babydog/i;
 const ALL_BREEDS = /all\s*breeds|вс[её]х\s+(щенков\s+)?п[оo]р[оo]д/i;
 const SIZES = ['mini', 'medium', 'large'];
 
@@ -46,8 +46,6 @@ export function buildYoung(wbRows, classRows, owner) {
   const foods = [], review = [];
   for (const { rows, ...card } of cards.values()) {
     const { exclude, note, ...patch } = owner.overrides[card.id] || {};
-    if (exclude) continue;
-
     const classes = [...new Set(rows.map((r) => classByArticle.get(r.article)).filter(Boolean))];
     const cls = classes.length === 1 ? classes[0] : null;
     const fatOk = FAT_NOT_ALLERGEN.includes('class' in patch ? patch.class : cls);
@@ -66,8 +64,12 @@ export function buildYoung(wbRows, classRows, owner) {
     if (!food.class) issues.push('нет класса');
     if (food.species === 'dog' && !food.sizes) issues.push('размер неясен');
     if (!food.compositionParsed) issues.push('состав не разобран');
+    const comp = comps.find(Boolean)?.text ?? '';
+    // Исключённый корм в подбор не идёт, но в таблице сверки остаётся: владелец должен видеть, что убрано.
+    if (exclude) { review.push({ food, comp, status: 'исключено', edit: note ?? '' }); continue; }
     foods.push(food);
-    review.push({ food, comp: comps.find(Boolean)?.text ?? '', status: issues.length ? 'спорно: ' + issues.join('; ') : 'ok' });
+    const changed = Object.keys(patch);
+    review.push({ food, comp, status: issues.length ? 'спорно: ' + issues.join('; ') : 'ok', edit: changed.length ? `${changed.join(', ')}: ${note ?? ''}` : '' });
   }
   return { foods, review };
 }
@@ -85,16 +87,16 @@ function main(wbPath, classPath) {
   writeFileSync(join(root, 'data/young.json'), JSON.stringify({ updated: new Date().toISOString().slice(0, 10), foods }, null, 1) + '\n');
 
   const cell = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
-  const lines = [['id', 'бренд', 'название', 'вид', 'класс', 'размеры', 'аллергены', 'состав разобран', 'статус', 'состав']];
-  for (const { food: f, comp, status } of review) {
+  const lines = [['id', 'бренд', 'название', 'вид', 'класс', 'размеры', 'аллергены', 'состав разобран', 'статус', 'правка', 'состав']];
+  for (const { food: f, comp, status, edit } of review) {
     lines.push([f.id, f.brand, f.name, SPECIES[f.species], f.class ?? '', f.sizes?.join(', ') ?? '',
       Object.keys(ALLERGEN_RU).filter((k) => f.allergens[k]).map((k) => ALLERGEN_RU[k]).join(', '),
-      f.compositionParsed ? 'да' : 'нет', status, comp]);
+      f.compositionParsed ? 'да' : 'нет', status, edit, comp]);
   }
   writeFileSync(join(root, 'docs/catalog/young-review.csv'), '\ufeff' + lines.map((l) => l.map(cell).join(';')).join('\r\n') + '\r\n');
 
   const n = (s) => foods.filter((f) => f.species === s).length;
-  console.log(`котят: ${n('cat')}, щенков: ${n('dog')}, спорных: ${review.filter((r) => r.status !== 'ok').length}`);
+  console.log(`котят: ${n('cat')}, щенков: ${n('dog')}, спорных: ${review.filter((r) => r.status.startsWith('спорно')).length}`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

@@ -867,5 +867,23 @@ check('малыши: на странице есть шаг размера, да�
   assert(!/name === 'age' && a\.age === 'young'/.test(app), 'анкета всё ещё обрывается на возрасте');
 });
 
+{
+  const { buildYoung } = await import('../tools/build-young.mjs');
+  const row = (art, name) => ['', '', art, name, 'Корм сухой', 'A', ''];
+  check('малыши: Babydog — щенячий корм', () => {
+    const { foods } = buildYoung([row('1', 'Сухой корм Mini Starter Mother & Babydog, 1кг.')], [], { overrides: {}, outOfStock: [] });
+    assert(foods.length === 1 && foods[0].species === 'dog' && String(foods[0].sizes) === 'mini', JSON.stringify(foods));
+  });
+  check('малыши: в таблице сверки видны правки и исключённые корма', () => {
+    const rows = [row('1', 'Сухой корм для щенков раз'), row('2', 'Сухой корм для щенков два')];
+    const [a, b] = buildYoung(rows, [], { overrides: {}, outOfStock: [] }).foods;
+    const { foods, review } = buildYoung(rows, [], { overrides: { [a.id]: { exclude: true, note: 'не щенячий' }, [b.id]: { sizes: ['large'], note: 'из описания' } }, outOfStock: [] });
+    assert(foods.length === 1, 'exclude в данных');
+    const of = (id) => review.find((r) => r.food.id === id);
+    assert(of(a.id) && of(a.id).status === 'исключено' && of(a.id).edit === 'не щенячий', 'исключённого нет в таблице');
+    assert(of(b.id).edit === 'sizes: из описания', 'правка не видна: ' + of(b.id).edit);
+  });
+}
+
 console.log(`${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

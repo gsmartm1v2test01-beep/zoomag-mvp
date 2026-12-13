@@ -677,6 +677,25 @@
    "inStock": true
   },
   {
+   "id": "young-royal-canin-mini-starter-mother-babydog",
+   "brand": "Royal canin",
+   "name": "Mini Starter Mother & Babydog",
+   "species": "dog",
+   "class": "premium",
+   "sizes": [
+    "mini"
+   ],
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": true,
+    "grains": true
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
    "id": "young-royal-canin-h-small-puppy-dlya-melkih-porod",
    "brand": "Royal canin",
    "name": "Х-Small Puppy для мелких пород",
