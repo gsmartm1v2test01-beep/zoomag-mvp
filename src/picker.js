@@ -48,7 +48,7 @@ function ruleApplies(when, a) {
   return Object.entries(when || {}).every(([k, v]) => (Array.isArray(v) ? overlaps(a[k], v) : a[k] === v));
 }
 // Корм подходит под часть правила (require/exclude/prefer), если по каждому полю есть общее значение.
-function foodMatches(part, food) {
+function ruleMatches(part, food) {
   return Object.entries(part).every(([field, values]) => overlaps(food[field], values));
 }
 
@@ -72,7 +72,9 @@ function normOf(normFood, a, portion = 1) {
   const t = v ? pickerCalc.normFor(v.points, a.weight) : null;
   const r = t && { lo: t.lo * portion, hi: t.hi * portion };
   return { text: r ? pickerCalc.formatResult(r) : null, grams: r ? (Math.round(r.lo) + Math.round(r.hi)) / 2 : null,
-    source: normFood.sourceNote, sourceKind: normFood.source, portion };
+    source: normFood.sourceNote, sourceKind: normFood.source, portion,
+    // Производитель норму только для сухого не даёт: вместо граммов — его слова о смешанном кормлении.
+    mixed: normFood.mixed || null };
 }
 
 // «Для пожилых (с 11 лет)»: возраст — из названия («Ageing 11+»), чтобы хозяин кошки 8 лет видел, что корм не для неё.
@@ -124,7 +126,7 @@ function pick(answers, data) {
     if (a.age === 'adult' && !asList(food.age).includes('adult')) return false;
     if (a.species === 'dog' && food.size && food.size !== dogSize(a.weight)) return false;
     for (const r of active) {
-      if (r.require && !foodMatches(r.require, food)) return false;
+      if (r.require && !ruleMatches(r.require, food)) return false;
       if (r.exclude && Object.entries(r.exclude).some(([field, values]) => overlaps(food[field], values))) return false;
     }
     if (allergic && !food.compositionParsed) return false;
@@ -134,8 +136,8 @@ function pick(answers, data) {
 
   // Правило с «first» (стерилизованная кошка): подходящие корма первыми, остальные ниже с порцией otherPortion.
   const firstRules = active.filter((r) => r.first);
-  const isFirst = (food) => firstRules.every((r) => foodMatches(r.first, food));
-  const portionOf = (food) => firstRules.filter((r) => !foodMatches(r.first, food)).reduce((p, r) => p * (r.otherPortion || 1), 1);
+  const isFirst = (food) => firstRules.every((r) => ruleMatches(r.first, food));
+  const portionOf = (food) => firstRules.filter((r) => !ruleMatches(r.first, food)).reduce((p, r) => p * (r.otherPortion || 1), 1);
 
   // 2. Класс и соседний класс. Соседний добавляем, если своего класса меньше двух кормов из «first»:
   // иначе обычные корма своего класса закрыли бы корма для стерилизованных соседнего.
@@ -186,7 +188,7 @@ function pick(answers, data) {
       id: x.food.id, brand: nf.brand, name: nf.name,
       class: x.food.class, classLabel: CLASS_LABEL[x.food.class] || null,
       nearest: x.nearest, reasons: reasonsFor(x.food, a, allergens, nf.name).concat(
-        x.first ? [] : firstRules.filter((r) => r.otherReason && !foodMatches(r.first, x.food)).map((r) => r.otherReason)), norm: x.norm,
+        x.first ? [] : firstRules.filter((r) => r.otherReason && !ruleMatches(r.first, x.food)).map((r) => r.otherReason)), norm: x.norm,
     };
   });
 

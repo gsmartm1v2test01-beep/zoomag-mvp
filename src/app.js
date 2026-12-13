@@ -156,7 +156,9 @@ function initApp(doc, win, data) {
           for (const r of it.reasons) ul.append(el('li', null, r));
           li.append(ul);
         }
-        li.append(el('p', 'norm', it.norm.text || 'Норму уточним в чате'));
+        if (it.norm.mixed) li.append(el('p', 'meta', `${it.norm.mixed} Нормы только для сухого корма на упаковке нет — уточним в чате.`),
+          el('p', 'source', 'Источник: ' + it.norm.source));
+        else li.append(el('p', 'norm', it.norm.text || 'Норму уточним в чате'));
         if (it.norm.text) li.append(el('p', 'source', (it.norm.portion < 1
           ? `По таблице производителя минус ${Math.round((1 - it.norm.portion) * 100)} %: ` : 'По таблице производителя: ') + it.norm.source));
         ol.append(li);

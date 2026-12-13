@@ -885,5 +885,16 @@ check('малыши: на странице есть шаг размера, да�
   });
 }
 
+check('корм без таблицы нормы (смешанное кормление): подбор не падает и передаёт слова производителя', () => {
+  const { pick, message } = require('../src/picker.js');
+  const data = { norms: readJson('shared/norms.json'), catalog: readJson('data/catalog.json'), rules: readJson('data/rules.json') };
+  const mixed = data.norms.foods.find((f) => f.mixed);
+  const only = { ...data, catalog: { foods: data.catalog.foods.filter((f) => f.id === mixed.id) } };
+  const a = { species: 'cat', age: 'adult', weight: 4, sterilised: false, features: [], allergies: [], level: 'any' };
+  const res = pick(a, only);
+  assert(res.items.length === 1 && res.items[0].norm.text === null && res.items[0].norm.mixed === mixed.mixed, JSON.stringify(res.items[0]?.norm));
+  assert(!/г\/день/.test(message(a, res)), 'граммы из ниоткуда');
+});
+
 console.log(`${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

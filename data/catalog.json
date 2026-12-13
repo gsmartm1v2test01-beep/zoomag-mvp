@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06",
+ "updated": "2026-12-13",
  "foods": [
   {
    "id": "derevenskie-lakomstva-holistik-premer-dlya-koshek-s-govyadinoy-i-utkoy",
@@ -214,6 +214,96 @@
    }
   },
   {
+   "id": "almo-nature-dlya-koshek-s-zhirnoy-ryboy-oily-fish",
+   "line": "almo-nature-cat-dlya-koshek",
+   "type": "dry",
+   "class": "holistic",
+   "age": ["adult"],
+   "purpose": [],
+   "protein": ["fish"],
+   "allergens": {
+    "chicken": false,
+    "beef": false,
+    "fish": true,
+    "grains": false
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "grainFree": false,
+   "size": null,
+   "tags": [],
+   "inStock": true,
+   "source": {
+    "age": "название",
+    "purpose": "название",
+    "protein": "название",
+    "allergens": "не разобран",
+    "class": "таблица владельца: В названии и описании нет указания",
+    "line": "название, автоматически",
+    "inStock": "по умолчанию: есть"
+   }
+  },
+  {
+   "id": "almo-nature-dlya-koshek-s-indeykoy",
+   "line": "almo-nature-cat-dlya-koshek",
+   "type": "dry",
+   "class": "holistic",
+   "age": ["adult"],
+   "purpose": [],
+   "protein": ["turkey"],
+   "allergens": {
+    "chicken": false,
+    "beef": false,
+    "fish": false,
+    "grains": false
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "grainFree": false,
+   "size": null,
+   "tags": [],
+   "inStock": true,
+   "source": {
+    "age": "название",
+    "purpose": "название",
+    "protein": "название",
+    "allergens": "не разобран",
+    "class": "таблица владельца: Название линейки · описание",
+    "line": "название, автоматически",
+    "inStock": "по умолчанию: есть"
+   }
+  },
+  {
+   "id": "almo-nature-dlya-koshek-s-kuritsey-i-korichnevym-risom",
+   "line": "almo-nature-cat-dlya-koshek",
+   "type": "dry",
+   "class": "superpremium",
+   "age": ["adult"],
+   "purpose": [],
+   "protein": ["chicken"],
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": false,
+    "grains": true
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "grainFree": false,
+   "size": null,
+   "tags": [],
+   "inStock": true,
+   "source": {
+    "age": "название",
+    "purpose": "название",
+    "protein": "название",
+    "allergens": "не разобран",
+    "class": "таблица владельца: Суперпремиум / Холистик",
+    "line": "название, автоматически",
+    "inStock": "по умолчанию: есть"
+   }
+  },
+  {
    "id": "almo-nature-dlya-sobak-krupnyh-porod-s-yagnenkom",
    "line": "almo-nature-dog-dlya-sobak-krupnyh-porod",
    "type": "dry",
@@ -240,6 +330,216 @@
     "size": "название",
     "allergens": "не разобран",
     "class": "таблица владельца: В названии и описании нет указания",
+    "line": "название, автоматически",
+    "inStock": "по умолчанию: есть"
+   }
+  },
+  {
+   "id": "almo-nature-dlya-sterilizovannyh-koshek-s-anchousami",
+   "line": "almo-nature-cat-dlya-sterilizovannyh-koshek",
+   "type": "dry",
+   "class": "holistic",
+   "age": ["adult"],
+   "purpose": ["sterilised"],
+   "protein": [],
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": true,
+    "grains": true
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "grainFree": false,
+   "size": null,
+   "tags": [],
+   "inStock": true,
+   "source": {
+    "age": "название",
+    "purpose": "название",
+    "protein": "название",
+    "allergens": "не разобран",
+    "class": "таблица владельца: Название линейки · описание",
+    "line": "название, автоматически",
+    "inStock": "по умолчанию: есть"
+   }
+  },
+  {
+   "id": "almo-nature-dlya-sterilizovannyh-koshek-s-govyadinoy",
+   "line": "almo-nature-cat-dlya-sterilizovannyh-koshek",
+   "type": "dry",
+   "class": "holistic",
+   "age": ["adult"],
+   "purpose": ["sterilised"],
+   "protein": ["beef"],
+   "allergens": {
+    "chicken": true,
+    "beef": true,
+    "fish": false,
+    "grains": true
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "grainFree": false,
+   "size": null,
+   "tags": [],
+   "inStock": true,
+   "source": {
+    "age": "название",
+    "purpose": "название",
+    "protein": "название",
+    "allergens": "не разобран",
+    "class": "таблица владельца: Название линейки · описание",
+    "line": "название, автоматически",
+    "inStock": "по умолчанию: есть"
+   }
+  },
+  {
+   "id": "almo-nature-dlya-sterilizovannyh-koshek-s-lososem",
+   "line": "almo-nature-cat-dlya-sterilizovannyh-koshek",
+   "type": "dry",
+   "class": "holistic",
+   "age": ["adult"],
+   "purpose": ["sterilised"],
+   "protein": ["salmon"],
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": true,
+    "grains": true
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "grainFree": false,
+   "size": null,
+   "tags": [],
+   "inStock": true,
+   "source": {
+    "age": "название",
+    "purpose": "название",
+    "protein": "название",
+    "allergens": "не разобран",
+    "class": "таблица владельца: Название линейки · описание",
+    "line": "название, автоматически",
+    "inStock": "по умолчанию: есть"
+   }
+  },
+  {
+   "id": "almo-nature-anti-hairball-s-kuritsey-dlya-koshek",
+   "line": "almo-nature-cat-anti-hairball",
+   "type": "dry",
+   "class": "holistic",
+   "age": ["adult"],
+   "purpose": ["hairball"],
+   "protein": ["chicken"],
+   "allergens": {
+    "chicken": true,
+    "beef": true,
+    "fish": false,
+    "grains": true
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "grainFree": false,
+   "size": null,
+   "tags": [],
+   "inStock": true,
+   "source": {
+    "age": "название",
+    "purpose": "название",
+    "protein": "название",
+    "allergens": "не разобран",
+    "class": "таблица владельца: Название линейки · описание",
+    "line": "название, автоматически",
+    "inStock": "по умолчанию: есть"
+   }
+  },
+  {
+   "id": "almo-nature-anti-hairball-s-lososem-dlya-koshek",
+   "line": "almo-nature-cat-anti-hairball",
+   "type": "dry",
+   "class": "holistic",
+   "age": ["adult"],
+   "purpose": ["hairball"],
+   "protein": ["salmon"],
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": true,
+    "grains": true
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "grainFree": false,
+   "size": null,
+   "tags": [],
+   "inStock": true,
+   "source": {
+    "age": "название",
+    "purpose": "название",
+    "protein": "название",
+    "allergens": "не разобран",
+    "class": "таблица владельца: В названии и описании нет указания",
+    "line": "название, автоматически",
+    "inStock": "по умолчанию: есть"
+   }
+  },
+  {
+   "id": "almo-nature-holistic-maintenance-s-govyadinoy-dlya-koshek",
+   "line": "almo-nature-cat-holistic-maintenance",
+   "type": "dry",
+   "class": "holistic",
+   "age": ["adult"],
+   "purpose": [],
+   "protein": ["beef"],
+   "allergens": {
+    "chicken": true,
+    "beef": true,
+    "fish": true,
+    "grains": true
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "grainFree": false,
+   "size": null,
+   "tags": [],
+   "inStock": true,
+   "source": {
+    "age": "название",
+    "purpose": "название",
+    "protein": "название",
+    "allergens": "не разобран",
+    "class": "таблица владельца: Название линейки · название",
+    "line": "название, автоматически",
+    "inStock": "по умолчанию: есть"
+   }
+  },
+  {
+   "id": "almo-nature-intestinal-help-s-yagnenkom-dlya-koshek",
+   "line": "almo-nature-cat-intestinal-help",
+   "type": "dry",
+   "class": "holistic",
+   "age": ["adult"],
+   "purpose": [],
+   "protein": ["lamb"],
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": true,
+    "grains": true
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "grainFree": false,
+   "size": null,
+   "tags": [],
+   "inStock": true,
+   "source": {
+    "age": "название",
+    "purpose": "название",
+    "protein": "название",
+    "allergens": "не разобран",
+    "class": "таблица владельца: Название линейки · описание",
     "line": "название, автоматически",
     "inStock": "по умолчанию: есть"
    }
@@ -276,6 +576,96 @@
    }
   },
   {
+   "id": "almo-nature-life-maintenance-s-zhirnoy-ryboy-dlya-koshek",
+   "line": "almo-nature-cat-life-maintenance",
+   "type": "dry",
+   "class": "holistic",
+   "age": ["adult"],
+   "purpose": [],
+   "protein": ["fish"],
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": true,
+    "grains": true
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "grainFree": false,
+   "size": null,
+   "tags": [],
+   "inStock": true,
+   "source": {
+    "age": "название",
+    "purpose": "название",
+    "protein": "название",
+    "allergens": "не разобран",
+    "class": "таблица владельца: В названии и описании нет указания",
+    "line": "название, автоматически",
+    "inStock": "по умолчанию: есть"
+   }
+  },
+  {
+   "id": "almo-nature-life-maintenance-s-indeykoy-dlya-koshek",
+   "line": "almo-nature-cat-life-maintenance",
+   "type": "dry",
+   "class": "holistic",
+   "age": ["adult"],
+   "purpose": [],
+   "protein": ["turkey"],
+   "allergens": {
+    "chicken": false,
+    "beef": true,
+    "fish": false,
+    "grains": true
+   },
+   "chickenFat": true,
+   "compositionParsed": false,
+   "grainFree": false,
+   "size": null,
+   "tags": [],
+   "inStock": true,
+   "source": {
+    "age": "название",
+    "purpose": "название",
+    "protein": "название",
+    "allergens": "не разобран; куриный жир не считаем аллергеном (класс холистик или суперпремиум)",
+    "class": "таблица владельца: В названии и описании нет указания",
+    "line": "название, автоматически",
+    "inStock": "по умолчанию: есть"
+   }
+  },
+  {
+   "id": "almo-nature-life-maintenance-s-kuritsey-dlya-koshek",
+   "line": "almo-nature-cat-life-maintenance",
+   "type": "dry",
+   "class": "holistic",
+   "age": ["adult"],
+   "purpose": [],
+   "protein": ["chicken"],
+   "allergens": {
+    "chicken": true,
+    "beef": true,
+    "fish": false,
+    "grains": true
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "grainFree": false,
+   "size": null,
+   "tags": [],
+   "inStock": true,
+   "source": {
+    "age": "название",
+    "purpose": "название",
+    "protein": "название",
+    "allergens": "не разобран",
+    "class": "таблица владельца: В названии и описании нет указания",
+    "line": "название, автоматически",
+    "inStock": "по умолчанию: есть"
+   }
+  },
+  {
    "id": "almo-nature-life-maintenance-s-yagnenkom",
    "line": "almo-nature-dog-life-maintenance",
    "type": "dry",
@@ -302,6 +692,36 @@
     "size": "название",
     "allergens": "не разобран",
     "class": "таблица владельца: со слов владельца",
+    "line": "название, автоматически",
+    "inStock": "по умолчанию: есть"
+   }
+  },
+  {
+   "id": "almo-nature-urinary-help-so-svezhey-kuritsey-dlya-koshek",
+   "line": "almo-nature-cat-urinary-help",
+   "type": "dry",
+   "class": "holistic",
+   "age": ["adult"],
+   "purpose": ["urinary"],
+   "protein": ["chicken"],
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": true,
+    "grains": true
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "grainFree": false,
+   "size": null,
+   "tags": [],
+   "inStock": true,
+   "source": {
+    "age": "название",
+    "purpose": "название",
+    "protein": "название",
+    "allergens": "не разобран",
+    "class": "таблица владельца: В названии и описании нет указания",
     "line": "название, автоматически",
     "inStock": "по умолчанию: есть"
    }

@@ -61,12 +61,126 @@
     "Сухой корм Mini Sensitive с лососем, 7кг."
    ]
   },
+  "almo-nature-dlya-koshek-s-zhirnoy-ryboy-oily-fish": {
+   "class": "holistic",
+   "label": "Холистик",
+   "basis": "В названии и описании нет указания",
+   "wb": [
+    "Сухой корм для кошек с жирной рыбой (Oily Fish) 12 кг"
+   ]
+  },
+  "almo-nature-dlya-koshek-s-indeykoy": {
+   "class": "holistic",
+   "label": "Холистик",
+   "basis": "Название линейки · описание",
+   "wb": [
+    "Сухой корм для кошек с индейкой 12 кг"
+   ]
+  },
+  "almo-nature-dlya-koshek-s-kuritsey-i-korichnevym-risom": {
+   "class": "superpremium",
+   "label": "Суперпремиум",
+   "basis": "Суперпремиум / Холистик",
+   "wb": [
+    "Сухой корм для кошек с курицей и коричневым рисом 12 кг"
+   ]
+  },
   "almo-nature-dlya-sobak-krupnyh-porod-s-yagnenkom": {
    "class": "holistic",
    "label": "Холистик",
    "basis": "В названии и описании нет указания",
    "wb": [
     "Сухой корм для собак крупных пород с ягненком, 12 кг"
+   ]
+  },
+  "almo-nature-dlya-sterilizovannyh-koshek-s-anchousami": {
+   "class": "holistic",
+   "label": "Холистик",
+   "basis": "Название линейки · описание",
+   "wb": [
+    "Сухой корм для стерилизованных кошек с анчоусами, 2 кг"
+   ]
+  },
+  "almo-nature-dlya-sterilizovannyh-koshek-s-govyadinoy": {
+   "class": "holistic",
+   "label": "Холистик",
+   "basis": "Название линейки · описание",
+   "wb": [
+    "Сухой корм для стерилизованных кошек с говядиной, 2 кг"
+   ]
+  },
+  "almo-nature-dlya-sterilizovannyh-koshek-s-lososem": {
+   "class": "holistic",
+   "label": "Холистик",
+   "basis": "Название линейки · описание",
+   "wb": [
+    "Сухой корм для стерилизованных кошек с лососем, 2 кг",
+    "Сухой корм для стерилизованных кошек с лососем, 2 кг"
+   ]
+  },
+  "almo-nature-anti-hairball-s-kuritsey-dlya-koshek": {
+   "class": "holistic",
+   "label": "Холистик",
+   "basis": "Название линейки · описание",
+   "wb": [
+    "Сухой корм Anti Hairball с курицей для кошек, 2 кг",
+    "Сухой корм Anti Hairball с курицей для кошек, 2 кг"
+   ]
+  },
+  "almo-nature-anti-hairball-s-lososem-dlya-koshek": {
+   "class": "holistic",
+   "label": "Холистик",
+   "basis": "В названии и описании нет указания",
+   "wb": [
+    "Сухой корм Anti Hairball с лососем для кошек, 2 кг"
+   ]
+  },
+  "almo-nature-holistic-maintenance-s-govyadinoy-dlya-koshek": {
+   "class": "holistic",
+   "label": "Холистик",
+   "basis": "Название линейки · название",
+   "wb": [
+    "Сухой корм Holistic Maintenance с говядиной для кошек, 2 кг"
+   ]
+  },
+  "almo-nature-intestinal-help-s-yagnenkom-dlya-koshek": {
+   "class": "holistic",
+   "label": "Холистик",
+   "basis": "Название линейки · описание",
+   "wb": [
+    "Сухой корм Intestinal Help с ягнёнком для кошек, 2 кг"
+   ]
+  },
+  "almo-nature-life-maintenance-s-zhirnoy-ryboy-dlya-koshek": {
+   "class": "holistic",
+   "label": "Холистик",
+   "basis": "В названии и описании нет указания",
+   "wb": [
+    "Сухой корм Life Maintenance с жирной рыбой для кошек, 2 кг"
+   ]
+  },
+  "almo-nature-life-maintenance-s-indeykoy-dlya-koshek": {
+   "class": "holistic",
+   "label": "Холистик",
+   "basis": "В названии и описании нет указания",
+   "wb": [
+    "Сухой корм Life Maintenance с индейкой для кошек, 2 кг"
+   ]
+  },
+  "almo-nature-life-maintenance-s-kuritsey-dlya-koshek": {
+   "class": "holistic",
+   "label": "Холистик",
+   "basis": "В названии и описании нет указания",
+   "wb": [
+    "Сухой корм Life Maintenance с курицей для кошек, 2 кг"
+   ]
+  },
+  "almo-nature-urinary-help-so-svezhey-kuritsey-dlya-koshek": {
+   "class": "holistic",
+   "label": "Холистик",
+   "basis": "В названии и описании нет указания",
+   "wb": [
+    "Сухой корм Urinary Help со свежей курицей для кошек, 2 кг"
    ]
   },
   "award-dlya-koshek-krupnyh-porod-iz-govyadiny": {

@@ -115,6 +115,36 @@
    ]
   },
   {
+   "id": "almo-nature-dlya-koshek-s-zhirnoy-ryboy-oily-fish",
+   "brand": "Almo Nature",
+   "name": "для кошек с жирной рыбой (Oily Fish)",
+   "species": "cat",
+   "source": "photo",
+   "sourceNote": "фото упаковки, 03.12.2026",
+   "mixed": "Almo Nature советует смешанное кормление: кошке 4 кг в день — 110 г влажного и 35 г сухого корма.",
+   "variants": []
+  },
+  {
+   "id": "almo-nature-dlya-koshek-s-indeykoy",
+   "brand": "Almo Nature",
+   "name": "для кошек с индейкой",
+   "species": "cat",
+   "source": "photo",
+   "sourceNote": "фото упаковки, 03.12.2026",
+   "mixed": "Almo Nature советует смешанное кормление: кошке 4 кг в день — 110 г влажного и 35 г сухого корма.",
+   "variants": []
+  },
+  {
+   "id": "almo-nature-dlya-koshek-s-kuritsey-i-korichnevym-risom",
+   "brand": "Almo Nature",
+   "name": "для кошек с курицей и коричневым рисом",
+   "species": "cat",
+   "source": "photo",
+   "sourceNote": "фото упаковки, 03.12.2026",
+   "mixed": "Almo Nature советует смешанное кормление: кошке 4 кг в день — 110 г влажного и 35 г сухого корма.",
+   "variants": []
+  },
+  {
    "id": "almo-nature-dlya-sobak-krupnyh-porod-s-yagnenkom",
    "brand": "Almo Nature",
    "name": "для собак крупных пород с ягненком",
@@ -127,6 +157,76 @@
      "points": [[30,290],[40,380],[50,450]]
     }
    ]
+  },
+  {
+   "id": "almo-nature-dlya-sterilizovannyh-koshek-s-anchousami",
+   "brand": "Almo Nature",
+   "name": "для стерилизованных кошек с анчоусами",
+   "species": "cat",
+   "source": "photo",
+   "sourceNote": "фото упаковки, 03.12.2026",
+   "mixed": "Almo Nature советует смешанное кормление: кошке 4 кг в день — 110 г влажного и 35 г сухого корма.",
+   "variants": []
+  },
+  {
+   "id": "almo-nature-dlya-sterilizovannyh-koshek-s-govyadinoy",
+   "brand": "Almo Nature",
+   "name": "для стерилизованных кошек с говядиной",
+   "species": "cat",
+   "source": "photo",
+   "sourceNote": "фото упаковки, 03.12.2026",
+   "mixed": "Almo Nature советует смешанное кормление: кошке 4 кг в день — 110 г влажного и 35 г сухого корма.",
+   "variants": []
+  },
+  {
+   "id": "almo-nature-dlya-sterilizovannyh-koshek-s-lososem",
+   "brand": "Almo Nature",
+   "name": "для стерилизованных кошек с лососем",
+   "species": "cat",
+   "source": "photo",
+   "sourceNote": "фото упаковки, 03.12.2026",
+   "mixed": "Almo Nature советует смешанное кормление: кошке 4 кг в день — 110 г влажного и 35 г сухого корма.",
+   "variants": []
+  },
+  {
+   "id": "almo-nature-anti-hairball-s-kuritsey-dlya-koshek",
+   "brand": "Almo Nature",
+   "name": "Anti Hairball с курицей для кошек",
+   "species": "cat",
+   "source": "photo",
+   "sourceNote": "фото упаковки, 03.12.2026",
+   "mixed": "Almo Nature советует смешанное кормление: кошке 4 кг в день — 110 г влажного и 35 г сухого корма.",
+   "variants": []
+  },
+  {
+   "id": "almo-nature-anti-hairball-s-lososem-dlya-koshek",
+   "brand": "Almo Nature",
+   "name": "Anti Hairball с лососем для кошек",
+   "species": "cat",
+   "source": "photo",
+   "sourceNote": "фото упаковки, 03.12.2026",
+   "mixed": "Almo Nature советует смешанное кормление: кошке 4 кг в день — 110 г влажного и 35 г сухого корма.",
+   "variants": []
+  },
+  {
+   "id": "almo-nature-holistic-maintenance-s-govyadinoy-dlya-koshek",
+   "brand": "Almo Nature",
+   "name": "Holistic Maintenance с говядиной для кошек",
+   "species": "cat",
+   "source": "photo",
+   "sourceNote": "фото упаковки, 03.12.2026",
+   "mixed": "Almo Nature советует смешанное кормление: кошке 4 кг в день — 110 г влажного и 35 г сухого корма.",
+   "variants": []
+  },
+  {
+   "id": "almo-nature-intestinal-help-s-yagnenkom-dlya-koshek",
+   "brand": "Almo Nature",
+   "name": "Intestinal Help с ягнёнком для кошек",
+   "species": "cat",
+   "source": "photo",
+   "sourceNote": "фото упаковки, 03.12.2026",
+   "mixed": "Almo Nature советует смешанное кормление: кошке 4 кг в день — 110 г влажного и 35 г сухого корма.",
+   "variants": []
   },
   {
    "id": "almo-nature-life-maintenance-s-govyadinoy",
@@ -143,6 +243,36 @@
    ]
   },
   {
+   "id": "almo-nature-life-maintenance-s-zhirnoy-ryboy-dlya-koshek",
+   "brand": "Almo Nature",
+   "name": "Life Maintenance с жирной рыбой для кошек",
+   "species": "cat",
+   "source": "photo",
+   "sourceNote": "фото упаковки, 03.12.2026",
+   "mixed": "Almo Nature советует смешанное кормление: кошке 4 кг в день — 110 г влажного и 35 г сухого корма.",
+   "variants": []
+  },
+  {
+   "id": "almo-nature-life-maintenance-s-indeykoy-dlya-koshek",
+   "brand": "Almo Nature",
+   "name": "Life Maintenance с индейкой для кошек",
+   "species": "cat",
+   "source": "photo",
+   "sourceNote": "фото упаковки, 03.12.2026",
+   "mixed": "Almo Nature советует смешанное кормление: кошке 4 кг в день — 110 г влажного и 35 г сухого корма.",
+   "variants": []
+  },
+  {
+   "id": "almo-nature-life-maintenance-s-kuritsey-dlya-koshek",
+   "brand": "Almo Nature",
+   "name": "Life Maintenance с курицей для кошек",
+   "species": "cat",
+   "source": "photo",
+   "sourceNote": "фото упаковки, 03.12.2026",
+   "mixed": "Almo Nature советует смешанное кормление: кошке 4 кг в день — 110 г влажного и 35 г сухого корма.",
+   "variants": []
+  },
+  {
    "id": "almo-nature-life-maintenance-s-yagnenkom",
    "brand": "Almo Nature",
    "name": "Life Maintenance с ягнёнком",
@@ -155,6 +285,16 @@
      "points": [[1,30],[2,45],[3,45],[4,65],[5,65],[6,85],[7,85],[8,105],[9,105],[10,120]]
     }
    ]
+  },
+  {
+   "id": "almo-nature-urinary-help-so-svezhey-kuritsey-dlya-koshek",
+   "brand": "Almo Nature",
+   "name": "Urinary Help со свежей курицей для кошек",
+   "species": "cat",
+   "source": "photo",
+   "sourceNote": "фото упаковки, 03.12.2026",
+   "mixed": "Almo Nature советует смешанное кормление: кошке 4 кг в день — 110 г влажного и 35 г сухого корма.",
+   "variants": []
   },
   {
    "id": "award-dlya-koshek-krupnyh-porod-iz-govyadiny",
