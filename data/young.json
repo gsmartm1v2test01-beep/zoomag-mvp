@@ -1,0 +1,1323 @@
+{
+ "updated": "2026-12-13",
+ "foods": [
+  {
+   "id": "young-almo-nature-kitten-s-kuritsey-dlya-kotyat-2-12-mesyatsev",
+   "brand": "ALMO NATURE",
+   "name": "Kitten с курицей для котят 2–12 месяцев",
+   "species": "cat",
+   "class": "holistic",
+   "sizes": null,
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": true,
+    "grains": true
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-almo-nature-dlya-schenkov-srednih-porod-s-kuritsey",
+   "brand": "ALMO NATURE",
+   "name": "для щенков средних пород с курицей",
+   "species": "dog",
+   "class": "holistic",
+   "sizes": [
+    "medium"
+   ],
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": false,
+    "grains": false
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-almo-nature-dlya-schenkov-melkih-porod-s-kuritsey",
+   "brand": "ALMO NATURE",
+   "name": "для щенков мелких пород с курицей",
+   "species": "dog",
+   "class": "holistic",
+   "sizes": [
+    "mini"
+   ],
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": false,
+    "grains": false
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-almo-nature-holistic-dlya-schenkov-krupnyh-porod-s-kuritsey",
+   "brand": "ALMO NATURE",
+   "name": "Holistic для Щенков Крупных пород с Курицей",
+   "species": "dog",
+   "class": "holistic",
+   "sizes": [
+    "large"
+   ],
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": false,
+    "grains": false
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-monge-dlya-kotyat-s-kuritsey",
+   "brand": "MONGE",
+   "name": "для котят с курицей",
+   "species": "cat",
+   "class": "superpremium",
+   "sizes": null,
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": false,
+    "grains": false
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-monge-dlya-kotyat-bwild-low-grain-s-myasom-gusya",
+   "brand": "MONGE",
+   "name": "для котят BWild LOW GRAIN с мясом гуся",
+   "species": "cat",
+   "class": "holistic",
+   "sizes": null,
+   "allergens": {
+    "chicken": false,
+    "beef": false,
+    "fish": false,
+    "grains": false
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-monge-dlya-kotyat-kitten-monoprotein-s-forelyu",
+   "brand": "MONGE",
+   "name": "для котят Kitten Monoprotein с форелью",
+   "species": "cat",
+   "class": "superpremium",
+   "sizes": null,
+   "allergens": {
+    "chicken": false,
+    "beef": false,
+    "fish": true,
+    "grains": false
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-monge-puppy-junior-speciality-yagnenok-ris",
+   "brand": "MONGE",
+   "name": "Puppy&Junior Speciality ягнёнок + рис",
+   "species": "dog",
+   "class": "superpremium",
+   "sizes": [
+    "mini",
+    "medium",
+    "large"
+   ],
+   "allergens": {
+    "chicken": false,
+    "beef": false,
+    "fish": false,
+    "grains": true
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-monge-dlya-kotyat-kitten-monoprotein-s-govyadinoy",
+   "brand": "MONGE",
+   "name": "для котят Kitten Monoprotein с говядиной",
+   "species": "cat",
+   "class": "superpremium",
+   "sizes": null,
+   "allergens": {
+    "chicken": false,
+    "beef": true,
+    "fish": false,
+    "grains": false
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-advance-kitten-s-kuritsey-i-risom",
+   "brand": "Advance",
+   "name": "Kitten с курицей и рисом",
+   "species": "cat",
+   "class": "superpremium",
+   "sizes": null,
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": true,
+    "grains": true
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-trainer-natural-kitten-s-kuritsey",
+   "brand": "TRAINER",
+   "name": "Natural Kitten с курицей",
+   "species": "cat",
+   "class": "superpremium",
+   "sizes": null,
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": false,
+    "grains": false
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-monge-dlya-kotyat-pfb-speciality-line-s-forelyu",
+   "brand": "MONGE",
+   "name": "для котят PFB Speciality Line с форелью",
+   "species": "cat",
+   "class": "superpremium",
+   "sizes": null,
+   "allergens": {
+    "chicken": false,
+    "beef": false,
+    "fish": true,
+    "grains": false
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-monge-dlya-kotyat-daily-line-s-kuritsey",
+   "brand": "MONGE",
+   "name": "для котят Daily Line с курицей",
+   "species": "cat",
+   "class": "superpremium",
+   "sizes": null,
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": false,
+    "grains": false
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-probalance-dlya-kotyat-s-tsyplenkom-kitten-1st-diet",
+   "brand": "Probalance",
+   "name": "для котят с цыплёнком Kitten 1st Diet",
+   "species": "cat",
+   "class": "premium",
+   "sizes": null,
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": false,
+    "grains": false
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-brit-premium-premium-cat-kitten-s-kuritsey",
+   "brand": "BRIT PREMIUM",
+   "name": "Premium Cat Kitten с курицей",
+   "species": "cat",
+   "class": "premium",
+   "sizes": null,
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": true,
+    "grains": true
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-brit-care-kitten-healthy-growth-s-indeykoy",
+   "brand": "Brit Care",
+   "name": "Kitten Healthy Growth с индейкой",
+   "species": "cat",
+   "class": "superpremium",
+   "sizes": null,
+   "allergens": {
+    "chicken": false,
+    "beef": false,
+    "fish": false,
+    "grains": true
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-ambrosia-dlya-kotyat-grain-frees-indeykoy-i-kuritsey",
+   "brand": "Ambrosia",
+   "name": "для котят Grain Freeс индейкой и курицей",
+   "species": "cat",
+   "class": null,
+   "sizes": null,
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": false,
+    "grains": false
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-monge-mini-puppy-s-yagnenkom-i-risom",
+   "brand": "MONGE",
+   "name": "Mini Puppy с ягнёнком и рисом",
+   "species": "dog",
+   "class": "superpremium",
+   "sizes": [
+    "mini"
+   ],
+   "allergens": {
+    "chicken": false,
+    "beef": false,
+    "fish": false,
+    "grains": true
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-brit-care-dog-puppy-junior-s-indeykoy-i-utkoy",
+   "brand": "Brit Care",
+   "name": "Dog Puppy&Junior с индейкой и уткой",
+   "species": "dog",
+   "class": "superpremium",
+   "sizes": [
+    "medium"
+   ],
+   "allergens": {
+    "chicken": false,
+    "beef": false,
+    "fish": false,
+    "grains": false
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-brit-care-mini-dog-puppy-junior-s-indeykoy",
+   "brand": "Brit Care",
+   "name": "Mini Dog Puppy & Junior с индейкой",
+   "species": "dog",
+   "class": "superpremium",
+   "sizes": [
+    "mini"
+   ],
+   "allergens": {
+    "chicken": false,
+    "beef": false,
+    "fish": false,
+    "grains": false
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-brit-premium-puppy-large-s-kuritsey",
+   "brand": "BRIT PREMIUM",
+   "name": "Puppy Large с курицей",
+   "species": "dog",
+   "class": "premium",
+   "sizes": [
+    "large"
+   ],
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": false,
+    "grains": false
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-brit-premium-dog-puppy-small-s-kuritsey",
+   "brand": "Brit Premium",
+   "name": "Dog Puppy Small с курицей",
+   "species": "dog",
+   "class": "premium",
+   "sizes": [
+    "mini"
+   ],
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": false,
+    "grains": false
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-brit-premium-dog-puppy-medium-s-kuritsey",
+   "brand": "Brit Premium",
+   "name": "Dog Puppy Medium с курицей",
+   "species": "dog",
+   "class": "premium",
+   "sizes": [
+    "medium"
+   ],
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": false,
+    "grains": false
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-brit-care-dog-puppy-s-indeykoy-i-yagnenkom",
+   "brand": "Brit Care",
+   "name": "Dog Puppy с индейкой и ягнёнком",
+   "species": "dog",
+   "class": "superpremium",
+   "sizes": [
+    "large"
+   ],
+   "allergens": {
+    "chicken": false,
+    "beef": false,
+    "fish": false,
+    "grains": false
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-award-puppy-small-dlya-schenkov-s-yagnenkom",
+   "brand": "AWARD",
+   "name": "Puppy small для щенков с ягнёнком",
+   "species": "dog",
+   "class": "superpremium",
+   "sizes": [
+    "mini"
+   ],
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": true,
+    "grains": true
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-award-dlya-schenkov-s-yagnenkom",
+   "brand": "AWARD",
+   "name": "для щенков с ягнёнком",
+   "species": "dog",
+   "class": "superpremium",
+   "sizes": [
+    "mini",
+    "medium",
+    "large"
+   ],
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": true,
+    "grains": true
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-monge-dlya-kotyat-kitten-monoprotein-s-utkoy",
+   "brand": "MONGE",
+   "name": "для котят Kitten Monoprotein с уткой",
+   "species": "cat",
+   "class": "superpremium",
+   "sizes": null,
+   "allergens": {
+    "chicken": false,
+    "beef": false,
+    "fish": true,
+    "grains": true
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-probalance-dlya-kotyat-s-tsyplenkom-pervyy-ratsion",
+   "brand": "Probalance",
+   "name": "для котят с цыплёнком Первый рацион",
+   "species": "cat",
+   "class": "premium",
+   "sizes": null,
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": false,
+    "grains": false
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-royal-canin-dlya-kotyat-babycat",
+   "brand": "Royal canin",
+   "name": "для котят Babycat",
+   "species": "cat",
+   "class": "premium",
+   "sizes": null,
+   "allergens": {
+    "chicken": false,
+    "beef": false,
+    "fish": true,
+    "grains": true
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-royal-canin-dlya-kotyat-kitten",
+   "brand": "Royal canin",
+   "name": "для котят Kitten",
+   "species": "cat",
+   "class": "premium",
+   "sizes": null,
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": true,
+    "grains": true
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-monge-monoprotein-puppy-s-govyadinoy-i-risom",
+   "brand": "MONGE",
+   "name": "Monoprotein Puppy с говядиной и рисом",
+   "species": "dog",
+   "class": "superpremium",
+   "sizes": [
+    "mini",
+    "medium",
+    "large"
+   ],
+   "allergens": {
+    "chicken": false,
+    "beef": true,
+    "fish": false,
+    "grains": true
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-natura-wild-bezzernovoy-korm-small-ridge-kitten-s-kuritsey",
+   "brand": "Natura Wild",
+   "name": "Беззерновой корм Small Ridge Kitten с курицей",
+   "species": "cat",
+   "class": "holistic",
+   "sizes": null,
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": false,
+    "grains": false
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-royal-canin-mini-puppy-dlya-melkih-porod",
+   "brand": "Royal canin",
+   "name": "Mini Puppy для мелких пород",
+   "species": "dog",
+   "class": "premium",
+   "sizes": [
+    "mini"
+   ],
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": true,
+    "grains": true
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-award-dlya-kotyat-iz-indeyka",
+   "brand": "AWARD",
+   "name": "для котят из индейка",
+   "species": "cat",
+   "class": "superpremium",
+   "sizes": null,
+   "allergens": {
+    "chicken": false,
+    "beef": false,
+    "fish": false,
+    "grains": false
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-award-dlya-schenkov-s-indeykoy-i-kuritsey",
+   "brand": "AWARD",
+   "name": "для щенков с индейкой и курицей",
+   "species": "dog",
+   "class": "superpremium",
+   "sizes": [
+    "medium"
+   ],
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": true,
+    "grains": true
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-monge-puppy-junior-s-lososem-i-risom",
+   "brand": "MONGE",
+   "name": "Puppy & Junior с лососем и рисом",
+   "species": "dog",
+   "class": "superpremium",
+   "sizes": [
+    "mini",
+    "medium",
+    "large"
+   ],
+   "allergens": {
+    "chicken": false,
+    "beef": false,
+    "fish": true,
+    "grains": true
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-anima-pet-food-puppy-all-breeds-chicken-turkey",
+   "brand": "ANIMA PET FOOD",
+   "name": "Puppy All Breeds Chicken & Turkey",
+   "species": "dog",
+   "class": null,
+   "sizes": [
+    "mini",
+    "medium",
+    "large"
+   ],
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": false,
+    "grains": true
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-royal-canin-h-small-puppy-dlya-melkih-porod",
+   "brand": "Royal canin",
+   "name": "Х-Small Puppy для мелких пород",
+   "species": "dog",
+   "class": "premium",
+   "sizes": [
+    "mini"
+   ],
+   "allergens": {
+    "chicken": false,
+    "beef": false,
+    "fish": false,
+    "grains": false
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-award-kitten-healthy-growth-iz-indeyka",
+   "brand": "AWARD",
+   "name": "Kitten Healthy growth из индейка",
+   "species": "cat",
+   "class": "superpremium",
+   "sizes": null,
+   "allergens": {
+    "chicken": false,
+    "beef": false,
+    "fish": false,
+    "grains": false
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-monge-mini-puppy-s-lososem-i-risom",
+   "brand": "MONGE",
+   "name": "Mini Puppy с лососем и рисом",
+   "species": "dog",
+   "class": "superpremium",
+   "sizes": [
+    "mini"
+   ],
+   "allergens": {
+    "chicken": false,
+    "beef": false,
+    "fish": true,
+    "grains": true
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-monge-puppy-s-lososem-i-risom",
+   "brand": "MONGE",
+   "name": "Puppy с лососем и рисом",
+   "species": "dog",
+   "class": "superpremium",
+   "sizes": [
+    "mini",
+    "medium",
+    "large"
+   ],
+   "allergens": {
+    "chicken": false,
+    "beef": false,
+    "fish": true,
+    "grains": true
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-platinum-adult-korm-dlya-schenkov-s-kuritsey",
+   "brand": "Platinum Adult",
+   "name": "Корм для щенков с курицей",
+   "species": "dog",
+   "class": null,
+   "sizes": null,
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": false,
+    "grains": false
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-gemon-dlya-kotyat-s-kuritsey",
+   "brand": "Gemon",
+   "name": "для котят с курицей",
+   "species": "cat",
+   "class": "premium",
+   "sizes": null,
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": false,
+    "grains": false
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-monge-dlya-vseh-porod-schenkov-s-yagnenkom",
+   "brand": "MONGE",
+   "name": "для всех порoд щенков с ягнёнком",
+   "species": "dog",
+   "class": "superpremium",
+   "sizes": [
+    "mini",
+    "medium",
+    "large"
+   ],
+   "allergens": {
+    "chicken": false,
+    "beef": false,
+    "fish": false,
+    "grains": true
+   },
+   "chickenFat": true,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-anima-pet-food-puppy-large-chicken-turkey",
+   "brand": "ANIMA PET FOOD",
+   "name": "Puppy Large Chicken & Turkey",
+   "species": "dog",
+   "class": null,
+   "sizes": [
+    "large"
+   ],
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": false,
+    "grains": true
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-gosbi-exclusive-dlya-kotyat-s-kuritsey-i-indeykoy",
+   "brand": "Gosbi Exclusive",
+   "name": "для котят с курицей и индейкой",
+   "species": "cat",
+   "class": "superpremium",
+   "sizes": null,
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": true,
+    "grains": true
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-ambrosia-puppy-all-breeds-s-kuritsey-i-ryboy",
+   "brand": "Ambrosia",
+   "name": "Puppy All Breeds с курицей и рыбой",
+   "species": "dog",
+   "class": null,
+   "sizes": [
+    "mini",
+    "medium",
+    "large"
+   ],
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": true,
+    "grains": false
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-bon-appetit-dlya-kotyat-s-kuritsey-i-risom",
+   "brand": "Bon Appetit",
+   "name": "для котят с курицей и рисом",
+   "species": "cat",
+   "class": "superpremium",
+   "sizes": null,
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": true,
+    "grains": true
+   },
+   "chickenFat": false,
+   "compositionParsed": true,
+   "inStock": true
+  },
+  {
+   "id": "young-bon-appetit-dlya-schenkov-s-kuritsey-i-risom",
+   "brand": "Bon Appetit",
+   "name": "для щенков с курицей и рисом",
+   "species": "dog",
+   "class": "superpremium",
+   "sizes": [
+    "mini",
+    "medium",
+    "large"
+   ],
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": true,
+    "grains": true
+   },
+   "chickenFat": false,
+   "compositionParsed": true,
+   "inStock": true
+  },
+  {
+   "id": "young-probalance-dlya-kotyat-1st-diet-s-tsyplenkom",
+   "brand": "Probalance",
+   "name": "для котят 1st Diet с цыпленком",
+   "species": "cat",
+   "class": "premium",
+   "sizes": null,
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": true,
+    "grains": true
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-nature-s-protection-lifestyle-dlya-kotyat-s-lososem",
+   "brand": "Nature’s Protection",
+   "name": "Lifestyle для котят с лососем",
+   "species": "cat",
+   "class": "superpremium",
+   "sizes": null,
+   "allergens": {
+    "chicken": false,
+    "beef": false,
+    "fish": true,
+    "grains": false
+   },
+   "chickenFat": true,
+   "compositionParsed": true,
+   "inStock": true
+  },
+  {
+   "id": "young-nature-s-protection-kitten-dlya-kotyat-s-ptitsey-i-krilem",
+   "brand": "Nature’s Protection",
+   "name": "Kitten для котят с птицей и крилем",
+   "species": "cat",
+   "class": "superpremium",
+   "sizes": null,
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": true,
+    "grains": true
+   },
+   "chickenFat": false,
+   "compositionParsed": true,
+   "inStock": true
+  },
+  {
+   "id": "young-nature-s-protection-starter-s-lososem-dlya-vseh-schenkov-porod",
+   "brand": "Nature’s Protection",
+   "name": "Starter с лососем для всех щенков пород",
+   "species": "dog",
+   "class": "superpremium",
+   "sizes": [
+    "mini",
+    "medium",
+    "large"
+   ],
+   "allergens": {
+    "chicken": false,
+    "beef": false,
+    "fish": true,
+    "grains": false
+   },
+   "chickenFat": true,
+   "compositionParsed": true,
+   "inStock": true
+  },
+  {
+   "id": "young-nature-s-protection-junior-s-yagnenkom-dlya-vseh-schenkov-porod",
+   "brand": "Nature’s Protection",
+   "name": "Junior с ягнёнком для всех щенков пород",
+   "species": "dog",
+   "class": "superpremium",
+   "sizes": [
+    "mini",
+    "medium",
+    "large"
+   ],
+   "allergens": {
+    "chicken": false,
+    "beef": false,
+    "fish": true,
+    "grains": true
+   },
+   "chickenFat": true,
+   "compositionParsed": true,
+   "inStock": true
+  },
+  {
+   "id": "young-natural-greatness-holistik-korm-inspired-kitten-s-lososem-i-yagnenkom",
+   "brand": "Natural Greatness",
+   "name": "Холистик корм Inspired Kitten с лососем и ягненком",
+   "species": "cat",
+   "class": "holistic",
+   "sizes": null,
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": true,
+    "grains": false
+   },
+   "chickenFat": false,
+   "compositionParsed": true,
+   "inStock": true
+  },
+  {
+   "id": "young-gosbi-exclusive-dlya-kotyat-s-kuritsey",
+   "brand": "Gosbi Exclusive",
+   "name": "для котят с курицей",
+   "species": "cat",
+   "class": "superpremium",
+   "sizes": null,
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": false,
+    "grains": false
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-primordial-dlya-schenkov-melkih-porod-s-indeykoy-i-seldyu",
+   "brand": "Primordial",
+   "name": "для щенков мелких пород с индейкой и сельдью",
+   "species": "dog",
+   "class": "holistic",
+   "sizes": [
+    "mini"
+   ],
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": true,
+    "grains": false
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-primordial-dlya-kotyat-s-utkoy-i-indeykoy",
+   "brand": "Primordial",
+   "name": "для котят с уткой и индейкой",
+   "species": "cat",
+   "class": "holistic",
+   "sizes": null,
+   "allergens": {
+    "chicken": false,
+    "beef": false,
+    "fish": false,
+    "grains": false
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-dibaq-holistik-korm-cat-kitten-s-indeykoy-i-lososem",
+   "brand": "Dibaq",
+   "name": "Холистик корм Cat & Kitten с индейкой и лососем",
+   "species": "cat",
+   "class": "holistic",
+   "sizes": null,
+   "allergens": {
+    "chicken": false,
+    "beef": false,
+    "fish": true,
+    "grains": false
+   },
+   "chickenFat": false,
+   "compositionParsed": true,
+   "inStock": true
+  },
+  {
+   "id": "young-derevenskie-lakomstva-dlya-kotyat-holistik-iz-myasa-kuritsy",
+   "brand": "Деревенские лакомства",
+   "name": "для котят холистик из мяса курицы",
+   "species": "cat",
+   "class": "holistic",
+   "sizes": null,
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": true,
+    "grains": true
+   },
+   "chickenFat": false,
+   "compositionParsed": true,
+   "inStock": true
+  },
+  {
+   "id": "young-gosbi-exclusive-dlya-schenkov-melkih-porod-s-kuritsey",
+   "brand": "Gosbi Exclusive",
+   "name": "для щенков мелких пород с курицей",
+   "species": "dog",
+   "class": "superpremium",
+   "sizes": [
+    "mini"
+   ],
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": true,
+    "grains": true
+   },
+   "chickenFat": false,
+   "compositionParsed": true,
+   "inStock": true
+  },
+  {
+   "id": "young-primordial-dlya-kotyat-grain-free-c-utkoy-i-indeykoy",
+   "brand": "Primordial",
+   "name": "для котят Grain Free c уткой и индейкой",
+   "species": "cat",
+   "class": "holistic",
+   "sizes": null,
+   "allergens": {
+    "chicken": true,
+    "beef": false,
+    "fish": true,
+    "grains": false
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-oaks-farm-dlya-kotyat-s-lososem",
+   "brand": "OAKs FARM",
+   "name": "для котят с лососем",
+   "species": "cat",
+   "class": "superpremium",
+   "sizes": null,
+   "allergens": {
+    "chicken": false,
+    "beef": false,
+    "fish": true,
+    "grains": false
+   },
+   "chickenFat": true,
+   "compositionParsed": true,
+   "inStock": true
+  },
+  {
+   "id": "young-monge-dlya-schenkov-s-utkoy-risom-i-kartofelem",
+   "brand": "MONGE",
+   "name": "для щенков с уткой, рисом и картофелем",
+   "species": "dog",
+   "class": "superpremium",
+   "sizes": [
+    "mini",
+    "medium",
+    "large"
+   ],
+   "allergens": {
+    "chicken": false,
+    "beef": false,
+    "fish": true,
+    "grains": true
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-happy-dog-dlya-schenkov-melkih-porod-yagnenok-i-ris",
+   "brand": "Happy Dog",
+   "name": "для щенков мелких пород, ягненок и рис",
+   "species": "dog",
+   "class": null,
+   "sizes": [
+    "mini"
+   ],
+   "allergens": {
+    "chicken": false,
+    "beef": false,
+    "fish": false,
+    "grains": true
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-go-s-lososem-i-ovsyankoy-dlya-schenkov-i-sobak",
+   "brand": "Go!",
+   "name": "с лососем и овсянкой для щенков и собак",
+   "species": "dog",
+   "class": "holistic",
+   "sizes": [
+    "mini",
+    "medium",
+    "large"
+   ],
+   "allergens": {
+    "chicken": false,
+    "beef": false,
+    "fish": true,
+    "grains": true
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-go-s-yagnenkom-dlya-schenkov-i-sobak",
+   "brand": "Go!",
+   "name": "с ягнёнком для щенков и собак",
+   "species": "dog",
+   "class": "holistic",
+   "sizes": [
+    "mini",
+    "medium",
+    "large"
+   ],
+   "allergens": {
+    "chicken": false,
+    "beef": false,
+    "fish": false,
+    "grains": false
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-go-s-utkoy-dlya-kotyat-i-koshek",
+   "brand": "Go!",
+   "name": "с уткой для кoтят и кошек",
+   "species": "cat",
+   "class": "holistic",
+   "sizes": null,
+   "allergens": {
+    "chicken": false,
+    "beef": false,
+    "fish": false,
+    "grains": false
+   },
+   "chickenFat": true,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-go-s-utkoy-dlya-schenkov-i-sobak",
+   "brand": "Go!",
+   "name": "с уткой для щенков и собак",
+   "species": "dog",
+   "class": "holistic",
+   "sizes": null,
+   "allergens": {
+    "chicken": false,
+    "beef": false,
+    "fish": false,
+    "grains": false
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-brit-care-dlya-kotyat-s-indeykoy",
+   "brand": "Brit Care",
+   "name": "для котят с индейкой",
+   "species": "cat",
+   "class": "superpremium",
+   "sizes": null,
+   "allergens": {
+    "chicken": false,
+    "beef": false,
+    "fish": false,
+    "grains": true
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  },
+  {
+   "id": "young-advance-s-lososem-dlya-schenkov",
+   "brand": "Advance",
+   "name": "с лососем для щенков",
+   "species": "dog",
+   "class": "superpremium",
+   "sizes": null,
+   "allergens": {
+    "chicken": false,
+    "beef": false,
+    "fish": true,
+    "grains": true
+   },
+   "chickenFat": false,
+   "compositionParsed": true,
+   "inStock": true
+  },
+  {
+   "id": "young-go-s-lososem-dlya-schenkov-i-sobak",
+   "brand": "Go!",
+   "name": "с лососем для щенков и собак",
+   "species": "dog",
+   "class": "holistic",
+   "sizes": null,
+   "allergens": {
+    "chicken": false,
+    "beef": false,
+    "fish": true,
+    "grains": false
+   },
+   "chickenFat": false,
+   "compositionParsed": false,
+   "inStock": true
+  }
+ ]
+}

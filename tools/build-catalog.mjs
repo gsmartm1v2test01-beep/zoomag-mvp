@@ -69,7 +69,7 @@ const PROTEIN = {
   tuna: /тун[ец]|tuna/i,
   fish: /рыб|fish|сельд|форел|треск|сардин/i,
 };
-const SIZE = { mini: /mini|small|малых|мелких|миниатюр|\btoy\b/i, medium: /medium|средних/i, large: /large|maxi|giant|крупных|больших/i };
+export const SIZE = { mini: /mini|small|малых|мелких|миниатюр|\btoy\b/i, medium: /medium|средних/i, large: /large|maxi|giant|крупных|больших/i };
 
 // --- аллергены по составу ---
 export const ALLERGEN = {
@@ -123,7 +123,7 @@ export function allergensOf(text, fatOk = false) {
 }
 
 const CYR = { а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'e',ж:'zh',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'h',ц:'ts',ч:'ch',ш:'sh',щ:'sch',ъ:'',ы:'y',ь:'',э:'e',ю:'yu',я:'ya' };
-const slug = (s) => s.toLowerCase().replace(/[а-яё]/g, (c) => CYR[c]).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+export const slug = (s) => s.toLowerCase().replace(/[а-яё]/g, (c) => CYR[c]).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 // Линейка: название без белка в конце («… с говядиной», «… из курицы», «… with chicken»).
 export function lineOf(f) {
   const base = f.name.replace(/\s+(с|со|из|на|with)\s+.*$/i, '').trim() || f.name;

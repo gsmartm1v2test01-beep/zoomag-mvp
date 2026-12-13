@@ -800,5 +800,38 @@ if (!existsSync(join(landing, 'data/norms.json'))) {
   });
 }
 
+{
+  const { buildYoung } = await import('../tools/build-young.mjs');
+  const wb = (art, brand, name, desc = 'Состав: ягнёнок, картофель, горох. Аналитический состав: белок') => ['', '', art, name, 'Корм сухой', brand, desc];
+  const rows = [
+    wb('1', 'A', 'Сухой корм для щенков крупных пород с ягнёнком, 2 кг'),
+    wb('2', 'A', 'Сухой корм Puppy All Breeds с ягнёнком, 2 кг'),
+    wb('3', 'A', 'Сухой корм для щенков с ягнёнком, 2 кг'),
+    wb('4', 'A', 'Сухой корм для кoтят с ягнёнком, 2 кг'),
+    wb('5', 'A', 'Корм для молодых кроликов Cuni Junior'),
+    wb('6', 'A', 'Плющеный горох для грызунов'),
+  ];
+  const cls = [['', 'A', 'Суперпремиум', 'Сухой', '1']];
+  const none = { overrides: {}, outOfStock: [] };
+  check('малыши: вид, размер, класс; кролики не попадают', () => {
+    const { foods } = buildYoung(rows, cls, none);
+    assert(foods.length === 4, `кормов ${foods.length}`);
+    const by = (s) => foods.find((f) => f.name.includes(s));
+    assert(String(by('крупных').sizes) === 'large' && by('крупных').class === 'superpremium', 'крупные');
+    assert(String(by('All Breeds').sizes) === 'mini,medium,large', 'все породы');
+    assert(by('для щенков с').sizes === null && by('для щенков с').class === null, 'неясный размер');
+    assert(by('тят').species === 'cat' && by('тят').sizes === null, 'котёнок с латинской o');
+  });
+  check('малыши: правки владельца — исключение, наличие, опечатка в id', () => {
+    const [a, b] = buildYoung(rows, cls, none).foods;
+    const { foods } = buildYoung(rows, cls, { overrides: { [a.id]: { exclude: true } }, outOfStock: [b.id] });
+    assert(!foods.some((f) => f.id === a.id), 'exclude');
+    assert(foods.find((f) => f.id === b.id).inStock === false, 'out-of-stock');
+    let threw = false;
+    try { buildYoung(rows, cls, { overrides: { 'young-net-takogo': {} }, outOfStock: [] }); } catch { threw = true; }
+    assert(threw, 'неизвестный id не уронил сборку');
+  });
+}
+
 console.log(`${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

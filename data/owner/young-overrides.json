@@ -1,0 +1,103 @@
+{
+ "note": "Правки владельца к data/young.json: id → поля, которые нужно заменить; \"exclude\": true убирает корм из подбора.",
+ "foods": {
+  "young-anima-pet-food-sterilised-cat-kitten-seld": {
+   "exclude": true,
+   "note": "корм для стерилизованных взрослых"
+  },
+  "young-anima-pet-food-sterilised-cat-kitten-s-kuritsey": {
+   "exclude": true,
+   "note": "корм для стерилизованных взрослых"
+  },
+  "young-monge-puppy-junior-speciality-yagnenok-ris": {
+   "sizes": [
+    "mini",
+    "medium",
+    "large"
+   ],
+   "note": "размер из описания WB: «Puppy & Junior All Breed»"
+  },
+  "young-brit-care-dog-puppy-junior-s-indeykoy-i-utkoy": {
+   "sizes": [
+    "medium"
+   ],
+   "note": "размер из описания WB: «для щенков и молодых собак средних пород»"
+  },
+  "young-brit-care-dog-puppy-s-indeykoy-i-yagnenkom": {
+   "sizes": [
+    "large"
+   ],
+   "note": "размер из описания WB: «Large Breed, для щенков крупных пород»"
+  },
+  "young-award-dlya-schenkov-s-yagnenkom": {
+   "sizes": [
+    "mini",
+    "medium",
+    "large"
+   ],
+   "note": "размер из описания WB: «для щенков всех пород»"
+  },
+  "young-monge-monoprotein-puppy-s-govyadinoy-i-risom": {
+   "sizes": [
+    "mini",
+    "medium",
+    "large"
+   ],
+   "note": "размер из описания WB: «для щенков всех пород»"
+  },
+  "young-award-dlya-schenkov-s-indeykoy-i-kuritsey": {
+   "sizes": [
+    "medium"
+   ],
+   "note": "размер из описания WB: «AWARD MEDIUM PUPPY, средних пород»"
+  },
+  "young-monge-puppy-junior-s-lososem-i-risom": {
+   "sizes": [
+    "mini",
+    "medium",
+    "large"
+   ],
+   "note": "размер из описания WB: «All Breeds, для щенков всех пород»"
+  },
+  "young-monge-puppy-s-lososem-i-risom": {
+   "sizes": [
+    "mini",
+    "medium",
+    "large"
+   ],
+   "note": "размер из описания WB: «All Breeds, для щенков всех пород»"
+  },
+  "young-bon-appetit-dlya-schenkov-s-kuritsey-i-risom": {
+   "sizes": [
+    "mini",
+    "medium",
+    "large"
+   ],
+   "note": "размер из описания WB: «для щенков всех пород»"
+  },
+  "young-monge-dlya-schenkov-s-utkoy-risom-i-kartofelem": {
+   "sizes": [
+    "mini",
+    "medium",
+    "large"
+   ],
+   "note": "размер из описания WB: «для щенков всех пород»"
+  },
+  "young-go-s-lososem-i-ovsyankoy-dlya-schenkov-i-sobak": {
+   "sizes": [
+    "mini",
+    "medium",
+    "large"
+   ],
+   "note": "размер из описания WB: «для щенков, взрослых и пожилых собак всех пород»"
+  },
+  "young-go-s-yagnenkom-dlya-schenkov-i-sobak": {
+   "sizes": [
+    "mini",
+    "medium",
+    "large"
+   ],
+   "note": "размер из описания WB: «собак всех пород, включая рост щенков крупных пород»"
+  }
+ }
+}
