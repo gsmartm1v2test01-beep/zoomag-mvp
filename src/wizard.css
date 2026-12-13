@@ -43,6 +43,7 @@ a { color: var(--link); text-underline-offset: 3px; }
 .btn-viber { background: var(--viber); color: var(--on-viber); }
 .btn-back { background: var(--surface); color: var(--link); border: 2px solid var(--accent); }
 .btn:focus-visible, .link-btn:focus-visible, a:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+.end { display: flex; flex-direction: column; gap: 4px; margin: 24px 0 8px; }
 .cross { margin: 24px 0 8px; font-weight: 700; }
 .cross a { display: inline-block; padding: 12px 0; }
 .cross-top { margin: 0 0 16px; }

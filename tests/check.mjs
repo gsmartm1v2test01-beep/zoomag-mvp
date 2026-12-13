@@ -292,6 +292,15 @@ check('аллергены: в подборке аллергика нет кор�
   });
 }
 
+check('в конце подборки: кнопка «На главную», под ней анкета заново', () => {
+  for (const file of ['src/app.js', 'src/litter-app.js', 'src/vet-app.js']) {
+    const app = readFileSync(join(root, file), 'utf8');
+    const end = app.slice(app.indexOf('function backToStart'), app.indexOf('const wizard = initWizard'));
+    assert(end.includes('https://gsmartm1v2test01-beep.github.io/zoomag-landing/'), file + ': в конце нет ссылки на главную');
+    assert(end.includes('box.append(home, b)'), file + ': кнопка главной не над анкетой заново');
+  }
+});
+
 // --- 2. Страница собрана из текущих данных и скриптов ---
 for (const page of Object.keys(PAGES)) {
   check(`${page} собран из текущих исходников`, () => {
@@ -312,6 +321,14 @@ for (const name of Object.keys(PAGES)) {
 
 // Тикет #20: под подборкой — ссылка на соседний подбор. Относительная (работает с диска и на GitHub Pages),
 // только в показе подборки после кнопок чата, а не в разметке первого экрана и анкеты.
+check('на всех страницах подбора есть ссылка на главную над заголовком', () => {
+  for (const page of ['index.html', 'litter.html', 'vet.html']) {
+    const html = readFileSync(new URL('../' + page, import.meta.url), 'utf8');
+    const link = html.indexOf('<a href="https://gsmartm1v2test01-beep.github.io/zoomag-landing/">← На главную</a>');
+    assert(link > 0 && link < html.indexOf('<h1'), page + ': нет ссылки на главную');
+  }
+});
+
 const CROSS = { 'index.html': ['litter.html', 'Ещё нужен наполнитель? Подобрать →'], 'litter.html': ['index.html', 'Подобрать корм →'] };
 for (const [name, [href, text]] of Object.entries(CROSS)) {
   check(`${name}: под подборкой ссылка на ${href}`, () => {

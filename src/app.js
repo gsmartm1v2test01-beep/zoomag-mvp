@@ -185,7 +185,11 @@ function initApp(doc, win, data) {
     const b = el('button', 'link-btn', 'Пройти анкету заново');
     b.type = 'button';
     b.addEventListener('click', () => { form.reset(); wizard.restart(); });
-    return b;
+    const home = el('a', 'btn btn-back', 'На главную');
+    home.href = 'https://gsmartm1v2test01-beep.github.io/zoomag-landing/';
+    const box = el('div', 'end');
+    box.append(home, b);
+    return box;
   }
 
   // «Нет» снимает остальные особенности, любая особенность снимает «Нет». То же с «Не знаем» в аллергии.

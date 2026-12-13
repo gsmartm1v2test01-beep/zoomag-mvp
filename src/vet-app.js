@@ -73,7 +73,11 @@ function initVetApp(doc, win, data) {
     const b = el('button', 'link-btn', 'Начать заново');
     b.type = 'button';
     b.addEventListener('click', () => { form.reset(); wizard.restart(); });
-    return b;
+    const home = el('a', 'btn btn-back', 'На главную');
+    home.href = 'https://gsmartm1v2test01-beep.github.io/zoomag-landing/';
+    const box = el('div', 'end');
+    box.append(home, b);
+    return box;
   }
 
   const wizard = initWizard(doc, win, {

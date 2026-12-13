@@ -188,6 +188,7 @@ a { color: var(--link); text-underline-offset: 3px; }
 .btn-viber { background: var(--viber); color: var(--on-viber); }
 .btn-back { background: var(--surface); color: var(--link); border: 2px solid var(--accent); }
 .btn:focus-visible, .link-btn:focus-visible, a:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+.end { display: flex; flex-direction: column; gap: 4px; margin: 24px 0 8px; }
 .cross { margin: 24px 0 8px; font-weight: 700; }
 .cross a { display: inline-block; padding: 12px 0; }
 .cross-top { margin: 0 0 16px; }
@@ -254,6 +255,7 @@ textarea {
 <input type="checkbox" id="theme-toggle" class="theme-toggle">
 <label for="theme-toggle" class="theme-btn"><span class="theme-icon" aria-hidden="true"></span><span class="visually-hidden theme-name-dark">Тёмная тема</span><span class="visually-hidden theme-name-light">Светлая тема</span></label>
 <main class="container">
+  <p><a href="https://gsmartm1v2test01-beep.github.io/zoomag-landing/">← На главную</a></p>
   <p class="muted">ZooMag · подбор корма</p>
   <h1>Подберём сухой корм для кошки или собаки</h1>
 
@@ -1280,7 +1282,11 @@ function initApp(doc, win, data) {
     const b = el('button', 'link-btn', 'Пройти анкету заново');
     b.type = 'button';
     b.addEventListener('click', () => { form.reset(); wizard.restart(); });
-    return b;
+    const home = el('a', 'btn btn-back', 'На главную');
+    home.href = 'https://gsmartm1v2test01-beep.github.io/zoomag-landing/';
+    const box = el('div', 'end');
+    box.append(home, b);
+    return box;
   }
 
   // «Нет» снимает остальные особенности, любая особенность снимает «Нет». То же с «Не знаем» в аллергии.
