@@ -193,21 +193,24 @@ check('аллергены: в подборке аллергика нет кор�
     assert(/Витамины к полнорационному корму не нужны — он уже сбалансирован; добавки — только если назначил ветеринар./.test(data.rules.texts.wet), 'texts.wet: нет про витамины');
     assert(!/добавлены [^.]*витамин/.test(Object.values(data.rules.explain).join(' ')), 'explain: «добавлены витамины» — будто в других кормах их нет');
   });
-  // Вопрос «Самый дорогой = лучший?»: «Чем отличаются» — по соседним показанным классам, холистик — с пребиотиками
-  // и витаминами, в конце — «дороже не значит лучше». Один класс в подборке — абзаца нет.
-  check('подбор корма: «Чем отличаются» — соседние классы и «дороже не значит лучше»', () => {
+  // Вопрос «Самый дорогой = лучший?»: «Чем отличаются» — по строке на каждый показанный класс, теми же словами,
+  // что на шаге выбора (владелец 14.12.2026), в конце — «дороже не значит лучше». Один класс в подборке — абзаца нет.
+  check('подбор корма: «Чем отличаются» — строка на каждый показанный класс и «дороже не значит лучше»', () => {
     const myth = /^Дороже — не значит лучше для вашего питомца/;
     const all3 = food({ species: 'cat', age: 'adult', weight: 3, sterilised: true });
     assert(new Set(all3.items.map((it) => it.class)).size === 3, 'сценарий: нужны три класса');
-    assert(all3.explain.length === 3, `три класса: ${all3.explain.join(' | ')}`);
-    assert(/^Суперпремиум — больше мяса/.test(all3.explain[0]) && /^Холистик — ещё больше мяса/.test(all3.explain[1]), `порядок: ${all3.explain.join(' | ')}`);
-    assert(all3.explain.join(' ').split('больше пребиотиков и витаминов').length === 2, 'про холистик должно быть один раз');
-    assert(myth.test(all3.explain[2]), `в конце нет «дороже не значит лучше»: ${all3.explain[2]}`);
+    assert(all3.explain.length === 4, `три класса: ${all3.explain.join(' | ')}`);
+    const { premium, superpremium, holistic } = data.rules.explain;
+    assert(premium === 'Премиум — простой состав: сушёное мясо и злаки.'
+      && superpremium === 'Суперпремиум — мясо обычно занимает от трети до половины состава.'
+      && holistic === 'Холистик — свежее мясо, овощи и травы, часто без злаков.', `тексты классов: ${JSON.stringify(data.rules.explain)}`);
+    assert(all3.explain.slice(0, 3).join('|') === [premium, superpremium, holistic].join('|'), `порядок: ${all3.explain.join(' | ')}`);
+    assert(myth.test(all3.explain[3]), `в конце нет «дороже не значит лучше»: ${all3.explain[3]}`);
     // Нужна анкета, где холистика один и добавляется суперпремиум. С 04.12.2026 стерилизованным кошкам
     // холистиков два (Dibaq и Natura Wild Rocky Plain), а с 06.12.2026 при аллергии на курицу добавился
     // «Холистик Премьер» с говядиной, поэтому берём аллергию на рыбу: холистик один (GO! с уткой).
     const hs = food({ species: 'cat', age: 'adult', weight: 3, sterilised: false, features: ['allergy'], allergies: ['fish'], level: 'holistic' });
-    assert(hs.explain.length === 2 && /больше пребиотиков и витаминов/.test(hs.explain[0]) && myth.test(hs.explain[1]), `холистик+суперпремиум: ${hs.explain.join(' | ')}`);
+    assert(hs.explain.length === 3 && hs.explain[0] === superpremium && hs.explain[1] === holistic && myth.test(hs.explain[2]), `холистик+суперпремиум: ${hs.explain.join(' | ')}`);
     const one = food({ species: 'cat', age: 'adult', weight: 3, sterilised: true, level: 'premium' });
     assert(one.explain.length === 0, `один класс — без абзаца: ${one.explain.join(' | ')}`);
   });

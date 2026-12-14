@@ -202,14 +202,10 @@ function pick(answers, data) {
   const grams = items.map((it) => it.norm.grams).filter(Boolean);
   const normsDiffer = grams.length > 1 && Math.max(...grams) > Math.min(...grams) * 1.2 && texts.normsDiffer ? [texts.normsDiffer] : [];
 
-  // «Чем отличаются» — только если в подборке разные классы и у владельца есть текст для пары:
-  // соседние показанные классы (при трёх — премиум/суперпремиум и суперпремиум/холистик), в конце — texts.priceMyth.
+  // «Чем отличаются» — только если в подборке разные классы: по строке владельца на каждый показанный класс,
+  // в конце — texts.priceMyth.
   const shown = CLASS_ORDER.filter((c) => items.some((it) => it.class === c));
-  const explain = [];
-  for (let i = 1; i < shown.length; i++) {
-    const t = (data.rules.explain || {})[`${shown[i]}-vs-${shown[i - 1]}`];
-    if (t) explain.push(t);
-  }
+  const explain = shown.length > 1 ? shown.map((c) => (data.rules.explain || {})[c]).filter(Boolean) : [];
   if (explain.length && texts.priceMyth) explain.push(texts.priceMyth);
 
   return {
